@@ -1,0 +1,57 @@
+1| already assigned.
+2| cleared the scene.
+3| could not assign a driver.
+4| could not reach the scene. Unit stood down.
+5| crew visibility or passenger seat could not be confirmed. Request again.
+6| dispatched. Follow the unit marker.
+7| is responding. Vehicle livery could not be confirmed.
+8| lost part of its crew. Request a replacement.
+9| on scene.
+10| response interface unavailable.
+11| response interfaces unavailable on this build.
+12| tracking interface unavailable.
+13| vehicle could not be created.
+14| vehicle or crew model could not be loaded.
+15|Aim at an injured person or stand beside them before requesting EMS.
+16|Air support
+17|Air support lost the pilot.
+18|Air support overhead.
+19|Air unit has the suspect in sight.
+20|Air unit lost visual. Returning to the requesting officer.
+21|Backup officer could not reach you on foot. Unit stood down.
+22|Backup officer's foot route is blocked. Move into sight near the patrol vehicle.
+23|EMS clearing. Crew returning to the ambulance.
+24|EMS could not confirm both paramedics at the ambulance. Request EMS again.
+25|EMS could not confirm patient recovery.
+26|EMS could not park safely near the forecourt. Request EMS again.
+27|EMS could not reach the patient on foot. Clear the path and request EMS again.
+28|EMS departed with both paramedics aboard.
+29|EMS departure blocked. Unit stood down.
+30|EMS dispatched. Ambulance approaching Arrow Gas on Route 1.
+31|EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Crew unloading.
+32|EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Paramedic approaching on foot.
+33|EMS parking too close to the patient. Request EMS again.
+34|EMS request cancelled. Patient unavailable.
+35|EMS request cleared. The original patient is no longer available.
+36|EMS revived the patient. Vital signs confirmed.
+37|EMS staging blocked. Clear a parking space near the Arrow Gas forecourt and retry.
+38|EMS treated the patient. Health improvement confirmed.
+39|Fire crew
+40|Fire crew confirms the scene fire is out.
+41|Fire crew could not reach the active fire on foot. Clear the approach and request Fire again.
+42|Go on duty to request a unit.
+43|Ground response lost its driver.
+44|No clear air approach at this location.
+45|No clear service road nearby. Request the unit from a curb.
+46|No responding units assigned.
+47|Paramedic at the patient. Assessing injuries.
+48|Patrol backup parked. Officer approaching on foot.
+49|Patrol backup with you.
+50|Reach the marked patient before requesting EMS.
+51|Responder approach became occupied. Request the unit again.
+52|Responder seat assignment failed.
+53|Responding units stood down.
+54|Selected patient changed or is outside treatment range.
+55|Service request cancelled.
+56|Service vehicle model did not match the request.
+57|Unknown service.

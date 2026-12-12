@@ -62,7 +62,7 @@ struct PriorityScene {
         if(!shopContactSince)shopContactSince=now;
         if((available&shopSightings)==available || now-shopContactSince>=1500) {
             shopContact=true;
-            reportShop(L"Officer has visual contact at the 24/7.");
+            reportShop(ZW(L"Officer has visual contact at the 24/7."));
         }
     }
     void reactAtShop(size_t i,Ped me,Ped ped) {
@@ -75,7 +75,7 @@ struct PriorityScene {
             CLEAR_PED_TASKS(ped,TRUE,FALSE);
             TASK_FLEE_PED(ped,me,0,-1);
             runnerMask|=bit;retryFlight[i]=now+3500;
-            if(!sent)reportShop(L"One robber is running. Track the fleeing suspect.");
+            if(!sent)reportShop(ZW(L"One robber is running. Track the fleeing suspect."));
             return;
         }
         if((surrenderMask|armedMask)&bit)return;
@@ -84,10 +84,10 @@ struct PriorityScene {
            vh::runtime.exists(0xAB6883F352096D4Dull))vh::invoke<void>(0xAB6883F352096D4Dull,ped,0x5875b5dcu,TRUE,0,FALSE,FALSE,0);
         if(storePlan==2 && IS_PED_ARMED(ped,4)){
             TASK_COMBAT_PED(ped,me,0,0,0,0);armedMask|=bit;
-            instruction=L"One robber running. Armed accomplice at the counter.";
+            instruction=ZW(L"One robber running. Armed accomplice at the counter.");
         } else {
             TASK_HANDS_UP(ped,-1,me,-1,0);surrenderMask|=bit;
-            instruction=L"One robber running. The accomplice has surrendered.";
+            instruction=ZW(L"One robber running. The accomplice has surrendered.");
         }
         reportShop(instruction);
     }
@@ -108,19 +108,19 @@ struct PriorityScene {
         bool inSight=IS_ENTITY_ON_SCREEN(driver) && HAS_ENTITY_CLEAR_LOS_TO_ENTITY(me,driver,TRUE,FALSE);
         if(inSight) {
             lastSeen=position(driver); sightTime=now;
-            if(!hadVisual) {instruction=L"Dispatch: visual regained."; report(instruction);}
+            if(!hadVisual) {instruction=ZW(L"Dispatch: visual regained."); report(instruction);}
             alignas(16) uint64_t road=0,crossing=0;
             GET_STREET_NAME_AT_COORD(lastSeen,reinterpret_cast<Any>(&road),reinterpret_cast<Any>(&crossing));
             if(road && street && road!=street && now>=streetUpdate) {
-                report(L"Pursuit update: suspect turned onto another street."); streetUpdate=now+6000;
+                report(ZW(L"Pursuit update: suspect turned onto another street.")); streetUpdate=now+6000;
             }
             if(road) street=static_cast<Hash>(road);
-        } else if(hadVisual) {instruction=L"Visual lost. Search the last known street."; report(instruction);}
+        } else if(hadVisual) {instruction=ZW(L"Visual lost. Search the last known street."); report(instruction);}
         hadVisual=inSight;
     }
     int nearestMetres=-1,spawnMetres=-1;
     std::optional<Vector3> walked;
-    const wchar_t* instruction=L"Approach the assigned location.";
+    const wchar_t* instruction=ZW(L"Approach the assigned location.");
 
     void publish(const wchar_t* text,bool finished=false) const {
         std::lock_guard<std::mutex> lock(gate);
@@ -168,7 +168,7 @@ struct PriorityScene {
         if(pinnedRoom) vh::invoke<void>(unpinRoom,pinnedRoom);
         pinnedRoom=0; nextStream=0; retry=0; spawnMetres=-1; walked.reset(); storeInterior=0; results={}; nextModel={0,1};
         shopTracked=shopStreamReached=shopPlacementReached=false; lastShopWait={};
-        instruction=L"Approach the assigned location.";
+        instruction=ZW(L"Approach the assigned location.");
         std::lock_guard<std::mutex> lock(gate);
         statusId.clear(); activeStatus={};
     }
@@ -185,9 +185,9 @@ struct PriorityScene {
             if(!vh::invoke<bool>(0x292E82253C0F6216ull,models[index])) continue;
             if(vh::runtime.spawnPed(models[index],spot,heading,&made) && exists(made)) break;
             nextModel[slot]=(index+1)%std::size(models);
-            instruction=L"Suspect model still loading. Dispatch will retry."; return false;
+            instruction=ZW(L"Suspect model still loading. Dispatch will retry."); return false;
         }
-        if(!made.valid()) { instruction=L"No dispatch suspect model available on this build. Request relief."; return false; }
+        if(!made.valid()) { instruction=ZW(L"No dispatch suspect model available on this build. Request relief."); return false; }
         // The spawner can return a handle before the actor reaches its requested floor.
         auto landed=[&] {
             auto p=position(made);
@@ -196,7 +196,7 @@ struct PriorityScene {
         for(unsigned frame=0;frame<12 && current() && exists(made) && !landed();++frame) vh::runtime.wait(0);
         if(!current() || !exists(made) || !landed()) {
             if(exists(made)) vh::invoke<void>(0x066C9A3A33F10EBFull,&made);
-            instruction=L"Suspect placement failed. Dispatch will retry."; return false;
+            instruction=ZW(L"Suspect placement failed. Dispatch will retry."); return false;
         }
         incidentPeds[slot]=made;
         vh::invoke<void>(0x37B27ED0E86B4B03ull,made,TRUE);
@@ -346,10 +346,10 @@ struct PriorityScene {
             return true;
         }
         switch(best) {
-            case ShopProbe::NoFloor: instruction=L"Waiting for a confirmed shop floor or street-level floor collision."; break;
-            case ShopProbe::NoCeiling: instruction=L"Ground found. Waiting for a confirmed shop interior or ceiling."; break;
-            case ShopProbe::OpenSides: instruction=L"Covered outdoor space found. Waiting for shop walls or an interior."; break;
-            case ShopProbe::Enclosed: instruction=L"Shop floor located. Waiting for room to place both suspects."; break;
+            case ShopProbe::NoFloor: instruction=ZW(L"Waiting for a confirmed shop floor or street-level floor collision."); break;
+            case ShopProbe::NoCeiling: instruction=ZW(L"Ground found. Waiting for a confirmed shop interior or ceiling."); break;
+            case ShopProbe::OpenSides: instruction=ZW(L"Covered outdoor space found. Waiting for shop walls or an interior."); break;
+            case ShopProbe::Enclosed: instruction=ZW(L"Shop floor located. Waiting for room to place both suspects."); break;
         }
         return false;
     }
@@ -389,10 +389,10 @@ struct PriorityScene {
         return false;
     }
     void setup(Ped me,Vector3 here,Vector3 anchor) {
-        if(!vh::runtime.spawnPed) { instruction=L"Ped spawning unavailable on this build. Request relief."; return; }
+        if(!vh::runtime.spawnPed) { instruction=ZW(L"Ped spawning unavailable on this build. Request relief."); return; }
         if(call->incident==Incident::Medical) {
             for(auto id:{MedicalScene::readHealth,MedicalScene::readMaximum,MedicalScene::setHealth})
-                if(!vh::runtime.exists(id)) {instruction=L"Patient health interface unavailable on this build. Request relief."; return;}
+                if(!vh::runtime.exists(id)) {instruction=ZW(L"Patient health interface unavailable on this build. Request relief."); return;}
             if(!exists(medicalScene.patient)) {
                 Vector3 spot=arrowForecourt;
                 auto clear=[&](Vector3 p){return distance(here,p)>1.6f && !exists(GET_CLOSEST_VEHICLE(p,2.5f,0,70));};
@@ -403,16 +403,16 @@ struct PriorityScene {
                         Vector3 sample{arrowForecourt.x+offset.x,arrowForecourt.y+offset.y,arrowForecourt.z,0};
                         if(safeFloor(sample,spot,0) && std::abs(spot.z-arrowForecourt.z)<1.5f && clear(spot)) {found=true;break;}
                     }
-                    if(!found) {instruction=L"Forecourt blocked. Waiting for clear space for the patient.";return;}
+                    if(!found) {instruction=ZW(L"Forecourt blocked. Waiting for clear space for the patient.");return;}
                 }
-                if(!spawn(0,spot,0.f)) {instruction=L"Patient placement unconfirmed. Dispatch will retry.";return;}
+                if(!spawn(0,spot,0.f)) {instruction=ZW(L"Patient placement unconfirmed. Dispatch will retry.");return;}
                 // Move the verified handle out of the suspect list before any other patrol work.
                 medicalScene.patient=std::exchange(incidentPeds[0],Ped{});
             }
             if(!medicalScene.prepare(assignment,generation)) {
-                instruction=L"Could not confirm a living injured patient. Request relief or retry.";return;
+                instruction=ZW(L"Could not confirm a living injured patient. Request relief or retry.");return;
             }
-            started=true;instruction=L"Patient located on the forecourt. Approach and request EMS.";
+            started=true;instruction=ZW(L"Patient located on the forecourt. Approach and request EMS.");
             report(instruction);return;
         }
         if(call->incident==Incident::StoreAlarm) {
@@ -437,17 +437,17 @@ struct PriorityScene {
                 const bool onFloor=std::abs(position(ped).z-storeFloorZ[i])<=1.5f;
                 const auto room=GET_INTERIOR_FROM_ENTITY(ped);
                 if(onFloor && !coveredStoreFloor[i] && !room && GetTickCount64()<storeRoomDeadline[i]) {
-                    instruction=L"Waiting for the 24/7 interior to finish loading."; return;
+                    instruction=ZW(L"Waiting for the 24/7 interior to finish loading."); return;
                 }
                 if(!onFloor || (!coveredStoreFloor[i] && room!=storeInterior)) {
                     vh::invoke<void>(0x066C9A3A33F10EBFull,&ped);
                     ped={};
-                    instruction=L"Store interior still loading. Dispatch will retry."; return;
+                    instruction=ZW(L"Store interior still loading. Dispatch will retry."); return;
                 }
                 constexpr uint64_t isVisible=0x805BFB3500369134ull;
                 if(vh::runtime.exists(isVisible) && !vh::invoke<bool>(isVisible,ped)) {
                     vh::invoke<void>(0x37B27ED0E86B4B03ull,ped,TRUE);
-                    instruction=L"Waiting for a store suspect to become visible."; return;
+                    instruction=ZW(L"Waiting for a store suspect to become visible."); return;
                 }
                 if(storeRoomDeadline[i]) {
                     if(vh::runtime.exists(blockAmbientEvents)) vh::invoke<void>(blockAmbientEvents,ped,TRUE);
@@ -465,12 +465,12 @@ struct PriorityScene {
             loot.give(runner);
             if(!current()){loot.clear();return;}
             const bool witness=tryStoreClerk(me,here,anchor);
-            instruction=witness?L"The clerk is at the counter. Locate both robbers.":L"Two robbers inside. Approach the shop entrance on foot.";
+            instruction=witness?ZW(L"The clerk is at the counter. Locate both robbers."):ZW(L"Two robbers inside. Approach the shop entrance on foot.");
             reportShop(instruction);
             return;
         }
         if(call->incident==Incident::Pursuit) {
-            if(!vh::runtime.spawn) { instruction=L"Vehicle spawner unavailable. Request relief."; return; }
+            if(!vh::runtime.spawn) { instruction=ZW(L"Vehicle spawner unavailable. Request relief."); return; }
             alignas(16) Vector3 road{};
             alignas(16) float heading=0;
             if(!exists(vehicle)) {
@@ -478,12 +478,12 @@ struct PriorityScene {
                 if(!clearRoad(anchor,here,road,heading,true)) {
                     if(std::hypot(anchor.x-arrowForecourt.x,anchor.y-arrowForecourt.y)>=25.f ||
                        distance(here,arrowForecourt)<5.f || exists(GET_CLOSEST_VEHICLE(arrowForecourt,4.5f,0,70))) {
-                        instruction=L"Waiting for space on Route 1 or the Arrow Gas forecourt."; return;
+                        instruction=ZW(L"Waiting for space on Route 1 or the Arrow Gas forecourt."); return;
                     }
                     road=arrowForecourt; heading=GET_ENTITY_HEADING(me);
                 }
                 if(!vh::runtime.spawn(::fleet::marked[2].model,road,heading,&vehicle) || !exists(vehicle)) {
-                    instruction=L"Suspect vehicle still loading. Dispatch will retry."; return;
+                    instruction=ZW(L"Suspect vehicle still loading. Dispatch will retry."); return;
                 }
                 if(!current()) return;
                 auto onRoad=[&] {
@@ -496,7 +496,7 @@ struct PriorityScene {
                 if(!exists(vehicle) || !onRoad()) {
                     if(exists(vehicle)) vh::invoke<void>(0x73B58F071DF56F62ull,&vehicle);
                     vehicle={};
-                    instruction=L"Suspect vehicle missed the road. Dispatch will retry."; return;
+                    instruction=ZW(L"Suspect vehicle missed the road. Dispatch will retry."); return;
                 }
                 vh::invoke<void>(0x37B27ED0E86B4B03ull,vehicle,TRUE);
             }
@@ -506,10 +506,10 @@ struct PriorityScene {
             }
             auto driver=incidentPeds[0];
             if(GET_PED_IN_VEHICLE_SEAT(vehicle,-1)!=driver) {
-                if(!IS_VEHICLE_SEAT_FREE(vehicle,-1)) { instruction=L"Suspect vehicle occupied. Request relief."; return; }
+                if(!IS_VEHICLE_SEAT_FREE(vehicle,-1)) { instruction=ZW(L"Suspect vehicle occupied. Request relief."); return; }
                 SET_PED_INTO_VEHICLE(driver,vehicle,-1);
                 if(GET_PED_IN_VEHICLE_SEAT(vehicle,-1)!=driver) {
-                    instruction=L"Waiting for the suspect to take the driver's seat."; return;
+                    instruction=ZW(L"Waiting for the suspect to take the driver's seat."); return;
                 }
             }
             if(vh::runtime.exists(blockAmbientEvents)) vh::invoke<void>(blockAmbientEvents,driver,TRUE);
@@ -518,7 +518,7 @@ struct PriorityScene {
             driverSurrenders=nextPlan(previousDriver,2)==0;
             sightTime=GetTickCount64(); lastSeen=position(driver);
             driverWaiting=true; started=true;
-            instruction=L"Occupied stolen Buffalo located. Approach the vehicle marker.";
+            instruction=ZW(L"Occupied stolen Buffalo located. Approach the vehicle marker.");
             report(instruction);
             return;
         }
@@ -558,18 +558,18 @@ struct PriorityScene {
             if(distance(here,anchor)>20.f || !IS_PED_ON_FOOT(me) || GET_INTERIOR_FROM_ENTITY(me) ||
                !gps::validDestination({here.x,here.y,here.z})) {
                 walked.reset();
-                instruction=L"Walk onto the forecourt near the call marker."; return;
+                instruction=ZW(L"Walk onto the forecourt near the call marker."); return;
             }
             if(!walked || distance(*walked,here)>16.f || std::abs(walked->z-here.z)>2.f) walked=here;
             spot=*walked;
             if(!clearSpot(spot)) {
                 if(distance(here,spot)>=3.f) walked=here;
-                instruction=L"Walk a few metres across the forecourt, clear of parked cars."; return;
+                instruction=ZW(L"Walk a few metres across the forecourt, clear of parked cars."); return;
             }
         }
         if(!exists(incidentPeds[0]) && !spawn(0,spot,GET_ENTITY_HEADING(me))) return;
         started=true;
-        instruction=L"Gunman located on the forecourt.";
+        instruction=ZW(L"Gunman located on the forecourt.");
         report(instruction);
     }
     void shopWait() {
@@ -582,7 +582,7 @@ struct PriorityScene {
             finish(); call=next; generation=shiftId; assignment=job.assignment;
             if(call && call->incident==Incident::StoreAlarm) {
                 wchar_t where[120];
-                swprintf_s(where,L"Assignment %u, tracking shop at X %.1f, Y %.1f.",assignment,job.point.x,job.point.y);
+                swprintf_s(where,ZW(L"Assignment %u, tracking shop at X %.1f, Y %.1f."),assignment,job.point.x,job.point.y);
                 reportShop(where);
             }
         }
@@ -596,13 +596,13 @@ struct PriorityScene {
             const auto range=std::hypot(here.x-origin.x,here.y-origin.y);
             const auto now=GetTickCount64();
             if(call->incident==Incident::StoreAlarm && std::isfinite(range)) {
-                const auto metres=std::to_wstring(std::lround(range))+L" m from shop.";
-                if(!shopTracked) { reportShop(L"First officer position: "+metres); shopTracked=true; }
+                const auto metres=std::to_wstring(std::lround(range))+ZW(L" m from shop.");
+                if(!shopTracked) { reportShop(ZW(L"First officer position: ")+metres); shopTracked=true; }
                 if(range<=sceneStreamingRadius && !shopStreamReached) {
-                    reportShop(L"Entered 175 m streaming radius at "+metres); shopStreamReached=true;
+                    reportShop(ZW(L"Entered 175 m streaming radius at ")+metres); shopStreamReached=true;
                 }
                 if(range<=suspectSpawnRadius && !shopPlacementReached) {
-                    reportShop(L"Entered 100 m suspect placement radius at "+metres); shopPlacementReached=true;
+                    reportShop(ZW(L"Entered 100 m suspect placement radius at ")+metres); shopPlacementReached=true;
                 }
             }
             const bool stream=range<=sceneStreamingRadius && now>=nextStream;
@@ -616,7 +616,7 @@ struct PriorityScene {
                     if(place && std::isfinite(here.z)) { origin.z=here.z; checkStoreEnclosure=true; }
                     else {
                         requestSceneCollision(origin); nextStream=now+1000; retry=now+500;
-                        constexpr auto waiting=L"Waiting for street-level collision at the 24/7.";
+                        const auto waiting=ZW(L"Waiting for street-level collision at the 24/7.");
                         instruction=waiting; shopWait(); publish(instruction); return;
                     }
                 }
@@ -641,7 +641,7 @@ struct PriorityScene {
         if(!current()) return;
         if(call->incident==Incident::StoreAlarm && tryStoreClerk(me,here,origin)) {
             releaseModels();
-            reportShop(L"The clerk is inside the store. Approach to ask about the alarm.");
+            reportShop(ZW(L"The clerk is inside the store. Approach to ask about the alarm."));
         }
         if(call->incident==Incident::StoreAlarm)establishShopContact(me,here,origin);
         if(call->incident==Incident::Medical) {
@@ -706,7 +706,7 @@ struct PriorityScene {
                 driverWaiting=false; driveIssued=true; buffaloLocator.start(ped,GetTickCount64());
                 if(exists(vehicle) && GET_PED_IN_VEHICLE_SEAT(vehicle,-1)==ped) {
                     flight.start(ped,vehicle,me,GetTickCount64(),(1u<<3)|(1u<<4));
-                    instruction=L"Buffalo fleeing! Keep the driver in sight.";
+                    instruction=ZW(L"Buffalo fleeing! Keep the driver in sight.");
                     report(instruction);
                 } else if(exists(vehicle) && vh::runtime.exists(handbrake)) vh::invoke<void>(handbrake,vehicle,FALSE);
             }
@@ -715,10 +715,10 @@ struct PriorityScene {
             if(call->incident==Incident::Pursuit && driveIssued &&
                (!exists(vehicle) || GET_PED_IN_VEHICLE_SEAT(vehicle,-1)!=ped) && IS_PED_ON_FOOT(ped)) {
                 driveIssued=false;
-                if(driverSurrenders) {TASK_HANDS_UP(ped,-1,me,-1,0); instruction=L"Driver is surrendering. Approach to cuff.";}
-                else {TASK_FLEE_PED(ped,me,0,-1); instruction=L"Driver is running. Follow on foot.";}
+                if(driverSurrenders) {TASK_HANDS_UP(ped,-1,me,-1,0); instruction=ZW(L"Driver is surrendering. Approach to cuff.");}
+                else {TASK_FLEE_PED(ped,me,0,-1); instruction=ZW(L"Driver is running. Follow on foot.");}
                 if(hadVisual) report(instruction);
-                else instruction=L"Visual lost. Search the last known street.";
+                else instruction=ZW(L"Visual lost. Search the last known street.");
             }
             if(call->incident==Incident::Shooting && !combatIssued) {
                 if(!weaponRequested) {
@@ -742,23 +742,23 @@ struct PriorityScene {
                 }
                 if(IS_PED_ARMED(ped,4)) {
                     TASK_COMBAT_PED(ped,me,0,0,0,0); combatIssued=true;
-                    instruction=L"Armed suspect engaging. Resolve the encounter.";
+                    instruction=ZW(L"Armed suspect engaging. Resolve the encounter.");
                     report(instruction);
                 } else if(GetTickCount64()>=weaponTimeout) {
                     TASK_HANDS_UP(ped,-1,me,-1,0); combatIssued=true;
-                    instruction=L"Weapon issue unconfirmed. Suspect is surrendering.";
+                    instruction=ZW(L"Weapon issue unconfirmed. Suspect is surrendering.");
                 }
             }
         }
         if(!finished) {
             if(count==2 && (results[0]==Result::Cuffed || results[1]==Result::Cuffed))
-                instruction=L"One detained. Account for the remaining suspect.";
+                instruction=ZW(L"One detained. Account for the remaining suspect.");
             publish(instruction); return;
         }
         bool down=false,escaped=false;
         for(size_t i=0;i<count;++i) { down|=results[i]==Result::Down; escaped|=results[i]==Result::Escaped; }
-        if(count==1) publish(escaped?L"Suspect escaped. Dispatch issued a lookout.":down?L"Suspect down. Dispatch notified.":L"Suspect in custody.",true);
-        else if(results[0]==results[1]) publish(escaped?L"Both robbers escaped. Lookout issued.":down?L"Both robbers down. Dispatch notified.":L"Both robbers in custody.",true);
-        else publish(down && escaped?L"One robber down. One escaped.":down?L"One robber in custody. One down.":L"One robber in custody. One escaped.",true);
+        if(count==1) publish(escaped?ZW(L"Suspect escaped. Dispatch issued a lookout."):down?ZW(L"Suspect down. Dispatch notified."):ZW(L"Suspect in custody."),true);
+        else if(results[0]==results[1]) publish(escaped?ZW(L"Both robbers escaped. Lookout issued."):down?ZW(L"Both robbers down. Dispatch notified."):ZW(L"Both robbers in custody."),true);
+        else publish(down && escaped?ZW(L"One robber down. One escaped."):down?ZW(L"One robber in custody. One down."):ZW(L"One robber in custody. One escaped."),true);
     }
 };

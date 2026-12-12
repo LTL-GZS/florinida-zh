@@ -51,16 +51,16 @@ struct PickupUnit {
         intake={}; nextIntakeTry=0;nextBrake=stillSince=0;initialRange=0;brakeHeld=false;
     }
     std::wstring request(Ped me,unsigned generation,bool (*appearanceReady)(Vehicle)) {
-        if(car.valid()) return pickupPassenger.valid()?L"Transport is taking a prisoner to intake.":L"Transport already assigned. Meet the car at the curb.";
+        if(car.valid()) return pickupPassenger.valid()?ZW(L"Transport is taking a prisoner to intake."):ZW(L"Transport already assigned. Meet the car at the curb.");
         if(!(stage==Custody::Cuffed || stage==Custody::Dragging) || !exists(suspect) ||
-           !hasCustodyRestraint(suspect) || !(closeTo(me,suspect,5.f) || (stage==Custody::Dragging && IS_ENTITY_ATTACHED_TO_ENTITY(suspect,me)))) return L"Bring a cuffed subject to the curb on foot.";
+           !hasCustodyRestraint(suspect) || !(closeTo(me,suspect,5.f) || (stage==Custody::Dragging && IS_ENTITY_ATTACHED_TO_ENTITY(suspect,me)))) return ZW(L"Bring a cuffed subject to the curb on foot.");
         if(!sites[Jail].set || !vh::runtime.spawn || !vh::runtime.spawnPed)
-            return L"Transport needs a configured jail and the vehicle and officer spawners.";
-        if(GET_INTERIOR_FROM_ENTITY(me) || !IS_PED_ON_FOOT(me)) return L"Request transport outside beside a road.";
+            return ZW(L"Transport needs a configured jail and the vehicle and officer spawners.");
+        if(GET_INTERIOR_FROM_ENTITY(me) || !IS_PED_ON_FOOT(me)) return ZW(L"Request transport outside beside a road.");
         const auto jail=sites[Jail].p;
         float heading=0;
         Vector3 start{};
-        if(!locateApproach(me,curb,start,heading))return L"No clear approach for a transport unit. Try the next curb.";
+        if(!locateApproach(me,curb,start,heading))return ZW(L"No clear approach for a transport unit. Try the next curb.");
         jailRoad={jail.x,jail.y,jail.z,0};
         float jailHeading=0;
         if(vh::runtime.exists(0x34DBCCABDC3002B3ull))roadAt(jailRoad,jailRoad,jailHeading,25.f);
@@ -69,27 +69,27 @@ struct PickupUnit {
         const auto& trim=::fleet::marked[0];
         constexpr auto crew=::fleet::keyLentoOfficer;
         FleetModel model(trim.model),crewModel(crew);
-        if(!model.wait(generation) || !crewModel.wait(generation))return L"Transport vehicle or officer model could not be loaded. You retain custody.";
+        if(!model.wait(generation) || !crewModel.wait(generation))return ZW(L"Transport vehicle or officer model could not be loaded. You retain custody.");
         if(!sameShift(generation) || PLAYER_PED_ID()!=me || !clearApproach(start) ||
-           !vh::runtime.spawn(trim.model,start,heading,&car) || !exists(car)) {finish();return L"Transport vehicle unavailable. Retry pickup.";}
-        if(vh::invoke<uint64_t>(modelOf,car)!=trim.model){finish();return L"Transport vehicle model could not be confirmed. You retain custody.";}
+           !vh::runtime.spawn(trim.model,start,heading,&car) || !exists(car)) {finish();return ZW(L"Transport vehicle unavailable. Retry pickup.");}
+        if(vh::invoke<uint64_t>(modelOf,car)!=trim.model){finish();return ZW(L"Transport vehicle model could not be confirmed. You retain custody.");}
         auto side=GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(car,{-2.f,0,0,0});
         if(!fitMarkedTrim(car,trim,appearanceReady) && !(vh::runtime.exists(getPart) &&
            vh::invoke<unsigned>(getPart,car,liverySlot)==trim.livery && vh::invoke<unsigned>(getPart,car,roofSlot)==trim.bar)){
-            finish();return L"Transport vehicle markings unavailable. You retain custody.";}
-        if(!IS_VEHICLE_SEAT_FREE(car,-1)){finish();return L"Transport driver seat occupied. You retain custody.";}
+            finish();return ZW(L"Transport vehicle markings unavailable. You retain custody.");}
+        if(!IS_VEHICLE_SEAT_FREE(car,-1)){finish();return ZW(L"Transport driver seat occupied. You retain custody.");}
         if(!vh::runtime.spawnPed(crew,side,heading,&driver) || !exists(driver) || vh::invoke<uint64_t>(modelOf,driver)!=crew){
-            finish();return L"Transport officer could not be placed. You retain custody.";}
+            finish();return ZW(L"Transport officer could not be placed. You retain custody.");}
         if(vh::runtime.exists(blockAmbientEvents))vh::invoke<void>(blockAmbientEvents,driver,TRUE);
         SET_PED_INTO_VEHICLE(driver,car,-1);
         for(int i=0;i<30 && exists(car) && GET_PED_IN_VEHICLE_SEAT(car,-1)!=driver;++i) vh::runtime.wait(0);
         if(!exists(car) || GET_PED_IN_VEHICLE_SEAT(car,-1)!=driver || !sameShift(generation) || !exists(prisoner) ||
-           PLAYER_PED_ID()!=me || IS_PED_DEAD_OR_DYING(me,FALSE)) {finish();return L"Transport dispatch cancelled.";}
+           PLAYER_PED_ID()!=me || IS_PED_DEAD_OR_DYING(me,FALSE)) {finish();return ZW(L"Transport dispatch cancelled.");}
         vh::invoke<void>(0x37B27ED0E86B4B03ull,car,TRUE);
         vh::invoke<void>(0x37B27ED0E86B4B03ull,driver,TRUE);
         shiftId=generation; pickupSubject=prisoner; intake=currentIntake; expires=GetTickCount64()+120000;
         initialRange=distance(position(car),curb);drive(curb);
-        return L"Transport dispatched. Stay with the prisoner for handoff.";
+        return ZW(L"Transport dispatched. Stay with the prisoner for handoff.");
     }
     void update(Ped me,bool duty,unsigned generation) {
         if(!car.valid()) return;
@@ -98,12 +98,12 @@ struct PickupUnit {
            !exists(driver) || IS_PED_DEAD_OR_DYING(driver,FALSE) || !exists(car) ||
            ((handoff==Handoff::Arriving || handoff==Handoff::Driving) && GET_PED_IN_VEHICLE_SEAT(car,-1)!=driver) || GetTickCount64()>expires ||
            (!carrying && (suspect!=pickupSubject || stage==Custody::Seated || !hasCustodyRestraint(suspect)))) {
-            finish(); report(carrying?L"Transport tracking ended. Intake unconfirmed.":L"Pickup cancelled. No prisoner transferred."); return;
+            finish(); report(carrying?ZW(L"Transport tracking ended. Intake unconfirmed."):ZW(L"Pickup cancelled. No prisoner transferred.")); return;
         }
         marker.update("Prisoner transport",position(car),"blip_style_mission",false,"blip_car",true);
         if(carrying) {
             if(!exists(pickupPassenger) || GET_PED_IN_VEHICLE_SEAT(car,passengerSeat)!=pickupPassenger) {
-                finish(); report(L"Prisoner left transport. Intake unconfirmed."); return;
+                finish(); report(ZW(L"Prisoner left transport. Intake unconfirmed.")); return;
             }
             if(handoff==Handoff::Returning){
                 if(GET_PED_IN_VEHICLE_SEAT(car,-1)!=driver){
@@ -137,7 +137,7 @@ struct PickupUnit {
                 if(vh::runtime.exists(handbrake)){vh::invoke<void>(handbrake,car,TRUE);brakeHeld=true;}
                 handoff=Handoff::Collecting;nextWalk=now+7000;
                 TASK_LEAVE_VEHICLE(driver,car,0,{},0,0);
-                report(L"Transport parked. Officer collecting the prisoner.");
+                report(ZW(L"Transport parked. Officer collecting the prisoner."));
             }
         }
         if(!stopped || GET_ENTITY_SPEED(car)>1.f)return;
@@ -159,7 +159,7 @@ struct PickupUnit {
             if(!IS_ENTITY_ATTACHED_TO_ENTITY(suspect,driver))return;
             handoff=Handoff::Escorting;nextWalk=0;
         }
-        if(!IS_ENTITY_ATTACHED_TO_ENTITY(suspect,driver)){finish();report(L"Transport escort interrupted. You retain custody.");return;}
+        if(!IS_ENTITY_ATTACHED_TO_ENTITY(suspect,driver)){finish();report(ZW(L"Transport escort interrupted. You retain custody."));return;}
         if(!closeTo(driver,car,3.8f)){
             if(now>=nextWalk){vh::invoke<void>(0x14F2E77D95F8EDBAull,driver,car,12000,2.2f,1.3f);nextWalk=now+12000;}
             return;
@@ -168,7 +168,7 @@ struct PickupUnit {
         if(seat<1) return;
         DETACH_ENTITY(suspect,TRUE,TRUE);
         auto failedHandoff=[&] {
-            finish();report(L"Pickup seat unavailable. You retain custody.");
+            finish();report(ZW(L"Pickup seat unavailable. You retain custody."));
         };
         if(stage!=Custody::Cuffed || !sameShift(generation) || !exists(car) || !exists(suspect) ||
            GET_ENTITY_SPEED(car)>1.f || !IS_VEHICLE_SEAT_FREE(car,seat)) {failedHandoff();return;}
@@ -183,7 +183,7 @@ struct PickupUnit {
         if(releasedWithCustody==suspect) releasedWithCustody={};
         reset(); expires=GetTickCount64()+240000;
         handoff=Handoff::Returning;nextWalk=0;
-        report(L"Prisoner aboard. Transport has custody. You can detain another subject.");
+        report(ZW(L"Prisoner aboard. Transport has custody. You can detain another subject."));
     }
 };
 PickupUnit transportUnit;

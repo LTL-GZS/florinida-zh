@@ -14,6 +14,7 @@
 #include <utility>
 #include "patrol/store-alarm.hpp"
 #include "patrol/prompt-label.hpp"
+#include "i18n/zh.hpp"
 
 namespace patrol {
 using namespace api;
@@ -79,23 +80,23 @@ void enqueueLocked(Request r){
         for(const auto& earlier:assistanceQueue)applyMark(earlier);
     }
     if(!busy){pending=r;busy=true;return;}
-    if(!isAssistance(r.action)){message=L"Finish the current patrol action first.";return;}
+    if(!isAssistance(r.action)){message=ZW(L"Finish the current patrol action first.");return;}
     auto same=[&](const Request& other){
         return other.shift==r.shift && other.action==r.action && other.target==r.target && other.doorCar==r.doorCar;
     };
     if((processing && same(*processing)) || (pending && same(*pending)) || std::any_of(assistanceQueue.begin(),assistanceQueue.end(),same)){
-        message=L"This request is already pending.";return;
+        message=ZW(L"This request is already pending.");return;
     }
-    if(assistanceQueue.size()>=8){message=L"Dispatch queue full. Wait for a unit acknowledgment.";return;}
+    if(assistanceQueue.size()>=8){message=ZW(L"Dispatch queue full. Wait for a unit acknowledgment.");return;}
     assistanceQueue.push_back(r);
-    message=L"Request queued for dispatch.";
+    message=ZW(L"Request queued for dispatch.");
 }
 std::deque<std::wstring> sceneNotices;
 std::vector<Entry> fleet,policeModels;
 constexpr const wchar_t* siteNames[]{L"Jail",L"MotorPool",L"Armory",L"Locker",L"MotorPoolSpawn",L"Workshop"};
 static_assert(std::size(siteNames)==SiteCount);
-const std::vector<Entry> kit{{L"Service pistol - Klose K17",0x5875b5dc},{L"Shocker stun gun",0xf591e1d5},
-    {L"Baton",0x304358ed},{L"Pump action shotgun",0xf238661c},{L"Flashlight",0xeba4bbde},{L"Carbine rifle",0x298d4e30}};
+const std::vector<Entry> kit{{ZW(L"Service pistol - Klose K17"),0x5875b5dc},{ZW(L"Shocker stun gun"),0xf591e1d5},
+    {ZW(L"Baton"),0x304358ed},{ZW(L"Pump action shotgun"),0xf238661c},{ZW(L"Flashlight"),0xeba4bbde},{ZW(L"Carbine rifle"),0x298d4e30}};
 enum class Custody { None,Stopped,Fled,Arresting,Cuffed,Dragging,Seated };
 Custody stage=Custody::None;
 Ped suspect{},officer{};
@@ -132,7 +133,7 @@ void reportUnit(std::wstring msg) {
 }
 void reportShop(std::wstring msg) {
     std::lock_guard<std::mutex> lock(gate);
-    sceneNotices.push_back(L"24/7 dispatch / "+msg);
+    sceneNotices.push_back(ZW(L"24/7 dispatch / ")+msg);
 }
 bool exists(Entity e) { return e.valid() && DOES_ENTITY_EXIST(e); }
 #include "patrol/staged-siren.inc"
@@ -185,7 +186,7 @@ void runDutyWanted() {
             wanted.update(duty);
             lastMissing=0;
         } catch(const vh::Missing& missing) {
-            if(lastMissing!=missing.id) report(L"Wanted-level control unavailable on this build.");
+            if(lastMissing!=missing.id) report(ZW(L"Wanted-level control unavailable on this build."));
             lastMissing=missing.id;
         }
         if(stagedSiren) siren.update(duty,GetTickCount64());
@@ -413,58 +414,58 @@ bool attachEscort(Ped me) {
 bool sameShift(unsigned generation);
 std::wstring bookAtIntake(Ped prisoner,Intake& intake,unsigned generation) {
     constexpr uint64_t claim=0xF7D1A79123E63D77ull,remove=0x066C9A3A33F10EBFull;
-    if(!exists(prisoner) || IS_ENTITY_DEAD(prisoner)) return L"Intake cancelled. Subject unavailable.";
+    if(!exists(prisoner) || IS_ENTITY_DEAD(prisoner)) return ZW(L"Intake cancelled. Subject unavailable.");
     if(IS_ENTITY_A_MISSION_ENTITY(prisoner) && !vh::invoke<bool>(0x341ECCCD9DD4E67Full,prisoner))
-        return L"This subject is required by another script.";
-    if(!vh::runtime.exists(claim) || !vh::runtime.exists(remove)) return L"Prisoner transfer unavailable on this build.";
+        return ZW(L"This subject is required by another script.");
+    if(!vh::runtime.exists(claim) || !vh::runtime.exists(remove)) return ZW(L"Prisoner transfer unavailable on this build.");
     const auto& form=intake.form;
-    if(!form.person || !form.charges) return L"Choose charges in the booking screen first.";
+    if(!form.person || !form.charges) return ZW(L"Choose charges in the booking screen first.");
     // Persist every authorized charge before the subject can leave the game world.
     if(!intake.filed) {
         try {
             bookingDb.open(recordsPath);
             bookingDb.fileBooking(std::to_wstring(form.person),form.charges,form.proof,time(nullptr),form.hearingMinutes,form.individual);
             intake.filed=true;
-        } catch(const std::exception&) { return L"MDT could not file charges. Intake paused; subject retained."; }
+        } catch(const std::exception&) { return ZW(L"MDT could not file charges. Intake paused; subject retained."); }
     }
     vh::invoke<void>(claim,prisoner,TRUE,FALSE);
     auto handle=prisoner;
     vh::invoke<void>(remove,&handle);
-    if(exists(prisoner)) return L"Charges filed. Intake transfer unconfirmed; retry with the same charges.";
+    if(exists(prisoner)) return ZW(L"Charges filed. Intake transfer unconfirmed; retry with the same charges.");
     { std::lock_guard<std::mutex> lock(gate); intakes.push_back({generation,intake.assignment}); }
-    return L"Prisoner booked. Charges and hearing dates are in the MDT.";
+    return ZW(L"Prisoner booked. Charges and hearing dates are in the MDT.");
 }
 std::wstring custody(Action action,Ped me,Ped target={},bool aimed=false,Door selectedDoor={},std::optional<unsigned> generation={}) {
     if(aimed) {
         auto current=contextFor(me);
-        if(!target.valid() || current.target!=target || !(current.mask&flagsFor(action))) return L"Target changed or out of reach.";
-        if(action==Action::Seat && (current.door.car!=selectedDoor.car || current.door.seat!=selectedDoor.seat)) return L"Passenger door changed. Try again.";
+        if(!target.valid() || current.target!=target || !(current.mask&flagsFor(action))) return ZW(L"Target changed or out of reach.");
+        if(action==Action::Seat && (current.door.car!=selectedDoor.car || current.door.seat!=selectedDoor.seat)) return ZW(L"Passenger door changed. Try again.");
     }
 
     if(action==Action::Freeze) {
-        if(stage!=Custody::None) return L"A subject is already selected. Release them to start a new stop.";
+        if(stage!=Custody::None) return ZW(L"A subject is already selected. Release them to start a new stop.");
         Ped p=aimed?target:nearby(me,7.f);
-        if(!p.valid()) return L"No civilian within 7 m. Face or aim at a person on foot.";
+        if(!p.valid()) return ZW(L"No civilian within 7 m. Face or aim at a person on foot.");
         static std::mt19937 rng(std::random_device{}());
         bool flee=std::uniform_int_distribution<int>(0,99)(rng)<30;
         if(flee) TASK_FLEE_PED(p,me,0,-1);
         else TASK_HANDS_UP(p,-1,me,-1,0);
         suspect=p; officer=me; stage=flee?Custody::Fled:Custody::Stopped;
-        return flee?L"Subject fleeing. Catch up to cuff.":L"Freeze order issued.";
+        return flee?ZW(L"Subject fleeing. Catch up to cuff."):ZW(L"Freeze order issued.");
     }
     if(action==Action::Cuff && stage==Custody::None) {
         auto p=aimed?target:nearby(me,2.5f,TargetUse::Cuff);
-        if(!closeTo(me,p,2.5f) || !IS_PED_ON_FOOT(me)) return L"Stand beside a living subject outside a vehicle to cuff.";
+        if(!closeTo(me,p,2.5f) || !IS_PED_ON_FOOT(me)) return ZW(L"Stand beside a living subject outside a vehicle to cuff.");
         suspect=p; officer=me; stage=Custody::Stopped;
     }
-    if(!exists(suspect)) { reset(); return L"No subject. Issue a freeze order first."; }
+    if(!exists(suspect)) { reset(); return ZW(L"No subject. Issue a freeze order first."); }
     if(action==Action::Release) {
         for(size_t i=0;i<incidentPeds.size();++i) if(incidentPeds[i]==suspect) releasedFromStop[i]=true;
-        release(); return L"Subject released.";
+        release(); return ZW(L"Subject released.");
     }
     if(action==Action::Cuff) {
-        if(stage!=Custody::Fled && stage!=Custody::Stopped) return L"Subject already in custody or arrest in progress.";
-        if(!closeTo(me,suspect,2.5f) || !IS_PED_ON_FOOT(me) || !subjectOnGround(suspect)) return L"Stand beside a living subject outside a vehicle to cuff.";
+        if(stage!=Custody::Fled && stage!=Custody::Stopped) return ZW(L"Subject already in custody or arrest in progress.");
+        if(!closeTo(me,suspect,2.5f) || !IS_PED_ON_FOOT(me) || !subjectOnGround(suspect)) return ZW(L"Stand beside a living subject outside a vehicle to cuff.");
         if(std::find(incidentPeds.begin(),incidentPeds.end(),suspect)!=incidentPeds.end()) {
             std::lock_guard<std::mutex> lock(gate);
             if(desired.accepted) currentIntake.assignment=desired.assignment;
@@ -473,36 +474,36 @@ std::wstring custody(Action action,Ped me,Ped target={},bool aimed=false,Door se
             stage=Custody::Arresting; cuffAfter=GetTickCount64(); deadline=cuffAfter+9000;
             cuffApplied=true;
             vh::invoke<void>(0x69182E8B867EFC85ull,suspect);
-            return L"Cuffing downed subject. Waiting for confirmation.";
+            return ZW(L"Cuffing downed subject. Waiting for confirmation.");
         }
         CLEAR_PED_TASKS(suspect,TRUE,FALSE);
         TASK_HANDS_UP(suspect,4500,me,-1,0);
         TASK_ARREST_PED(me,suspect);
         stage=Custody::Arresting; cuffApplied=false; cuffAfter=GetTickCount64()+4200; deadline=cuffAfter+9000;
-        return L"Arrest task started. Waiting for cuffs.";
+        return ZW(L"Arrest task started. Waiting for cuffs.");
     }
     if(action==Action::Search) {
         if((stage!=Custody::Stopped && !hasCustodyRestraint(suspect)) || IS_ENTITY_DEAD(suspect))
-            return L"Stop the subject or confirm handcuffs before searching.";
-        if(!IS_PED_ON_FOOT(me) || !closeTo(me,suspect,2.5f)) return L"Stand beside the subject on foot to search.";
+            return ZW(L"Stop the subject or confirm handcuffs before searching.");
+        if(!IS_PED_ON_FOOT(me) || !closeTo(me,suspect,2.5f)) return ZW(L"Stand beside the subject on foot to search.");
         std::wstring found;
         for(const auto& item:kit) if(HAS_PED_GOT_WEAPON(suspect,static_cast<unsigned>(item.key),0,FALSE)) {
-            if(!found.empty()) found+=L", ";
+            if(!found.empty()) found+=ZW(L", ");
             found+=item.label;
         }
-        return found.empty()?L"Search complete. No armory-listed equipment found.":L"Search found: "+found;
+        return found.empty()?ZW(L"Search complete. No armory-listed equipment found."):ZW(L"Search found: ")+found;
     }
-    if(!hasCustodyRestraint(suspect)) return L"Wait for the game to confirm handcuffs.";
+    if(!hasCustodyRestraint(suspect)) return ZW(L"Wait for the game to confirm handcuffs.");
     if(action==Action::Drag) {
-        if(stage==Custody::Seated) return L"Subject assigned to a passenger seat.";
-        if(stage==Custody::Dragging) { DETACH_ENTITY(suspect,TRUE,TRUE); stage=Custody::Cuffed; return L"Drag ended."; }
-        if(!IS_PED_ON_FOOT(me) || !subjectOnGround(suspect) || !closeTo(me,suspect,3.f)) return L"Stand beside the cuffed subject outside the vehicle.";
-        return attachEscort(me)?L"Dragging cuffed subject.":L"The game declined the drag.";
+        if(stage==Custody::Seated) return ZW(L"Subject assigned to a passenger seat.");
+        if(stage==Custody::Dragging) { DETACH_ENTITY(suspect,TRUE,TRUE); stage=Custody::Cuffed; return ZW(L"Drag ended."); }
+        if(!IS_PED_ON_FOOT(me) || !subjectOnGround(suspect) || !closeTo(me,suspect,3.f)) return ZW(L"Stand beside the cuffed subject outside the vehicle.");
+        return attachEscort(me)?ZW(L"Dragging cuffed subject."):ZW(L"The game declined the drag.");
     }
     if(action==Action::Seat) {
-        if(stage==Custody::Seated) return seatRetryDeadline?L"Securing the passenger seat.":L"Subject is already seated.";
+        if(stage==Custody::Seated) return seatRetryDeadline?ZW(L"Securing the passenger seat."):ZW(L"Subject is already seated.");
         const bool escorted=stage==Custody::Dragging && IS_ENTITY_ATTACHED_TO_ENTITY(suspect,me);
-        if(!escorted && !closeTo(me,suspect,4.f)) return L"Bring the subject within reach of the passenger door.";
+        if(!escorted && !closeTo(me,suspect,4.f)) return ZW(L"Bring the subject within reach of the passenger door.");
         const auto anchor=escorted?me:suspect;
         std::vector<Vehicle> candidates;
         Door choice=selectedDoor;
@@ -522,16 +523,16 @@ std::wstring custody(Action action,Ped me,Ped target={},bool aimed=false,Door se
                 nearest=distance(position(anchor),position(candidate));
                 choice={candidate,seat};
             }
-            if(!choice.car.valid()) return nearbyCar?L"No eligible passenger seat is free.":L"No stopped vehicle within 7 m of the escort.";
+            if(!choice.car.valid()) return nearbyCar?ZW(L"No eligible passenger seat is free."):ZW(L"No stopped vehicle within 7 m of the escort.");
         }
         const auto car=choice.car;
         const int seat=choice.seat;
-        if(!closeTo(anchor,car,7.f)) return L"No vehicle within 7 m of the escort.";
+        if(!closeTo(anchor,car,7.f)) return ZW(L"No vehicle within 7 m of the escort.");
         auto canContinue=[&]{return (!generation || sameShift(*generation)) && PLAYER_PED_ID()==me &&
             exists(me) && !IS_PED_DEAD_OR_DYING(me,FALSE) && hasCustodyRestraint(suspect);};
         auto failedPlacement=[&]() -> std::wstring {
-            if(escorted && canContinue() && attachEscort(me)) return L"Passenger seat unavailable. Escort resumed.";
-            return L"Passenger placement unconfirmed. Check the subject.";
+            if(escorted && canContinue() && attachEscort(me)) return ZW(L"Passenger seat unavailable. Escort resumed.");
+            return ZW(L"Passenger placement unconfirmed. Check the subject.");
         };
         if(stage==Custody::Dragging) { DETACH_ENTITY(suspect,TRUE,TRUE); stage=Custody::Cuffed; }
         if(escorted) {
@@ -548,11 +549,11 @@ std::wstring custody(Action action,Ped me,Ped target={},bool aimed=false,Door se
         stage=Custody::Seated; transport=car; prisonerSeat=seat; seatRetryDeadline=0; nextSeatAttempt=0;
         passengerEvents(suspect,true);
         TASK_PAUSE(suspect,INT_MAX);
-        return seat==0?L"Subject seated in front passenger seat.":L"Subject seated in rear passenger seat.";
+        return seat==0?ZW(L"Subject seated in front passenger seat."):ZW(L"Subject seated in rear passenger seat.");
     }
     const auto intake=sites[Jail].p;
     if(!closeTo(me,suspect,10.f) || distance(position(suspect),{intake.x,intake.y,intake.z,0})>12.f)
-        return L"Bring the subject to the jail intake.";
+        return ZW(L"Bring the subject to the jail intake.");
     if(stage==Custody::Dragging) { DETACH_ENTITY(suspect,TRUE,TRUE); stage=Custody::Cuffed; }
     auto receipt=bookAtIntake(suspect,currentIntake,generation.value_or(0));
     if(exists(suspect)) return receipt;
@@ -588,16 +589,16 @@ void monitorPrisonerSeat() {
     forgetPrisonerSeat();
     CLEAR_PED_TASKS(suspect,TRUE,FALSE);
     stage=Custody::Cuffed;
-    report(L"Passenger seat lost. Check the subject before continuing transport.");
+    report(ZW(L"Passenger seat lost. Check the subject before continuing transport."));
 }
 void monitor(Ped me) {
     if(stage==Custody::None) return;
     if(me!=officer || !exists(me) || IS_PED_DEAD_OR_DYING(me,FALSE) || !exists(suspect) || IS_ENTITY_DEAD(suspect)) { release(); return; }
     if(stage==Custody::Seated) { monitorPrisonerSeat(); return; }
     if(stage==Custody::Arresting) {
-        if(IS_PED_CUFFED(suspect)) { stage=Custody::Cuffed; report(L"Handcuffs confirmed."); }
+        if(IS_PED_CUFFED(suspect)) { stage=Custody::Cuffed; report(ZW(L"Handcuffs confirmed.")); }
         else if(GetTickCount64()>=deadline) {
-            release(); report(L"Game did not confirm cuffs. Target the subject again to retry.");
+            release(); report(ZW(L"Game did not confirm cuffs. Target the subject again to retry."));
         }
         else if(vh::runtime.exists(0xBA0129776F5F60C5ull) && IS_PED_BEING_ARRESTED(suspect)) return;
         else if(!cuffApplied && GetTickCount64()>=cuffAfter && closeTo(me,suspect,2.5f) &&
@@ -609,34 +610,34 @@ void monitor(Ped me) {
             cuffFlagSet=true;
         }
         if(stage==Custody::Arresting && closeTo(me,suspect,1.4f)) reachForWrist(me,suspect);
-    } else if(stage==Custody::Fled && !closeTo(me,suspect,120.f)) { reset(); report(L"Subject escaped."); }
+    } else if(stage==Custody::Fled && !closeTo(me,suspect,120.f)) { reset(); report(ZW(L"Subject escaped.")); }
     else if(stage==Custody::Dragging && !IS_ENTITY_ATTACHED_TO_ENTITY(suspect,me)) stage=Custody::Cuffed;
     else if(stage==Custody::Dragging) reachForWrist(me,suspect);
 }
 std::wstring issue(Ped me,unsigned item) {
-    if(!IS_WEAPON_VALID(item)) return L"Equipment unavailable for this game build.";
+    if(!IS_WEAPON_VALID(item)) return ZW(L"Equipment unavailable for this game build.");
     bool needsAmmo=item!=0x304358ed && item!=0xeba4bbde;
     uint64_t capacity=0;
     if(needsAmmo) GET_MAX_AMMO(me,reinterpret_cast<Any>(&capacity),item);
     unsigned initial=capacity<=INT_MAX?static_cast<unsigned>(capacity):0;
     auto owns=[&]{return HAS_PED_GOT_WEAPON(me,item,0,FALSE)!=0;};
     if(!owns()) {
-        if(!gps::queueWeapon(me,item,initial)) return L"Inventory refused this item. Check carry capacity.";
+        if(!gps::queueWeapon(me,item,initial)) return ZW(L"Inventory refused this item. Check carry capacity.");
         auto until=GetTickCount64()+3000;
         while(GetTickCount64()<until && PLAYER_PED_ID()==me && !owns()) vh::runtime.wait(0);
-        if(PLAYER_PED_ID()!=me || !owns()) return L"Inventory did not confirm issue.";
+        if(PLAYER_PED_ID()!=me || !owns()) return ZW(L"Inventory did not confirm issue.");
     }
     vh::invoke<void>(0xAB6883F352096D4Dull,me,item,TRUE,0,FALSE,FALSE,0);
     if(needsAmmo) {
         auto ammo=GET_PED_AMMO_TYPE_FROM_WEAPON(me,item);
         capacity=0;
         GET_MAX_AMMO(me,reinterpret_cast<Any>(&capacity),item);
-        if(!ammo || capacity==0 || capacity>INT_MAX) return L"Item issued. Ammo capacity unavailable.";
+        if(!ammo || capacity==0 || capacity>INT_MAX) return ZW(L"Item issued. Ammo capacity unavailable.");
         int maxAmmo=static_cast<int>(capacity);
         SET_PED_AMMO_BY_TYPE(me,ammo,maxAmmo,0);
-        if(GET_PED_AMMO_BY_TYPE(me,ammo)<maxAmmo) return L"Item issued. Ammo refill unconfirmed.";
+        if(GET_PED_AMMO_BY_TYPE(me,ammo)<maxAmmo) return ZW(L"Item issued. Ammo refill unconfirmed.");
     }
-    return needsAmmo?L"Item issued. Reserve ammo full.":L"Item issued.";
+    return needsAmmo?ZW(L"Item issued. Reserve ammo full."):ZW(L"Item issued.");
 }
 // Locker models are separate, mod-owned peds. Keep the story ped available for return.
 Ped storyPed{},uniformPed{};
@@ -665,12 +666,12 @@ Ped persistentPed(unsigned record) {
     return handle.valid()?vh::invoke<Ped>(0x9351E011CE38F58Eull,handle):Ped{};
 }
 std::wstring restoreStory() {
-    if(!uniformPed.valid()) return L"Already in your story character.";
+    if(!uniformPed.valid()) return ZW(L"Already in your story character.");
     auto player=PLAYER_PED_ID();
-    if(!exists(player)) return L"Waiting for the player to restore the uniform.";
+    if(!exists(player)) return ZW(L"Waiting for the player to restore the uniform.");
     if(player==uniformPed) {
         if(!exists(storyPed) && storyRecord) storyPed=persistentPed(storyRecord);
-        if(!exists(storyPed)) return L"Story character unavailable. Retry restoration.";
+        if(!exists(storyPed)) return ZW(L"Story character unavailable. Retry restoration.");
         Vector3 pos=position(player);
         auto car=GET_VEHICLE_PED_IS_USING(player,FALSE);
         int seat=-2;
@@ -678,7 +679,7 @@ std::wstring restoreStory() {
             int count=GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(car);
             for(int i=-1;i<count && i<32;++i) if(GET_PED_IN_VEHICLE_SEAT(car,i)==player){seat=i;break;}
         }
-        if(!controlPed(storyPed)) return L"Story character switch unconfirmed. Retry.";
+        if(!controlPed(storyPed)) return ZW(L"Story character switch unconfirmed. Retry.");
         discardUniform(uniformPed);
         if(seat>=-1 && exists(car) && IS_VEHICLE_SEAT_FREE(car,seat)) SET_PED_INTO_VEHICLE(storyPed,car,seat);
         else vh::invoke<void>(0x53E25C7ADC65CCAEull,storyPed,pos,TRUE,TRUE,FALSE,0.f);
@@ -686,36 +687,36 @@ std::wstring restoreStory() {
     if(parkedStory && exists(storyPed)) applyStoryState(storyPed,*parkedStory);
     parkedStory.reset();
     uniformPed={}; storyPed={}; storyRecord=0;
-    return L"Story character restored.";
+    return ZW(L"Story character restored.");
 }
 std::wstring wear(Ped me,uint64_t model) {
     if(!model) return restoreStory();
-    if(!IS_PED_ON_FOOT(me) || stage!=Custody::None) return L"Finish the stop and stand at the locker on foot.";
+    if(!IS_PED_ON_FOOT(me) || stage!=Custody::None) return ZW(L"Finish the stop and stand at the locker on foot.");
     for(auto id:{changePed,visible,removePed,modelOf,readVisible,collisionOff,frozen,setCollision,freezePosition,0x26A8372BB81C7A4Full,0x292E82253C0F6216ull,
                  0x9A7C26AEB0891C98ull,0x9351E011CE38F58Eull,0x53E25C7ADC65CCAEull})
-        if(!vh::runtime.exists(id)) return L"Police model switching unavailable in this build.";
-    if(!vh::runtime.spawnPed || !vh::invoke<bool>(0x292E82253C0F6216ull,model)) return L"Police model unavailable in this build.";
-    if(vh::invoke<uint64_t>(modelOf,me)==model) return L"Already wearing this police model.";
+        if(!vh::runtime.exists(id)) return ZW(L"Police model switching unavailable in this build.");
+    if(!vh::runtime.spawnPed || !vh::invoke<bool>(0x292E82253C0F6216ull,model)) return ZW(L"Police model unavailable in this build.");
+    if(vh::invoke<uint64_t>(modelOf,me)==model) return ZW(L"Already wearing this police model.");
     unsigned record=storyRecord;
     if(!uniformPed.valid()) {
         for(unsigned id:{0x072b3ff4u,0xd058819fu}) if(persistentPed(id)==me){record=id;break;}
-        if(!record) return L"Wait for Jason or Lucia in free roam before changing uniform.";
+        if(!record) return ZW(L"Wait for Jason or Lucia in free roam before changing uniform.");
     }
     Ped next{};
     auto pos=GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(me,{0,1.f,0,0});
-    if(!vh::runtime.spawnPed(model,pos,GET_ENTITY_HEADING(me),&next) || !exists(next)) return L"Police model could not load.";
+    if(!vh::runtime.spawnPed(model,pos,GET_ENTITY_HEADING(me),&next) || !exists(next)) return ZW(L"Police model could not load.");
     vh::invoke<void>(visible,next,TRUE);
     const bool first=!uniformPed.valid();
     StoryState before{};
     if(first) before={vh::invoke<BOOL>(readVisible,me)!=FALSE,vh::invoke<BOOL>(collisionOff,me)==FALSE,vh::invoke<BOOL>(frozen,me)!=FALSE};
-    if(PLAYER_PED_ID()!=me || !controlPed(next)) {discardUniform(next);return L"Game declined the police model switch.";}
+    if(PLAYER_PED_ID()!=me || !controlPed(next)) {discardUniform(next);return ZW(L"Game declined the police model switch.");}
     if(first) {
         storyPed=me; storyRecord=record; parkedStory=before;
         if(exists(storyPed)) applyStoryState(storyPed,{false,false,true});
     }
     else discardUniform(uniformPed);
     uniformPed=next;
-    return L"Police model equipped.";
+    return ZW(L"Police model equipped.");
 }
 unsigned style(const char* text) {
     unsigned hash=0;
@@ -874,7 +875,7 @@ struct CallScene {
             nextStream=GetTickCount64()+1000;
         }
         if(range>(atm?suspectSpawnRadius:40.f)) return;
-        if(!vh::runtime.spawnPed) {notice(L"Scene contact unavailable: ViceHook has no ped spawner.");return;}
+        if(!vh::runtime.spawnPed) {notice(ZW(L"Scene contact unavailable: ViceHook has no ped spawner."));return;}
         if(GetTickCount64()<nextAttempt) return;
         nextAttempt=GetTickCount64()+1500;
         if(atm) anchor=sceneAnchor(now.point,here.z);
@@ -885,10 +886,10 @@ struct CallScene {
             std::abs(spot.z-anchor.z)<=4.f && distance(spot,here)>=1.6f;
         if(!safe) {
             if(!IS_PED_ON_FOOT(me) || distance(here,anchor)>16.f) {
-                notice(L"Approach the call marker on foot to meet the contact.");return;
+                notice(ZW(L"Approach the call marker on foot to meet the contact."));return;
             }
             if(!walked || distance(here,*walked)>10.f) walked=here;
-            if(distance(here,*walked)<2.f) {notice(L"Walk a few steps near the marker to give the contact room.");return;}
+            if(distance(here,*walked)<2.f) {notice(ZW(L"Walk a few steps near the marker to give the contact room."));return;}
             spot=*walked; // A position the officer just occupied on foot on this floor.
         }
         // Full model keys of three ambient tourist models in the Kerosene ped catalog.
@@ -914,11 +915,11 @@ struct CallScene {
                 witnessIncident=incident; witnessShift=current; witnessMetres=metres;
             }
             marker.update(atm?"ATM subject":"Reporting party",position(contact),"blip_style_objective");
-            notice(atm?L"Possible ATM suspect on scene. Approach the subject marker.":L"Reporting party on scene. Approach the contact marker.");
+            notice(atm?ZW(L"Possible ATM suspect on scene. Approach the subject marker."):ZW(L"Reporting party on scene. Approach the contact marker."));
             return;
         }
         nextAttempt=GetTickCount64()+10000;
-        notice(L"Scene contact could not spawn. Dispatch will retry.");
+        notice(ZW(L"Scene contact could not spawn. Dispatch will retry."));
     }
 };
 bool sameShift(unsigned generation) { std::lock_guard<std::mutex> lock(gate); return desired.duty && shift==generation; }
@@ -1005,30 +1006,30 @@ std::optional<LidarReading> currentLidar;
 ULONGLONG lidarUpdated=0;
 std::wstring workshop(Action action,Ped me,uint64_t choice) {
     auto car=GET_VEHICLE_PED_IS_USING(me,FALSE);
-    if(!exists(car) || GET_PED_IN_VEHICLE_SEAT(car,-1)!=me) return L"Drive a patrol car onto the workshop point.";
+    if(!exists(car) || GET_PED_IN_VEHICLE_SEAT(car,-1)!=me) return ZW(L"Drive a patrol car onto the workshop point.");
     auto trim=::fleet::trim(vh::invoke<uint64_t>(modelOf,car));
-    if(!trim || !::fleet::hasAppearance(car)) return L"No compatible patrol equipment for this vehicle.";
+    if(!trim || !::fleet::hasAppearance(car)) return ZW(L"No compatible patrol equipment for this vehicle.");
     if(action==Action::SaveWheels) return saveWheels(car,*trim);
     if(action==Action::CycleWheels) return cycleWheels(car,*trim);
-    if(action==Action::Paint) return fitFleetPaint(car,choice)?L"Primary paint fitted and confirmed.":paintFailure;
+    if(action==Action::Paint) return fitFleetPaint(car,choice)?ZW(L"Primary paint fitted and confirmed."):paintFailure;
     const bool scanner=action==Action::Equipment;
     if(scanner && (choice || std::find(trim->parts.begin(),trim->parts.end(),0xbae6a806)==trim->parts.end()))
-        return L"No verified police scanner for this preset.";
+        return ZW(L"No verified police scanner for this preset.");
     unsigned slot=scanner?0x8a28644c:action==Action::LightBar?roofSlot:liverySlot;
     unsigned part=scanner?0xbae6a806:action==Action::LightBar?trim->bar:trim->livery;
     unsigned current=fittedSlot(car,slot);
     if(scanner && scannerCar!=car && current==part) {
         scannerCar=car; lastScannedCar={};
-        return L"ALPR and lidar on. Face a vehicle within 35 m.";
+        return ZW(L"ALPR and lidar on. Face a vehicle within 35 m.");
     }
     if(action==Action::NextLivery){
         const auto& options=::fleet::liveries(*trim);
         auto at=std::find(options.begin(),options.end(),current);
         part=at==options.end() || ++at==options.end()?options.front():*at;
     }
-    if(action==Action::Livery && current==part) return L"Patrol livery already fitted.";
+    if(action==Action::Livery && current==part) return ZW(L"Patrol livery already fitted.");
     bool removing=(scanner || action==Action::LightBar) && current==part;
-    if(current==slot) return L"This vehicle equipment slot is unavailable.";
+    if(current==slot) return ZW(L"This vehicle equipment slot is unavailable.");
     if(removing) vh::invoke<void>(removePart,car,part);
     else vh::invoke<void>(installPart,car,part,FALSE);
     for(int i=0;i<40 && exists(car);++i){
@@ -1036,13 +1037,13 @@ std::wstring workshop(Action action,Ped me,uint64_t choice) {
         if(fitted!=slot && ((fitted==part)!=removing)) {
             if(scanner) {
                 scannerCar=removing?Vehicle{}:car; lastScannedCar={};
-                return removing?L"ALPR and lidar off.":L"ALPR and lidar on. Face a vehicle within 35 m.";
+                return removing?ZW(L"ALPR and lidar off."):ZW(L"ALPR and lidar on. Face a vehicle within 35 m.");
             }
-            return removing?L"Equipment removed.":L"Equipment fitted.";
+            return removing?ZW(L"Equipment removed."):ZW(L"Equipment fitted.");
         }
         vh::runtime.wait(50);
     }
-    return L"The game did not confirm the equipment change.";
+    return ZW(L"The game did not confirm the equipment change.");
 }
 bool activeTrafficPursuit=false;
 bool activeTrafficStop=false;
@@ -1167,18 +1168,18 @@ bool photograph(Ped who,Ped me,unsigned generation,uint64_t token,PortraitCaptur
     return false;
 }
 std::wstring askID(Ped me,Ped pinned,unsigned generation,bool fromWorld=false) {
-    if(!IS_PED_ON_FOOT(me)) return L"Step outside and approach the person or their window.";
+    if(!IS_PED_ON_FOOT(me)) return ZW(L"Step outside and approach the person or their window.");
     const auto who=selectIDSubject(me,pinned);
-    if(!who.valid()) return L"Stand beside the person or their window and face them. Aim to choose between people.";
+    if(!who.valid()) return ZW(L"Stand beside the person or their window and face them. Aim to choose between people.");
     PresentedSubject card; card.ped=who; card.fromWorld=fromWorld;
     card.male=vh::invoke<bool>(0x8B7745B99260A055ull,who);
     PortraitCapture capture;
     {std::lock_guard<std::mutex> lock(gate);card.token=++nextLicenseRequest;capture=capturePortrait;}
     card.portrait=photograph(who,me,generation,card.token,capture);
     std::lock_guard<std::mutex> lock(gate);
-    if(!desired.duty || generation!=shift) return L"ID request cancelled. Shift ended.";
+    if(!desired.duty || generation!=shift) return ZW(L"ID request cancelled. Shift ended.");
     presentedSubject=card;
-    return L"Subject presented identification.";
+    return ZW(L"Subject presented identification.");
 }
 void scanTraffic(Ped me,bool duty,unsigned generation,bool (*plateReader)(Vehicle,std::wstring&)=readPlate) {
     if(!duty || !exists(scannerCar)) scannerCar={};
@@ -1199,7 +1200,7 @@ void scanTraffic(Ped me,bool duty,unsigned generation,bool (*plateReader)(Vehicl
     std::lock_guard<std::mutex> lock(gate);
     if(generation!=shift || !desired.duty) {currentLidar.reset();lastScannedCar={};return;}
     if(sample && !sample->plate.empty() && lastScannedCar!=target) {
-        sceneNotices.push_back(L"Plate scanner / "+sample->plate);
+        sceneNotices.push_back(ZW(L"Plate scanner / ")+sample->plate);
         lastScannedCar=target;
     } else if(!sample || !sample->hasTarget || lastScannedCar!=target) lastScannedCar={};
     currentLidar=std::move(sample);
@@ -1207,8 +1208,8 @@ void scanTraffic(Ped me,bool duty,unsigned generation,bool (*plateReader)(Vehicl
 }
 #include "patrol/dialogue.inc"
 std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasAppearance) {
-    if(!sameShift(r.shift)) return L"Go on duty first.";
-    if(!exists(me) || IS_PED_DEAD_OR_DYING(me,FALSE)) return L"Player unavailable. Retry in free roam.";
+    if(!sameShift(r.shift)) return ZW(L"Go on duty first.");
+    if(!exists(me) || IS_PED_DEAD_OR_DYING(me,FALSE)) return ZW(L"Player unavailable. Retry in free roam.");
     if(r.fromWorld || (r.fromField && !isAssistance(r.action))){
         if(r.fromWorld) {
             std::lock_guard<std::mutex> lock(gate);
@@ -1218,7 +1219,7 @@ std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasA
         auto fresh=resolveField(me,r.shift,needsCar?recoveryUnit.markCandidate(me):Vehicle{});
         if(!fresh.label || fresh.action!=r.action || fresh.ped!=r.target || fresh.car!=r.doorCar ||
            (r.fromWorld && !fresh.native))
-            return L"Field target changed. Face the person or vehicle and try again.";
+            return ZW(L"Field target changed. Face the person or vehicle and try again.");
     }
     switch(r.action) {
         case Action::RequestGround: case Action::RequestAir: case Action::RequestEMS: case Action::RequestFire:
@@ -1241,12 +1242,12 @@ std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasA
         auto target=TrafficStop::aheadOf(me,false).car;
         if(!target.valid() && trafficStop.parked && exists(trafficStop.vehicle) && closeTo(me,trafficStop.vehicle,6.f))
             target=trafficStop.vehicle;
-        if(!target.valid()) return L"No vehicle directly ahead or stopped alongside.";
+        if(!target.valid()) return ZW(L"No vehicle directly ahead or stopped alongside.");
         std::wstring plate;
-        if(!readPlate(target,plate) || plate.empty()) return L"Plate unreadable. Enter the visible plate in the MDT.";
+        if(!readPlate(target,plate) || plate.empty()) return ZW(L"Plate unreadable. Enter the visible plate in the MDT.");
         auto reading=describePlate(target,plate);
         {std::lock_guard<std::mutex> lock(gate); scannedPlate=std::move(reading);}
-        return L"Plate read: "+plate;
+        return ZW(L"Plate read: ")+plate;
     }
     if(r.action==Action::SearchVehicle || r.action==Action::SearchOccupants ||
        r.action==Action::DriverOut || r.action==Action::PassengersOut) return trafficStop.inspect(r.action,me);
@@ -1266,19 +1267,19 @@ std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasA
     }
     if(r.action==Action::Pickup || r.action==Action::Book) {
         if(r.action==Action::Pickup && transportUnit.car.valid())
-            return pickupPassenger.valid()?L"Transport is taking a prisoner to intake.":L"Transport already assigned. Meet the car at the curb.";
-        if(!r.target.valid() || r.target!=suspect || !hasCustodyRestraint(suspect)) return L"Booking subject changed. Select the prisoner again.";
+            return pickupPassenger.valid()?ZW(L"Transport is taking a prisoner to intake."):ZW(L"Transport already assigned. Meet the car at the curb.");
+        if(!r.target.valid() || r.target!=suspect || !hasCustodyRestraint(suspect)) return ZW(L"Booking subject changed. Select the prisoner again.");
         if(r.form.person<=0 || !r.form.charges || (r.form.charges&~mdt::criminalCharges()) ||
            (!r.form.individual && r.form.proof>=std::size(mdt::evidence)) || !r.form.hearingMinutes || r.form.hearingMinutes>10080)
-            return L"Select at least one criminal charge and evidence.";
+            return ZW(L"Select at least one criminal charge and evidence.");
         if(r.form.individual){
             const auto witnessedMask=observedCharges(r.target);
             for(unsigned i=0;i<std::size(mdt::offenses);++i)
                 if((r.form.charges&(1u<<i)) && ((r.form.proof>>(2*i))&3u)==3u && !(witnessedMask&(1u<<i)))
-                    return L"The selected observation is unavailable for this prisoner.";
+                    return ZW(L"The selected observation is unavailable for this prisoner.");
         }
         if(currentIntake.filed && (currentIntake.form.person!=r.form.person || currentIntake.form.charges!=r.form.charges ||
-           currentIntake.form.individual!=r.form.individual || currentIntake.form.proof!=r.form.proof)) return L"Charges already filed. Retry the original booking.";
+           currentIntake.form.individual!=r.form.individual || currentIntake.form.proof!=r.form.proof)) return ZW(L"Charges already filed. Retry the original booking.");
         if(!currentIntake.filed) currentIntake.form=r.form;
         if(r.action==Action::Pickup) return transportUnit.request(me,r.shift,appearanceReady);
     }
@@ -1286,42 +1287,42 @@ std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasA
     if(r.action==Action::Issue) return issue(me,static_cast<unsigned>(r.key));
     if(r.action==Action::Wear) return wear(me,r.key);
     if(r.action==Action::Spawn) {
-        if(!vh::runtime.spawn) return L"Vehicle spawning unavailable in this runtime.";
-        if(!canIssueKeys()) return L"Fleet ignition or ownership interface unavailable on this build.";
-        if(!sites[MotorPoolSpawn].set) return L"Set MotorPoolSpawn in Florinida FR-station.ini.";
+        if(!vh::runtime.spawn) return ZW(L"Vehicle spawning unavailable in this runtime.");
+        if(!canIssueKeys()) return ZW(L"Fleet ignition or ownership interface unavailable on this build.");
+        if(!sites[MotorPoolSpawn].set) return ZW(L"Set MotorPoolSpawn in Florinida FR-station.ini.");
         auto p=sites[MotorPoolSpawn].p;
         Vector3 pad{p.x,p.y,p.z,0};
-        if(distance(position(me),pad)<2.f) return L"Step clear of the vehicle pad.";
-        if(exists(GET_CLOSEST_VEHICLE(pad,3.5f,0,70))) return L"Vehicle pad occupied.";
+        if(distance(position(me),pad)<2.f) return ZW(L"Step clear of the vehicle pad.");
+        if(exists(GET_CLOSEST_VEHICLE(pad,3.5f,0,70))) return ZW(L"Vehicle pad occupied.");
         auto trim=::fleet::trim(r.key);
         FleetModel model(r.key);
         const bool loaded=model.wait(r.shift);
         if(!sameShift(r.shift) || PLAYER_PED_ID()!=me || !exists(me) || IS_PED_DEAD_OR_DYING(me,FALSE))
-            return L"Vehicle request cancelled. Officer unavailable.";
-        if(!loaded) return L"Fleet model did not load. Select another vehicle or retry.";
-        if(!nearSite(MotorPool,position(me))) return L"Vehicle request cancelled. Return to the pickup.";
-        if(distance(position(me),pad)<2.f || exists(GET_CLOSEST_VEHICLE(pad,3.5f,0,70))) return L"Vehicle pad occupied.";
+            return ZW(L"Vehicle request cancelled. Officer unavailable.");
+        if(!loaded) return ZW(L"Fleet model did not load. Select another vehicle or retry.");
+        if(!nearSite(MotorPool,position(me))) return ZW(L"Vehicle request cancelled. Return to the pickup.");
+        if(distance(position(me),pad)<2.f || exists(GET_CLOSEST_VEHICLE(pad,3.5f,0,70))) return ZW(L"Vehicle pad occupied.");
         Vehicle car{};
         if(trim) {
             for(auto native:{installPart,getPart,applyFactoryPreset,possiblePresets,muteVehicleSirens,0x73B58F071DF56F62ull,0xF7D1A79123E63D77ull})
-                if(!vh::runtime.exists(native)) return L"Marked vehicle equipment unavailable in this build.";
+                if(!vh::runtime.exists(native)) return ZW(L"Marked vehicle equipment unavailable in this build.");
         }
         if(!vh::runtime.spawn(r.key,pad,GET_ENTITY_HEADING(me),&car) || !exists(car))
-            return L"The game declined this vehicle model.";
+            return ZW(L"The game declined this vehicle model.");
         if(trim && !fitMarkedTrim(car,*trim,appearanceReady)) {
             if(exists(car)) {
                 vh::invoke<void>(0xF7D1A79123E63D77ull,car,TRUE,TRUE);
                 auto ownedCar=car;
                 vh::invoke<void>(0x73B58F071DF56F62ull,&ownedCar);
             }
-            return L"Game did not confirm the factory police kit, wheels, livery and light bar.";
+            return ZW(L"Game did not confirm the factory police kit, wheels, livery and light bar.");
         }
         vh::invoke<void>(0x37B27ED0E86B4B03ull,car,TRUE);
         const bool stockPaint=!trim || fitFleetPaint(car,0);
         if(!sameShift(r.shift) || PLAYER_PED_ID()!=me || !exists(me) || IS_PED_DEAD_OR_DYING(me,FALSE) || !exists(car))
-            return L"Vehicle on pad. Officer unavailable for pickup.";
+            return ZW(L"Vehicle on pad. Officer unavailable for pickup.");
         constexpr int driver=-1;
-        if(!IS_VEHICLE_SEAT_FREE(car,driver)) return L"Vehicle on pad. Driver seat occupied.";
+        if(!IS_VEHICLE_SEAT_FREE(car,driver)) return ZW(L"Vehicle on pad. Driver seat occupied.");
         lastFleetCar=car;
         if(trim && fittedSlot(car,0x8a28644c)==0xbae6a806) {
             scannerCar=car;
@@ -1331,10 +1332,10 @@ std::wstring act(Request r,Ped me,bool (*appearanceReady)(Vehicle)=::fleet::hasA
         keyDeliveries.push_back({car,GetTickCount64(),false});
         SET_PED_INTO_VEHICLE(me,car,driver);
         for(int frame=0;frame<30 && exists(car);++frame) {
-            if(GET_PED_IN_VEHICLE_SEAT(car,driver)==me) return stockPaint?L"Vehicle ready. You are in the driver seat.":L"Vehicle and keys issued. Stock white paint unconfirmed.";
+            if(GET_PED_IN_VEHICLE_SEAT(car,driver)==me) return stockPaint?ZW(L"Vehicle ready. You are in the driver seat."):ZW(L"Vehicle and keys issued. Stock white paint unconfirmed.");
             vh::runtime.wait(0);
         }
-        return L"Driver seat unconfirmed. Check the vehicle pad.";
+        return ZW(L"Driver seat unconfirmed. Check the vehicle pad.");
     }
     return custody(r.action,me,r.target,r.aimed,{r.doorCar,static_cast<int>(r.key)},r.shift);
 }
@@ -1424,7 +1425,7 @@ void run() {
             }
         } catch(const vh::Missing& missing) {
             wchar_t detail[120];
-            swprintf_s(detail,L"Patrol interface %016llX unavailable.",missing.id);
+            swprintf_s(detail,ZW(L"Patrol interface %016llX unavailable."),missing.id);
             if(job || lastMissing!=missing.id) report(detail);
             lastMissing=missing.id;
         }
@@ -1442,7 +1443,7 @@ void run() {
                     }
                     else responders.update(PLAYER_PED_ID(),now.duty,generation);
                 } catch(const vh::Missing& missing) {
-                    if(lastMissing!=missing.id) {report(L"A service interface is unavailable on this build.");lastMissing=missing.id;}
+                    if(lastMissing!=missing.id) {report(ZW(L"A service interface is unavailable on this build."));lastMissing=missing.id;}
                 }
             }
             try {
@@ -1451,10 +1452,10 @@ void run() {
                     priority.update(now,generation,PLAYER_PED_ID());
             } catch(const vh::Missing& missing) {
                 if(priority.call && priority.current())
-                    priority.publish(L"Scene interface unavailable on this build. Request relief.");
+                    priority.publish(ZW(L"Scene interface unavailable on this build. Request relief."));
                 if(lastMissing!=missing.id) {
                     wchar_t detail[120];
-                    swprintf_s(detail,L"Dispatch interface %016llX unavailable.",missing.id);
+                    swprintf_s(detail,ZW(L"Dispatch interface %016llX unavailable."),missing.id);
                     report(detail);
                     lastMissing=missing.id;
                 }
@@ -1464,7 +1465,7 @@ void run() {
     }
 }
 void connect() {
-    auto h=GetModuleHandleW(L"ViceHook.dll");
+    auto h=GetModuleHandleW(ZW(L"ViceHook.dll"));
     if(!h || registered) return;
     auto& rt=vh::runtime;
     // Export signatures follow the ViceHook 0.3.2 SDK.
@@ -1484,10 +1485,10 @@ void connect() {
 }
 void readCatalog(const wchar_t* section,std::vector<Entry>& out) {
     wchar_t keys[16384]{};
-    GetPrivateProfileStringW(section,nullptr,L"",keys,static_cast<DWORD>(std::size(keys)),path.c_str());
+    GetPrivateProfileStringW(section,nullptr,ZW(L""),keys,static_cast<DWORD>(std::size(keys)),path.c_str());
     for(auto label=keys;*label;label+=wcslen(label)+1) {
         wchar_t value[64]{},*end=nullptr;
-        GetPrivateProfileStringW(section,label,L"",value,64,path.c_str());
+        GetPrivateProfileStringW(section,label,ZW(L""),value,64,path.c_str());
         auto key=wcstoull(value,&end,16);
         if(key && !*end) out.push_back({label,key});
     }
@@ -1495,25 +1496,25 @@ void readCatalog(const wchar_t* section,std::vector<Entry>& out) {
 }
 void init(HMODULE module,const std::wstring& directory) {
     owner=module;
-    path=directory+L"Florinida FR-station.ini";
-    recordsPath=directory+L"Florinida FR-records.sqlite3";
-    const auto config=directory+L"Florinida FR.ini";
-    StoreAlarm::volume=(std::min)(100u,GetPrivateProfileIntW(L"Audio",L"StoreAlarmVolume",70,config.c_str()));
-    if(GetFileAttributesW(path.c_str())==INVALID_FILE_ATTRIBUTES) path=directory+L"TKFR-station.ini";
+    path=directory+ZW(L"Florinida FR-station.ini");
+    recordsPath=directory+ZW(L"Florinida FR-records.sqlite3");
+    const auto config=directory+ZW(L"Florinida FR.ini");
+    StoreAlarm::volume=(std::min)(100u,GetPrivateProfileIntW(ZW(L"Audio"),ZW(L"StoreAlarmVolume"),70,config.c_str()));
+    if(GetFileAttributesW(path.c_str())==INVALID_FILE_ATTRIBUTES) path=directory+ZW(L"TKFR-station.ini");
     for(unsigned i=0;i<SiteCount;++i) {
         wchar_t value[160]{},extra=0;
         // Older configs used the pickup itself as the spawn pad. An explicitly
         // empty or invalid new entry still disables vehicle spawning.
         GetPrivateProfileStringW(L"Locations",siteNames[i],L"(missing)",value,160,path.c_str());
         auto& s=sites[i];
-        if(i==MotorPoolSpawn && wcscmp(value,L"(missing)")==0) {s=sites[MotorPool];continue;}
-        s.set=swscanf_s(value,L" %f , %f , %f %lc",&s.p.x,&s.p.y,&s.p.z,&extra,1u)==3 && gps::validDestination(s.p);
+        if(i==MotorPoolSpawn && wcscmp(value,ZW(L"(missing)"))==0) {s=sites[MotorPool];continue;}
+        s.set=swscanf_s(value,ZW(L" %f , %f , %f %lc"),&s.p.x,&s.p.y,&s.p.z,&extra,1u)==3 && gps::validDestination(s.p);
     }
-    readCatalog(L"Fleet",fleet);
+    readCatalog(ZW(L"Fleet"),fleet);
     // Marked presets still apply to vehicles restored from the reserve list.
     for(auto& item:fleet) if(auto trim=::fleet::trim(item.key)) item.label=trim->label;
-    readCatalog(L"PoliceModels",policeModels);
-    policeModels.push_back({L"Restore story character",0});
+    readCatalog(ZW(L"PoliceModels"),policeModels);
+    policeModels.push_back({ZW(L"Restore story character"),0});
 }
 void sync(bool duty,const char* incident,gps::Point scene,bool accepted,bool onScene) {
     static ULONGLONG next=0;
@@ -1553,13 +1554,13 @@ IncidentStatus incidentStatus(const char* id) {
     std::lock_guard<std::mutex> lock(gate);
     if(desired.accepted && desired.incident==id && statusId==id && statusShift==shift && statusAssignment==desired.assignment)
         return activeStatus;
-    if(!online) return {L"Waiting for the compatible patrol runtime and story gameplay."};
+    if(!online) return {ZW(L"Waiting for the compatible patrol runtime and story gameplay.")};
     return {};
 }
 void send(Action action,uint64_t key,Ped expected) {
     std::lock_guard<std::mutex> lock(gate);
-    if(!desired.duty) message=L"Go on duty first.";
-    else if(!online) message=L"Patrol waiting for ViceHook and story gameplay.";
+    if(!desired.duty) message=ZW(L"Go on duty first.");
+    else if(!online) message=ZW(L"Patrol waiting for ViceHook and story gameplay.");
     else {
         Request r{action,key,shift,expected};
         if(action==Action::MarkTowVehicle && towHintShift==shift){r.doorCar=towHintCar;r.aimed=r.doorCar.valid();}
@@ -1588,9 +1589,9 @@ Ped bookingSubject() {
 }
 std::wstring submitBooking(Action action,Ped subject,BookingForm form) {
     std::lock_guard<std::mutex> lock(gate);
-    if(action!=Action::Book && action!=Action::Pickup) return L"Invalid intake action.";
-    if(!desired.duty || !online || idShift!=shift || !subject.valid() || subject!=intakeSubject) return L"Booking subject changed. Select the prisoner again.";
-    if(busy) return L"Finish the current patrol action first.";
+    if(action!=Action::Book && action!=Action::Pickup) return ZW(L"Invalid intake action.");
+    if(!desired.duty || !online || idShift!=shift || !subject.valid() || subject!=intakeSubject) return ZW(L"Booking subject changed. Select the prisoner again.");
+    if(busy) return ZW(L"Finish the current patrol action first.");
     pending=Request{action,0,shift,subject,false,{},form}; busy=true;
     return {};
 }
@@ -1622,7 +1623,7 @@ void sendField(FieldHint shown){
     if(!online || !desired.duty || !shown.label)return;
     if(!currentFieldHint.label || shown.generation!=shift || currentFieldHint.generation!=shift ||
        shown.action!=currentFieldHint.action || shown.ped!=currentFieldHint.ped || shown.car!=currentFieldHint.car){
-        message=L"Field target changed. Face the person or vehicle and try again.";return;
+        message=ZW(L"Field target changed. Face the person or vehicle and try again.");return;
     }
     const bool tow=shown.action==Action::MarkTowVehicle;
     if(tow && (!fieldInteractionsAllowed || busy || currentFieldHint.screenX<0))return;

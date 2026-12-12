@@ -15,7 +15,8 @@ foreach ($name in @('README.md','LICENSE','CREDITS.md','PLAYTEST.md','TESTING.md
     'gps.hpp','patrol.hpp','patrol-audio.hpp','callouts.hpp','mdt.hpp','dialogue-menu.inc','hud-menu.inc',
     'mdt-menu.inc','radio-face.inc','radio-hotkeys.inc','patrol/NOTICE.md','patrol/ViceHook-LICENSE.txt',
     'renderer/LICENSE','renderer/README.md','renderer/build.cmd','renderer/api.h','renderer/bridge.cpp',
-    'renderer/imgui/LICENSE.txt','renderer/minhook/LICENSE.txt','renderer/tests/warp_test.cpp')) {
+    'renderer/imgui/LICENSE.txt','renderer/minhook/LICENSE.txt','renderer/tests/warp_test.cpp',
+    'i18n/zh.hpp','i18n/zh.cpp','i18n/zh-CN.json','i18n/zh-table.inc','README.zh-CN.md')) {
     $sources[$name]=$name
 }
 # Only source extensions under the build's own source and vendor directories are eligible.

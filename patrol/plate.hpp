@@ -7,7 +7,7 @@ static bool plateLayout(const BYTE* base) {
            !memcmp(base+0x4e681d0,recordCode,sizeof(recordCode));
 }
 static bool readPlateBytes(Vehicle car,char (&out)[8]) {
-    auto base=reinterpret_cast<const BYTE*>(GetModuleHandleW(L"larp-image-b99f876b74d4a77f.dll"));
+    auto base=reinterpret_cast<const BYTE*>(GetModuleHandleW(ZW(L"larp-image-b99f876b74d4a77f.dll")));
     if(!car.valid()) return false;
     __try {
         if(!plateLayout(base)) return false;

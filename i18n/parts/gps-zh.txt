@@ -1,0 +1,12 @@
+1	 | LarpCity 
+2	美洲
+3	无法确认 GPS 变更。请重试。
+4	GPS 尚未就绪。请返回游戏后重试。
+5	此游戏版本不支持 GPS。
+6	地面高度不可用。请在自由模式中重试。
+7	larp.wndproc
+8	请先设置 GPS 航点。
+9	传送已确认。
+10	游戏未处理 GPS 请求。请重试。
+11	TKFR.Dispatch.PlaceDestination.1
+12	正在更新 GPS…

@@ -1,0 +1,122 @@
+1| active warrants on file.
+2| assessed
+3| filings
+4| matching records.
+5| proposed
+6| | Hearing 
+7| | Plate 
+8| | Registered to 
+9| | Select all applicable charges.
+10| | Select evidence.
+11| | Select the evidence for this charge.
+12| | Warrant 
+13|[ ] 
+14|[x] 
+15|ABCDEF
+16|Active warrants
+17|Back
+18|BOLO
+19|Booking records unavailable. Check the MDT database and retry.
+20|Browse all people
+21|CHOOSE CHARACTER
+22|CITATION
+23|Color
+24|Confirm and schedule hearing
+25|Confirm jail booking
+26|Confirm prisoner pickup
+27|Confirm warrant request
+28|Continue to evidence
+29|Could not open the vehicle registration.
+30|Could not retrieve the presented license. Try again.
+31|COURT CASE #
+32|COURT DOCKET
+33|CRIMINAL CHARGE
+34|Date of birth
+35|Dispatch to patrol. 
+36|Done
+37|Enter 1 to 12 plate characters.
+38|EVIDENCE
+39|Expiration
+40|FALSE  /  Presented ID does not match the licensing record.
+41|File a criminal charge
+42|Fine waived
+43|Florinida FR-records.sqlite3
+44|GHIJKL
+45|Guilty
+46|Identify stopped driver
+47|Insurance
+48|Issue a ticket
+49|JAIL INTAKE / CHARGES
+50|JAIL INTAKE / EVIDENCE
+51|Key Lento records desk
+52|License confirmed. 
+53|License number
+54|LICENSE VERIFICATION
+55|Make
+56|MNOPQR
+57|MOBILE DATA TERMINAL
+58|Model
+59|Name or record number: 
+60|NAME RESULTS
+61|No active warrants.
+62|No cases on file.
+63|No criminal convictions on file.
+64|No ID has been presented this shift.
+65|No readable plate. Enter the visible plate manually.
+66|No warrants on file.
+67|Not guilty
+68|On-screen keyboard
+69|ON-SCREEN KEYBOARD
+70|One active warrant on file.
+71|Open matched person record
+72|Pending
+73|Pending criminal charges
+74|PERSON CASE HISTORY
+75|PERSON RECORD
+76|PERSON SEARCH
+77|Plate 
+78|PLATE LOOKUP
+79|Presented name
+80|Prior convictions
+81|PRIOR CONVICTIONS
+82|Reading the vehicle ahead.
+83|Record a court warrant for criminal case #
+84|Records request failed. Check storage and retry.
+85|Records unavailable. Check that the mods folder is writable, then reopen the MDT.
+86|Refresh case status
+87|Registration
+88|REQUEST ARREST WARRANT
+89|Request arrest warrant
+90|Request sent. Awaiting intake confirmation.
+91|Requesting identification.
+92|REVIEW BOOKING
+93|REVIEW FILING
+94|Run a plate
+95|Run entered plate
+96|Run plate of vehicle ahead
+97|Run stopped subject ID
+98|Search by name or ID
+99|Search names
+100|Select a case for its hearing and result.
+101|Select a conviction for the court record.
+102|Select a cuffed prisoner before booking.
+103|Select a warrant to view its criminal case.
+104|Select at least one charge.
+105|Space
+106|Space or hyphen
+107|Stop or cuff a subject first, or use Ask for ID beside a civilian.
+108|STUVWX
+109|Tags
+110|The presented ID does not match the licensing record.
+111|Traffic citations
+112|TRUE  /  Presented ID matches the licensing record.
+113|Type the plate you can see: 
+114|Unconfirmed
+115|VEHICLE REGISTRATION
+116|Verify in MDT
+117|Verify last presented ID
+118|View case history
+119|View registered owner
+120|Warrant history
+121|WARRANT HISTORY
+122|YZ0123

@@ -34,13 +34,13 @@ unsigned fittedSlot(Vehicle car,unsigned slot) {
 }
 std::wstring wheelKey(uint64_t model) {
     wchar_t value[24]{};
-    swprintf_s(value,L"%016llX",static_cast<unsigned long long>(model));
+    swprintf_s(value,ZW(L"%016llX"),static_cast<unsigned long long>(model));
     return value;
 }
 unsigned observedFleetRim(const ::fleet::Trim& trim) {
     if(path.empty() || !vh::runtime.exists(itemSlot)) return 0;
     wchar_t value[24]{},*end=nullptr;
-    GetPrivateProfileStringW(L"FleetWheels",wheelKey(trim.model).c_str(),L"",value,24,path.c_str());
+    GetPrivateProfileStringW(ZW(L"FleetWheels"),wheelKey(trim.model).c_str(),ZW(L""),value,24,path.c_str());
     if(wcslen(value)!=8) return 0;
     auto rim=wcstoul(value,&end,16);
     return rim && !*end && vh::invoke<unsigned>(itemSlot,rim)==rimSlot?rim:0;
@@ -48,17 +48,17 @@ unsigned observedFleetRim(const ::fleet::Trim& trim) {
 std::wstring saveWheels(Vehicle car,const ::fleet::Trim& trim) {
     const auto rim=fittedSlot(car,rimSlot);
     if(!rim || rim==rimSlot || !vh::runtime.exists(itemSlot) || vh::invoke<unsigned>(itemSlot,rim)!=rimSlot)
-        return L"Could not read the wheels on this vehicle.";
+        return ZW(L"Could not read the wheels on this vehicle.");
     wchar_t hex[12]{};
-    swprintf_s(hex,L"%08X",rim);
-    if(path.empty() || !WritePrivateProfileStringW(L"FleetWheels",wheelKey(trim.model).c_str(),hex,path.c_str()))
-        return L"Could not save this wheel selection.";
-    return std::wstring(L"Wheels saved for future ")+trim.label+L" units.";
+    swprintf_s(hex,ZW(L"%08X"),rim);
+    if(path.empty() || !WritePrivateProfileStringW(ZW(L"FleetWheels"),wheelKey(trim.model).c_str(),hex,path.c_str()))
+        return ZW(L"Could not save this wheel selection.");
+    return std::wstring(ZW(L"Wheels saved for future "))+trim.label+ZW(L" units.");
 }
 std::wstring cycleWheels(Vehicle car,const ::fleet::Trim& trim) {
-    if(!vh::runtime.exists(removePart)) return L"Wheel changes unavailable on this build.";
+    if(!vh::runtime.exists(removePart)) return ZW(L"Wheel changes unavailable on this build.");
     const auto current=fittedSlot(car,rimSlot);
-    if(!current || current==rimSlot) return L"Current wheel item unreadable.";
+    if(!current || current==rimSlot) return ZW(L"Current wheel item unreadable.");
     // Each alternative is a model in this chassis's catalog in the rims slot.
     const auto standard=::fleet::stockRim(trim);
     const auto alternate=trim.model==::fleet::marked[0].model || trim.model==::fleet::marked[1].model?0xad78e3e0u:0xabb1e036u;
@@ -70,7 +70,7 @@ std::wstring cycleWheels(Vehicle car,const ::fleet::Trim& trim) {
         vh::runtime.wait(0);
     }
     if(exists(car)) vh::invoke<void>(installPart,car,current,FALSE);
-    return L"Wheel change unconfirmed. Original wheels requested.";
+    return ZW(L"Wheel change unconfirmed. Original wheels requested.");
 }
 std::array<unsigned,4> matchPaints(const std::vector<unsigned>& items) {
     std::array<unsigned,4> chosen{};
@@ -94,10 +94,10 @@ std::array<unsigned,4> matchPaints(const std::vector<unsigned>& items) {
     }
     return chosen;
 }
-const wchar_t* paintFailure=L"Paint fitting unavailable on this build.";
+const wchar_t* paintFailure=ZW(L"Paint fitting unavailable on this build.");
 bool fitPrimaryPaintItem(Vehicle car,unsigned part) {
     const auto old=fittedSlot(car,primaryPaintSlot);
-    if(old==primaryPaintSlot) {paintFailure=L"The primary paint slot could not be read.";return false;}
+    if(old==primaryPaintSlot) {paintFailure=ZW(L"The primary paint slot could not be read.");return false;}
     if(old==part) return true;
     if(old) vh::invoke<void>(removePart,car,old);
     vh::invoke<void>(installPart,car,part,FALSE);
@@ -106,21 +106,21 @@ bool fitPrimaryPaintItem(Vehicle car,unsigned part) {
         vh::runtime.wait(0);
     }
     if(old && exists(car)) vh::invoke<void>(installPart,car,old,FALSE);
-    paintFailure=L"The vehicle kit did not accept this paint item.";
+    paintFailure=ZW(L"The vehicle kit did not accept this paint item.");
     return false;
 }
 bool fitFleetPaint(Vehicle car,uint64_t colour) {
-    paintFailure=L"Paint fitting unavailable on this build.";
+    paintFailure=ZW(L"Paint fitting unavailable on this build.");
     if(colour>=paintTargets.size() || !vh::runtime.exists(removePart)) return false;
     static std::array<unsigned,4> matched{};
     static bool catalogReady=false;
     if(!catalogReady) {
         auto candidates=::fleet::paintCandidates();
-        if(candidates.empty()) {paintFailure=L"The primary paint catalog is unavailable. Retry in free roam.";return false;}
+        if(candidates.empty()) {paintFailure=ZW(L"The primary paint catalog is unavailable. Retry in free roam.");return false;}
         matched=matchPaints(candidates);
         catalogReady=std::any_of(matched.begin(),matched.end(),[](unsigned id){return id!=0;});
     }
     auto part=matched[static_cast<size_t>(colour)];
-    if(!part || !exists(car)) {paintFailure=L"No usable primary paint item for this vehicle.";return false;}
+    if(!part || !exists(car)) {paintFailure=ZW(L"No usable primary paint item for this vehicle.");return false;}
     return fitPrimaryPaintItem(car,part);
 }

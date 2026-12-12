@@ -3,6 +3,7 @@
 #include <array>
 #include <string>
 #include <vector>
+#include "i18n/zh.hpp"
 
 namespace patrol {
 enum class Action { Freeze, Cuff, Drag, Seat, Release, Book, Spawn, Issue, Wear, Livery, LightBar, NextLivery, Search, Pickup, TrafficStop, EndTrafficStop, SearchVehicle, SearchOccupants, DriverOut, PassengersOut, ReadPlate,
@@ -53,7 +54,7 @@ struct PresentedSubject {Ped ped{}; bool male=false; uint64_t token=0; bool from
 using PortraitCapture=uint64_t (*)(uint64_t);
 void configurePortrait(PortraitCapture capture);
 std::optional<PresentedSubject> takePresentedSubject();
-struct IncidentStatus { const wchar_t* detail=L"Approach the assigned location."; bool started=false,finished=false; unsigned detained=0,outstanding=0; int nearestMetres=-1,spawnMetres=-1; };
+struct IncidentStatus { const wchar_t* detail=ZW(L"Approach the assigned location."); bool started=false,finished=false; unsigned detained=0,outstanding=0; int nearestMetres=-1,spawnMetres=-1; };
 IncidentStatus incidentStatus(const char* id);
 struct TowInspection { float metres; bool onFoot; };
 std::optional<TowInspection> roadsideVehicle();

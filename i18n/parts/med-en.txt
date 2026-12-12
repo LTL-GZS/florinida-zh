@@ -1,0 +1,5 @@
+1|Approach the marked patient. Use Requests > EMS and stay until the crew treats them.
+2|EMS treated the patient. Dispatch can close the medical assist.
+3|Patient contact lost. Condition unconfirmed. Notify dispatch.
+4|Patient recovered before EMS treatment. Report the recovery to dispatch.
+5|The patient died before treatment. Notify dispatch.

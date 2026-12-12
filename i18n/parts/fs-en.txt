@@ -1,0 +1,14 @@
+1| units.
+2|%016llX
+3|%08X
+4|Could not read the wheels on this vehicle.
+5|Could not save this wheel selection.
+6|Current wheel item unreadable.
+7|No usable primary paint item for this vehicle.
+8|Paint fitting unavailable on this build.
+9|The primary paint catalog is unavailable. Retry in free roam.
+10|The primary paint slot could not be read.
+11|The vehicle kit did not accept this paint item.
+12|Wheel change unconfirmed. Original wheels requested.
+13|Wheel changes unavailable on this build.
+14|Wheels saved for future 

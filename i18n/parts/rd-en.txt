@@ -1,0 +1,22 @@
+1|   H unavailable
+2|  Nearest marker: 
+3| detained / 
+4| ID checks | 
+5| outstanding.
+6| prisoners booked
+7| rad
+8|%.3f, %.3f, %.3f
+9|%.3f, %.3f, %.3f, %.6f
+10|%02u:%02u  
+11|0123456789-.,<
+12|Copied 
+13|Copy current XYZ
+14|Copy current XYZH
+15|Coroner
+16|Dispatch callback: 
+17|Dispatch | 
+18|FlorinidaFR.Input
+19|last sighting
+20|X %.2f   Y %.2f   Z %.2f
+21|XYZ   
+22|XYZH   

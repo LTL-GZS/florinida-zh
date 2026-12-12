@@ -1,0 +1,146 @@
+1| %f , %f , %f %lc
+2| location is unset in Florinida FR-station.ini.
+3| point.
+4|(missing)
+5|24/7 dispatch / 
+6|A service interface is unavailable on this build.
+7|A subject is already selected. Release them to start a new stop.
+8|ALPR and lidar off.
+9|ALPR and lidar on. Face a vehicle within 35 m.
+10|Already in your story character.
+11|Already wearing this police model.
+12|Approach the call marker on foot to meet the contact.
+13|Armory
+14|Arrest task started. Waiting for cuffs.
+15|Audio
+16|Baton
+17|Booking subject changed. Select the prisoner again.
+18|Bring the subject to the jail intake.
+19|Bring the subject within reach of the passenger door.
+20|Carbine rifle
+21|Charges already filed. Retry the original booking.
+22|Charges filed. Intake transfer unconfirmed; retry with the same charges.
+23|Choose charges in the booking screen first.
+24|Cuffing downed subject. Waiting for confirmation.
+25|Dispatch interface %016llX unavailable.
+26|Dispatch queue full. Wait for a unit acknowledgment.
+27|Drag ended.
+28|Dragging cuffed subject.
+29|Drive a patrol car onto the workshop point.
+30|Driver seat unconfirmed. Check the vehicle pad.
+31|Equipment fitted.
+32|Equipment removed.
+33|Equipment unavailable for this game build.
+34|Field target changed. Face the person or vehicle and try again.
+35|Finish the current patrol action first.
+36|Finish the stop and stand at the locker on foot.
+37|Flashlight
+38|Fleet
+39|Fleet ignition or ownership interface unavailable on this build.
+40|Fleet model did not load. Select another vehicle or retry.
+41|Freeze order issued.
+42|Game declined the police model switch.
+43|Game did not confirm cuffs. Target the subject again to retry.
+44|Game did not confirm the factory police kit, wheels, livery and light bar.
+45|Go on duty first.
+46|Go to the 
+47|Handcuffs confirmed.
+48|ID request cancelled. Shift ended.
+49|Intake cancelled. Subject unavailable.
+50|Invalid intake action.
+51|Inventory did not confirm issue.
+52|Inventory refused this item. Check carry capacity.
+53|Item issued.
+54|Item issued. Ammo capacity unavailable.
+55|Item issued. Ammo refill unconfirmed.
+56|Item issued. Reserve ammo full.
+57|Jail
+58|Locations
+59|Locker
+60|Marked vehicle equipment unavailable in this build.
+61|MDT could not file charges. Intake paused; subject retained.
+62|No civilian within 7 m. Face or aim at a person on foot.
+63|No compatible patrol equipment for this vehicle.
+64|No eligible passenger seat is free.
+65|No stopped vehicle within 7 m of the escort.
+66|No subject. Issue a freeze order first.
+67|No vehicle directly ahead or stopped alongside.
+68|No vehicle within 7 m of the escort.
+69|No verified police scanner for this preset.
+70|Passenger door changed. Try again.
+71|Passenger placement unconfirmed. Check the subject.
+72|Passenger seat lost. Check the subject before continuing transport.
+73|Passenger seat unavailable. Escort resumed.
+74|Patrol interface %016llX unavailable.
+75|Patrol livery already fitted.
+76|Patrol waiting for ViceHook and story gameplay.
+77|Plate read: 
+78|Plate scanner / 
+79|Plate unreadable. Enter the visible plate in the MDT.
+80|Player unavailable. Retry in free roam.
+81|Police model could not load.
+82|Police model equipped.
+83|Police model switching unavailable in this build.
+84|Police model unavailable in this build.
+85|Possible ATM suspect on scene. Approach the subject marker.
+86|Primary paint fitted and confirmed.
+87|Prisoner booked. Charges and hearing dates are in the MDT.
+88|Prisoner transfer unavailable on this build.
+89|Pump action shotgun
+90|Reporting party on scene. Approach the contact marker.
+91|Request queued for dispatch.
+92|Restore story character
+93|Scene contact could not spawn. Dispatch will retry.
+94|Scene contact unavailable: ViceHook has no ped spawner.
+95|Scene interface unavailable on this build. Request relief.
+96|Search complete. No armory-listed equipment found.
+97|Search found: 
+98|Securing the passenger seat.
+99|Select at least one criminal charge and evidence.
+100|Service pistol - Klose K17
+101|Set MotorPoolSpawn in Florinida FR-station.ini.
+102|Shocker stun gun
+103|Stand beside a living subject outside a vehicle to cuff.
+104|Stand beside the cuffed subject outside the vehicle.
+105|Stand beside the person or their window and face them. Aim to choose between people.
+106|Stand beside the subject on foot to search.
+107|Step clear of the vehicle pad.
+108|Step outside and approach the person or their window.
+109|Stop the subject or confirm handcuffs before searching.
+110|Story character restored.
+111|Story character switch unconfirmed. Retry.
+112|Story character unavailable. Retry restoration.
+113|Subject already in custody or arrest in progress.
+114|Subject assigned to a passenger seat.
+115|Subject escaped.
+116|Subject fleeing. Catch up to cuff.
+117|Subject is already seated.
+118|Subject presented identification.
+119|Subject released.
+120|Subject seated in front passenger seat.
+121|Subject seated in rear passenger seat.
+122|Target changed or out of reach.
+123|The game declined the drag.
+124|The game declined this vehicle model.
+125|The game did not confirm the equipment change.
+126|The selected observation is unavailable for this prisoner.
+127|This request is already pending.
+128|This subject is required by another script.
+129|This vehicle equipment slot is unavailable.
+130|Transport already assigned. Meet the car at the curb.
+131|Transport is taking a prisoner to intake.
+132|Vehicle and keys issued. Stock white paint unconfirmed.
+133|Vehicle on pad. Driver seat occupied.
+134|Vehicle on pad. Officer unavailable for pickup.
+135|Vehicle pad occupied.
+136|Vehicle ready. You are in the driver seat.
+137|Vehicle request cancelled. Officer unavailable.
+138|Vehicle request cancelled. Return to the pickup.
+139|Vehicle spawning unavailable in this runtime.
+140|Wait for Jason or Lucia in free roam before changing uniform.
+141|Wait for the game to confirm handcuffs.
+142|Waiting for the compatible patrol runtime and story gameplay.
+143|Waiting for the player to restore the uniform.
+144|Walk a few steps near the marker to give the contact room.
+145|Wanted-level control unavailable on this build.
+146|Workshop

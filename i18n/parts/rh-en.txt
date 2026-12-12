@@ -1,0 +1,9 @@
+1| / release Alt to select.
+2| for vehicles
+3|]. Press a new key, Esc to cancel or Del to clear.
+4|Action 
+5|Key 
+6|Num 
+7|Num +
+8|Police motor pool | Press 
+9|Shortcut saved: 

@@ -43,11 +43,11 @@ struct MedicalScene {
             }
         }
         switch(outcome) {
-            case Outcome::Treated: return L"EMS treated the patient. Dispatch can close the medical assist.";
-            case Outcome::Recovered: return L"Patient recovered before EMS treatment. Report the recovery to dispatch.";
-            case Outcome::Died: return L"The patient died before treatment. Notify dispatch.";
-            case Outcome::Missing: return L"Patient contact lost. Condition unconfirmed. Notify dispatch.";
-            default: return L"Approach the marked patient. Use Requests > EMS and stay until the crew treats them.";
+            case Outcome::Treated: return ZW(L"EMS treated the patient. Dispatch can close the medical assist.");
+            case Outcome::Recovered: return ZW(L"Patient recovered before EMS treatment. Report the recovery to dispatch.");
+            case Outcome::Died: return ZW(L"The patient died before treatment. Notify dispatch.");
+            case Outcome::Missing: return ZW(L"Patient contact lost. Condition unconfirmed. Notify dispatch.");
+            default: return ZW(L"Approach the marked patient. Use Requests > EMS and stay until the crew treats them.");
         }
     }
     void finish() {

@@ -46,30 +46,30 @@ void resetTalkLocked() {
 }
 const wchar_t* speakerName(TalkRole role) {
     switch(role) {
-        case TalkRole::Driver:return L"Driver";
-        case TalkRole::Passenger:return L"Passenger";
-        case TalkRole::Witness:return L"Reporting party";
-        case TalkRole::Clerk:return L"24/7 clerk";
-        case TalkRole::StoreSuspect:return L"Store suspect";
-        case TalkRole::Patient:return L"Medical patient";
-        case TalkRole::Detained:return L"Detained subject";
-        default:return L"Pedestrian";
+        case TalkRole::Driver:return ZW(L"Driver");
+        case TalkRole::Passenger:return ZW(L"Passenger");
+        case TalkRole::Witness:return ZW(L"Reporting party");
+        case TalkRole::Clerk:return ZW(L"24/7 clerk");
+        case TalkRole::StoreSuspect:return ZW(L"Store suspect");
+        case TalkRole::Patient:return ZW(L"Medical patient");
+        case TalkRole::Detained:return ZW(L"Detained subject");
+        default:return ZW(L"Pedestrian");
     }
 }
 struct WitnessAccount {std::string_view call; const wchar_t *statement,*detail;};
-constexpr WitnessAccount witnessAccounts[]{
-    {"KL-FUEL",L"They drove off before I could settle the pump.",L"I kept the pump receipt. It has the sale time and the amount."},
-    {"KL-SHOP",L"I saw them leave the store with groceries they hadn't paid for.",L"I've written down each item that was missing."},
-    {"KL-ATM",L"I used the ATM. I don't know where the wallet went.",L"The machine has a camera. You can check when I was here."},
-    {"KL-HOME",L"My parcel was on the porch when the delivery notice came through.",L"I can show you the timestamp on the doorbell recording."},
-    {"KL-DOCK",L"I found the boat rail broken this morning.",L"The marina manager knows when it was last checked."},
-    {"KL-TOW",L"The vehicle stopped pulling as I reached the forecourt exit.",L"It won't move under its own power. I could use a tow."},
-    {"KL-COLD",L"I found a sealed cooler after the ferry crew left.",L"There's a ferry sticker on it. I haven't opened it."},
-    {"KL-COLD-2",L"I left my cooler at the supermarket after my shift.",L"Check under the handle. There's a dent beside the ferry sticker."},
-    {"KL-SWIPE",L"Someone scraped my car while we were unloading.",L"There's blue paint on the door. The gas clerk may have seen the van."},
-    {"KL-SWIPE-2",L"A blue delivery van went past with its mirror cracked.",L"The pump receipt gives you the time. I couldn't read the plate."},
-    {"KL-KEYS",L"My keys were on the porch. They were gone when I came back.",L"There's a faded pelican on the fob."},
-    {"KL-KEYS-2",L"Someone turned a set of keys in at the desk.",L"Three keys, a brass tag and a faded pelican fob."}
+const WitnessAccount witnessAccounts[]{
+    {"KL-FUEZW(L",L")They drove off before I could settle the pump.",ZW(L"I kept the pump receipt. It has the sale time and the amount.")},
+    {"KL-SHOP",ZW(L"I saw them leave the store with groceries they hadn't paid for."),ZW(L"I've written down each item that was missing.")},
+    {"KL-ATM",ZW(L"I used the ATM. I don't know where the wallet went."),ZW(L"The machine has a camera. You can check when I was here.")},
+    {"KL-HOME",ZW(L"My parcel was on the porch when the delivery notice came through."),ZW(L"I can show you the timestamp on the doorbell recording.")},
+    {"KL-DOCK",ZW(L"I found the boat rail broken this morning."),ZW(L"The marina manager knows when it was last checked.")},
+    {"KL-TOW",ZW(L"The vehicle stopped pulling as I reached the forecourt exit."),ZW(L"It won't move under its own power. I could use a tow.")},
+    {"KL-COLD",ZW(L"I found a sealed cooler after the ferry crew left."),ZW(L"There's a ferry sticker on it. I haven't opened it.")},
+    {"KL-COLD-2",ZW(L"I left my cooler at the supermarket after my shift."),ZW(L"Check under the handle. There's a dent beside the ferry sticker.")},
+    {"KL-SWIPE",ZW(L"Someone scraped my car while we were unloading."),ZW(L"There's blue paint on the door. The gas clerk may have seen the van.")},
+    {"KL-SWIPE-2",ZW(L"A blue delivery van went past with its mirror cracked."),ZW(L"The pump receipt gives you the time. I couldn't read the plate.")},
+    {"KL-KEYS",ZW(L"My keys were on the porch. They were gone when I came back."),ZW(L"There's a faded pelican on the fob.")},
+    {"KL-KEYS-2",ZW(L"Someone turned a set of keys in at the desk."),ZW(L"Three keys, a brass tag and a faded pelican fob.")}
 };
 std::wstring talkReply(const TalkSession& s,Topic topic) {
     if(topic==Topic::Statement || topic==Topic::Detail) {
@@ -78,41 +78,41 @@ std::wstring talkReply(const TalkSession& s,Topic topic) {
     }
     const bool first=s.variant==0;
     switch(topic) {
-        case Topic::Symptoms:return L"I felt faint waiting here. For a moment my vision went blurry.";
-        case Topic::Onset:return L"A few minutes ago. I was standing by the pumps in the heat.";
+        case Topic::Symptoms:return ZW(L"I felt faint waiting here. For a moment my vision went blurry.");
+        case Topic::Onset:return ZW(L"A few minutes ago. I was standing by the pumps in the heat.");
         case Topic::FeelingNow:
-            if(medicalScene.outcome==MedicalScene::Outcome::Treated) return L"I'm feeling better since the medic saw me. Thank you for staying.";
-            if(medicalScene.outcome==MedicalScene::Outcome::Recovered) return L"My head feels clearer now. The dizziness has eased.";
-            return L"I can hear you. I still feel a little light-headed.";
+            if(medicalScene.outcome==MedicalScene::Outcome::Treated) return ZW(L"I'm feeling better since the medic saw me. Thank you for staying.");
+            if(medicalScene.outcome==MedicalScene::Outcome::Recovered) return ZW(L"My head feels clearer now. The dizziness has eased.");
+            return ZW(L"I can hear you. I still feel a little light-headed.");
         case Topic::Ambulance: {
-            if(medicalScene.outcome==MedicalScene::Outcome::Treated) return L"The medic's checked on me. I told them what happened.";
+            if(medicalScene.outcome==MedicalScene::Outcome::Treated) return ZW(L"The medic's checked on me. I told them what happened.");
             for(size_t i=0;i<responders.units.size();++i) {
                 const auto& u=responders.units[i];
                 if(Responders::types[i].action!=Action::RequestEMS || !u.crew.valid() || u.focus!=s.person ||
                    u.medicalAssignment!=s.assignment || u.shiftId!=s.generation) continue;
-                if(u.phase==Responders::Phase::Working) return L"I'll tell the medic about the dizziness.";
-                return L"Thanks for calling them. Could you wait here with me?";
+                if(u.phase==Responders::Phase::Working) return ZW(L"I'll tell the medic about the dizziness.");
+                return ZW(L"Thanks for calling them. Could you wait here with me?");
             }
-            if(medicalScene.outcome==MedicalScene::Outcome::Recovered) return L"I feel steadier. Please let dispatch know how I'm doing.";
-            return L"Could you ask an ambulance to come and check on me?";
+            if(medicalScene.outcome==MedicalScene::Outcome::Recovered) return ZW(L"I feel steadier. Please let dispatch know how I'm doing.");
+            return ZW(L"Could you ask an ambulance to come and check on me?");
         }
-        case Topic::Destination:return first?L"I'm headed to the marina to pick someone up.":L"I'm on my way home from work.";
-        case Topic::TripTime:return first?L"I told them I'd be there around now. They're waiting by the dock.":L"I clocked out a few minutes ago. I usually take this road.";
-        case Topic::Stop:return first?L"I saw your lights and pulled over. What happened?":L"I'm not sure why you stopped me, officer.";
-        case Topic::Vehicle:return first?L"I've been driving this car today. You can run the plate.":L"I have the paperwork here if you need to check it.";
-        case Topic::PassengerView:return first?L"I was looking out my window when we pulled over.":L"I was checking my phone. I didn't see much of the road.";
-        case Topic::Local:return first?L"I live a couple of streets from here.":L"I'm just passing through town.";
-        case Topic::Saw:return first?L"I heard traffic, but I didn't see anything I could identify.":L"I've only just got here. I didn't see what happened.";
-        case Topic::OtherWitness:return L"I don't know who else got a good look. You'd have to ask them.";
-        case Topic::Alarm:return L"I called about two people in the store. I was behind the counter.";
-        case Topic::Description:return L"I saw two of them from the counter. I can't tell you their names.";
-        case Topic::Injuries:return L"I can talk. I haven't checked on everyone else.";
-        case Topic::StoreAccount:return first?L"I was here when the alarm went off. I'll keep my hands up.":L"I hear you. I'll stay here, but I don't want to answer questions.";
-        case Topic::StorePartner:return first?L"I can only tell you what I did. Ask them yourself.":L"I'd like to talk to a lawyer first.";
-        case Topic::Needs:return first?L"Could you tell me what happens next?":L"I'd like to speak with someone before answering more questions.";
-        case Topic::Account:return first?L"I'll give you my side, but I can't speak for anyone else.":L"I'd rather not answer questions right now.";
-        case Topic::Clarify:return first?L"That's what I remember. I don't want to guess about the rest.":L"I don't have anything to add to that.";
-        default:return L"I'm listening.";
+        case Topic::Destination:return first?ZW(L"I'm headed to the marina to pick someone up."):ZW(L"I'm on my way home from work.");
+        case Topic::TripTime:return first?ZW(L"I told them I'd be there around now. They're waiting by the dock."):ZW(L"I clocked out a few minutes ago. I usually take this road.");
+        case Topic::Stop:return first?ZW(L"I saw your lights and pulled over. What happened?"):ZW(L"I'm not sure why you stopped me, officer.");
+        case Topic::Vehicle:return first?ZW(L"I've been driving this car today. You can run the plate."):ZW(L"I have the paperwork here if you need to check it.");
+        case Topic::PassengerView:return first?ZW(L"I was looking out my window when we pulled over."):ZW(L"I was checking my phone. I didn't see much of the road.");
+        case Topic::Local:return first?ZW(L"I live a couple of streets from here."):ZW(L"I'm just passing through town.");
+        case Topic::Saw:return first?ZW(L"I heard traffic, but I didn't see anything I could identify."):ZW(L"I've only just got here. I didn't see what happened.");
+        case Topic::OtherWitness:return ZW(L"I don't know who else got a good look. You'd have to ask them.");
+        case Topic::Alarm:return ZW(L"I called about two people in the store. I was behind the counter.");
+        case Topic::Description:return ZW(L"I saw two of them from the counter. I can't tell you their names.");
+        case Topic::Injuries:return ZW(L"I can talk. I haven't checked on everyone else.");
+        case Topic::StoreAccount:return first?ZW(L"I was here when the alarm went off. I'll keep my hands up."):ZW(L"I hear you. I'll stay here, but I don't want to answer questions.");
+        case Topic::StorePartner:return first?ZW(L"I can only tell you what I did. Ask them yourself."):ZW(L"I'd like to talk to a lawyer first.");
+        case Topic::Needs:return first?ZW(L"Could you tell me what happens next?"):ZW(L"I'd like to speak with someone before answering more questions.");
+        case Topic::Account:return first?ZW(L"I'll give you my side, but I can't speak for anyone else."):ZW(L"I'd rather not answer questions right now.");
+        case Topic::Clarify:return first?ZW(L"That's what I remember. I don't want to guess about the rest."):ZW(L"I don't have anything to add to that.");
+        default:return ZW(L"I'm listening.");
     }
 }
 std::vector<Entry> talkTopics(TalkRole role,Topic last) {
@@ -120,29 +120,29 @@ std::vector<Entry> talkTopics(TalkRole role,Topic last) {
     auto add=[&](const wchar_t* label,Topic topic){out.push_back({label,unsigned(topic)});};
     if(last==Topic::Main) {
         switch(role) {
-            case TalkRole::Driver: add(L"Where are you headed?",Topic::Destination);add(L"Do you know why I stopped you?",Topic::Stop);add(L"Tell me about the vehicle",Topic::Vehicle);break;
-            case TalkRole::Passenger: add(L"What did you see from your seat?",Topic::PassengerView);add(L"Where were you going?",Topic::Destination);break;
-            case TalkRole::Witness: add(L"Tell me what happened",Topic::Statement);add(L"What detail can you confirm?",Topic::Detail);break;
-            case TalkRole::Clerk: add(L"Who called in the alarm?",Topic::Alarm);add(L"How many people did you see?",Topic::Description);add(L"Is anyone hurt?",Topic::Injuries);break;
-            case TalkRole::StoreSuspect:add(L"What happened in the store?",Topic::StoreAccount);add(L"Do you need anything?",Topic::Needs);break;
-            case TalkRole::Patient:add(L"Tell me how you felt",Topic::Symptoms);add(L"How do you feel now?",Topic::FeelingNow);add(L"Talk about the ambulance",Topic::Ambulance);break;
-            case TalkRole::Detained:add(L"Do you need anything?",Topic::Needs);add(L"Do you want to give an account?",Topic::Account);break;
-            case TalkRole::Pedestrian:add(L"Are you from around here?",Topic::Local);add(L"Did you see what happened?",Topic::Saw);break;
+            case TalkRole::Driver: add(ZW(L"Where are you headed?"),Topic::Destination);add(ZW(L"Do you know why I stopped you?"),Topic::Stop);add(ZW(L"Tell me about the vehicle"),Topic::Vehicle);break;
+            case TalkRole::Passenger: add(ZW(L"What did you see from your seat?"),Topic::PassengerView);add(ZW(L"Where were you going?"),Topic::Destination);break;
+            case TalkRole::Witness: add(ZW(L"Tell me what happened"),Topic::Statement);add(ZW(L"What detail can you confirm?"),Topic::Detail);break;
+            case TalkRole::Clerk: add(ZW(L"Who called in the alarm?"),Topic::Alarm);add(ZW(L"How many people did you see?"),Topic::Description);add(ZW(L"Is anyone hurt?"),Topic::Injuries);break;
+            case TalkRole::StoreSuspect:add(ZW(L"What happened in the store?"),Topic::StoreAccount);add(ZW(L"Do you need anything?"),Topic::Needs);break;
+            case TalkRole::Patient:add(ZW(L"Tell me how you felt"),Topic::Symptoms);add(ZW(L"How do you feel now?"),Topic::FeelingNow);add(ZW(L"Talk about the ambulance"),Topic::Ambulance);break;
+            case TalkRole::Detained:add(ZW(L"Do you need anything?"),Topic::Needs);add(ZW(L"Do you want to give an account?"),Topic::Account);break;
+            case TalkRole::Pedestrian:add(ZW(L"Are you from around here?"),Topic::Local);add(ZW(L"Did you see what happened?"),Topic::Saw);break;
         }
     } else {
-        if(last==Topic::Destination) add(L"Tell me more about that trip",Topic::TripTime);
-        if(last==Topic::Stop) add(L"Can you identify the vehicle?",Topic::Vehicle);
-        if(last==Topic::Statement) add(L"What specific detail do you remember?",Topic::Detail);
-        if(last==Topic::Saw || last==Topic::Detail || last==Topic::PassengerView) add(L"Who else might have seen it?",Topic::OtherWitness);
-        if(last==Topic::Alarm) add(L"Describe who you saw",Topic::Description);
-        if(last==Topic::Description) add(L"Was anyone hurt?",Topic::Injuries);
-        if(last==Topic::StoreAccount) add(L"Do you know the other person?",Topic::StorePartner);
-        if(last==Topic::Symptoms) add(L"When did it start?",Topic::Onset);
-        if(last==Topic::Onset || last==Topic::Ambulance) add(L"How do you feel now?",Topic::FeelingNow);
-        if(last==Topic::FeelingNow || last==Topic::Symptoms) add(L"Talk about the ambulance",Topic::Ambulance);
-        if(last!=Topic::Clarify) add(L"Anything else you want to add?",Topic::Clarify);
-        add(L"Repeat your answer",last);
-        add(L"Other questions",Topic::Main);
+        if(last==Topic::Destination) add(ZW(L"Tell me more about that trip"),Topic::TripTime);
+        if(last==Topic::Stop) add(ZW(L"Can you identify the vehicle?"),Topic::Vehicle);
+        if(last==Topic::Statement) add(ZW(L"What specific detail do you remember?"),Topic::Detail);
+        if(last==Topic::Saw || last==Topic::Detail || last==Topic::PassengerView) add(ZW(L"Who else might have seen it?"),Topic::OtherWitness);
+        if(last==Topic::Alarm) add(ZW(L"Describe who you saw"),Topic::Description);
+        if(last==Topic::Description) add(ZW(L"Was anyone hurt?"),Topic::Injuries);
+        if(last==Topic::StoreAccount) add(ZW(L"Do you know the other person?"),Topic::StorePartner);
+        if(last==Topic::Symptoms) add(ZW(L"When did it start?"),Topic::Onset);
+        if(last==Topic::Onset || last==Topic::Ambulance) add(ZW(L"How do you feel now?"),Topic::FeelingNow);
+        if(last==Topic::FeelingNow || last==Topic::Symptoms) add(ZW(L"Talk about the ambulance"),Topic::Ambulance);
+        if(last!=Topic::Clarify) add(ZW(L"Anything else you want to add?"),Topic::Clarify);
+        add(ZW(L"Repeat your answer"),last);
+        add(ZW(L"Other questions"),Topic::Main);
     }
     return out;
 }
@@ -219,7 +219,7 @@ void monitorTalk(Ped me,const Dispatch& state,unsigned generation,Ped clerk,unsi
         return;
     }
     std::lock_guard<std::mutex> lock(gate);
-    if(talkView.subject==speaking.person) {resetTalkLocked();talkView.line=L"Conversation ended. The person is no longer available.";}
+    if(talkView.subject==speaking.person) {resetTalkLocked();talkView.line=ZW(L"Conversation ended. The person is no longer available.");}
     speaking={};
 }
 std::wstring talkAction(const Request& request,Ped me) {
@@ -237,7 +237,7 @@ std::wstring talkAction(const Request& request,Ped me) {
         const bool trafficOnly=choice==1;
         Ped who=talkTarget(me,request.target,state,request.shift,trafficOnly);
         if(!willingToTalk(me,who,state,request.shift) || (trafficOnly && !trafficParticipant(who,me))) {
-            const wchar_t* reason=trafficOnly?L"Approach the stopped driver or a passenger at their window.":L"Approach a person on foot and face them. Aim to choose someone in a crowd.";
+            const wchar_t* reason=trafficOnly?ZW(L"Approach the stopped driver or a passenger at their window."):ZW(L"Approach a person on foot and face them. Aim to choose someone in a crowd.");
             std::lock_guard<std::mutex> lock(gate);
             if(talkView.epoch==epoch) talkView.line=reason;
             return {};
@@ -259,7 +259,7 @@ std::wstring talkAction(const Request& request,Ped me) {
         }
         if(next.role==TalkRole::Pedestrian && (IS_ENTITY_A_MISSION_ENTITY(who) || who==incidentPeds[0] || who==incidentPeds[1])) {
             std::lock_guard<std::mutex> lock(gate);
-            if(talkView.epoch==epoch) talkView.line=L"This person is occupied. Try a different contact.";
+            if(talkView.epoch==epoch) talkView.line=ZW(L"This person is occupied. Try a different contact.");
             return {};
         }
         std::lock_guard<std::mutex> lock(gate);
@@ -267,7 +267,7 @@ std::wstring talkAction(const Request& request,Ped me) {
         speaking=std::move(next);
         talkView.epoch=nextTalkEpoch(epoch); talkView.subject=who;
         talkView.heading=speakerName(speaking.role);talkView.options=talkTopics(speaking.role,Topic::Main);
-        talkView.line=L"Choose a question.";return {};
+        talkView.line=ZW(L"Choose a question.");return {};
     }
     if(!stillTalking(me,state,request.shift)) {
         speaking.nextCheck=0; monitorTalk(me,state,request.shift,dialogueClerk,dialogueSurrenderMask);return {};
@@ -276,7 +276,7 @@ std::wstring talkAction(const Request& request,Ped me) {
     std::lock_guard<std::mutex> lock(gate);
     if(talkView.epoch!=epoch || !desired.duty || shift!=request.shift) return {};
     talkView.options=talkTopics(speaking.role,topic);talkView.epoch=nextTalkEpoch(epoch);
-    if(topic==Topic::Main) {talkView.line=L"Choose a question.";return {};}
+    if(topic==Topic::Main) {talkView.line=ZW(L"Choose a question.");return {};}
     talkView.line=talkReply(speaking,topic);talkSpeech=talkView.line;
     if(topic==Topic::Statement && speaking.role==TalkRole::Witness && desired.accepted && desired.onScene &&
        speaking.assignment==desired.assignment && speaking.call==desired.incident) {

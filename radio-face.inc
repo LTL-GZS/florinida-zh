@@ -15,12 +15,12 @@ static void paintRadioFace(float screenX) {
     constexpr uint32_t white=0xf5f9fbff, ink=0x142a36ff, quiet=0x425d69ff, teal=0x006c78ff;
     rect(0,0,w,h,0xeef3f3ff);
     rect(0,0,w,36,ink);
-    text(L"FLORINIDA FR",11,7,17,white,1);
-    text(L"KEY LENTO",w-10,9,14,0x94ddd6ff,1,2);
+    text(ZW(L"FLORINIDA FR"),11,7,17,white,1);
+    text(ZW(L"KEY LENTO"),w-10,9,14,0x94ddd6ff,1,2);
     rect(0,36,w,48,0xdbe8e8ff);
     const auto& rows=choices(state);
     text(fitLabel(title(),w-67,19),11,48,19,ink,1);
-    text(std::to_wstring(selected+1)+L"/"+std::to_wstring(rows.size()),w-10,51,15,quiet,1,2);
+    text(std::to_wstring(selected+1)+ZW(L"/")+std::to_wstring(rows.size()),w-10,51,15,quiet,1,2);
     float y=94;
     auto lines=[&](std::wstring message,bool strong,size_t maxLines){
         for(auto& line:wrapHud(std::move(message),w-24,16,maxLines)) {
@@ -46,12 +46,12 @@ static void paintRadioFace(float screenX) {
         for(const auto& line:wrapped) {
             text(line,32,lineY,17,active?white:ink,active); lineY+=19;
         }
-        if(rows[i].tool==Tool::Navigate) text(L">",w-13,y+11,16,active?white:quiet,1,2);
+        if(rows[i].tool==Tool::Navigate) text(ZW(L">"),w-13,y+11,16,active?white:quiet,1,2);
         y+=45;
     }
     rect(0,h-35,w,35,ink);
-    text(L"Alt + row",10,h-26,14,white);
-    text(L"Enter Select",w*.5f,h-26,14,white,0,1);
-    text(L"F2 Bind",w-10,h-26,14,white,0,2);
+    text(ZW(L"Alt + row"),10,h-26,14,white);
+    text(ZW(L"Enter Select"),w*.5f,h-26,14,white,0,1);
+    text(ZW(L"F2 Bind"),w-10,h-26,14,white,0,2);
 }
 

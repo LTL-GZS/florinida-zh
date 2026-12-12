@@ -3,11 +3,11 @@
 struct Responders {
     struct Spec { Action action; const wchar_t* name; const char* marker; uint64_t model,crew; };
     // Kerosene data/vehicles.txt and data/peds.txt, MurmurHash3 x64 model keys.
-    static constexpr Spec types[]{
-        {Action::RequestGround,L"Patrol backup","Patrol backup",0xe72c86983fef4c16ull,::fleet::keyLentoOfficer},
-        {Action::RequestAir,L"Air support","Police Maverick",0x58fc7079f9a30abaull,0xe101f0c412d99452ull},
-        {Action::RequestEMS,L"EMS","Ambulance",0x3b0670bea7102573ull,0x903978ed51a7b94aull},
-        {Action::RequestFire,L"Fire crew","Fire engine",0x9f174535f0776a5bull,0xa2102bf0222cbd53ull}
+    inline static const Spec types[]{
+        {Action::RequestGround,ZW(L"Patrol backup"),"Patrol backup",0xe72c86983fef4c16ull,::fleet::keyLentoOfficer},
+        {Action::RequestAir,ZW(L"Air support"),"Police Maverick",0x58fc7079f9a30abaull,0xe101f0c412d99452ull},
+        {Action::RequestEMS,ZW(L"EMS"),"Ambulance",0x3b0670bea7102573ull,0x903978ed51a7b94aull},
+        {Action::RequestFire,ZW(L"Fire crew"),"Fire engine",0x9f174535f0776a5bull,0xa2102bf0222cbd53ull}
     };
     static constexpr uint64_t chase=0xC72F525F537C4E24ull,engine=0x3465D18749B305EBull,
         approach=0x14F2E77D95F8EDBAull,health=0x158C3F087DC97878ull,maxHealth=0x92E8F3C3EA28A89Full,
@@ -260,29 +260,29 @@ struct Responders {
         if(action==Action::DismissResponders) {
             bool any=false;
             for(auto& unit:units) if(unit.car.valid() || unit.crew.valid()) {finish(unit);any=true;}
-            return any?L"Responding units stood down.":L"No responding units assigned.";
+            return any?ZW(L"Responding units stood down."):ZW(L"No responding units assigned.");
         }
         size_t index=0; while(index<std::size(types) && types[index].action!=action) ++index;
-        if(index==std::size(types)) return L"Unknown service.";
+        if(index==std::size(types)) return ZW(L"Unknown service.");
         auto& u=units[index]; const auto& s=types[index];
-        if(u.car.valid()) return std::wstring(s.name)+L" already assigned.";
+        if(u.car.valid()) return std::wstring(s.name)+ZW(L" already assigned.");
         // A previous dispatch can fail before spawning, after selecting its patient or approach.
         u={};
-        if(!sameShift(generation) || !exists(me)) return L"Go on duty to request a unit.";
+        if(!sameShift(generation) || !exists(me)) return ZW(L"Go on duty to request a unit.");
         if(!vh::runtime.spawn || !vh::runtime.spawnPed || !hasInterfaces(action))
-            return std::wstring(s.name)+L" response interfaces unavailable on this build.";
+            return std::wstring(s.name)+ZW(L" response interfaces unavailable on this build.");
         Vector3 start{};float heading=GET_ENTITY_HEADING(me);bool parkedMedical=false;u.scene=position(me);
         if(action==Action::RequestEMS) {
             u.medicalAssignment=medicalScene.assignmentFor(generation);
             if(u.medicalAssignment) {
                 u.focus=medicalScene.targetFor(u.medicalAssignment,generation);
-                if(!u.focus.valid() || !closeTo(me,u.focus,15.f)) return L"Reach the marked patient before requesting EMS.";
+                if(!u.focus.valid() || !closeTo(me,u.focus,15.f)) return ZW(L"Reach the marked patient before requesting EMS.");
             } else {
                 u.focus=pinned.valid()?pinned:selectPatient(me);
-                if(!u.focus.valid()) return L"Aim at an injured person or stand beside them before requesting EMS.";
+                if(!u.focus.valid()) return ZW(L"Aim at an injured person or stand beside them before requesting EMS.");
             }
             if(pinned.valid()){
-                if((u.medicalAssignment && u.focus!=pinned) || !patientAllowed(pinned,me) || !injured(pinned) || crewMember(pinned) || !closeTo(me,pinned,15.f))return L"Selected patient changed or is outside treatment range.";
+                if((u.medicalAssignment && u.focus!=pinned) || !patientAllowed(pinned,me) || !injured(pinned) || crewMember(pinned) || !closeTo(me,pinned,15.f))return ZW(L"Selected patient changed or is outside treatment range.");
                 u.focus=pinned;
             }
             u.scene=position(u.focus);
@@ -290,25 +290,25 @@ struct Responders {
         if(action==Action::RequestAir) {
             start=GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(me,{-65.f,-85.f,70.f,0});
             if(!gps::validDestination({start.x,start.y,start.z}) || !clearSpawn(start,12.f))
-                return L"No clear air approach at this location.";
+                return ZW(L"No clear air approach at this location.");
         } else if(action==Action::RequestEMS && distance(u.scene,PriorityScene::arrowForecourt)<=35.f) {
             u.forecourtRoute=routeToForecourt(me,u.scene,u.curb,start,heading);
             if(!u.forecourtRoute){
-                if(!ambulanceParking(me,u.scene,start,heading))return L"EMS staging blocked. Clear a parking space near the Arrow Gas forecourt and retry.";
+                if(!ambulanceParking(me,u.scene,start,heading))return ZW(L"EMS staging blocked. Clear a parking space near the Arrow Gas forecourt and retry.");
                 u.curb=start;parkedMedical=true;
             }
-        } else if(!roadApproach(me,u.curb,start,heading)) return L"No clear service road nearby. Request the unit from a curb.";
+        } else if(!roadApproach(me,u.curb,start,heading)) return ZW(L"No clear service road nearby. Request the unit from a curb.");
         try {
             FleetModel vehicleModel(s.model),crewModel(s.crew);
             if(!vehicleModel.wait(generation) || !crewModel.wait(generation))
-                return std::wstring(s.name)+L" vehicle or crew model could not be loaded.";
-            if(!sameShift(generation) || PLAYER_PED_ID()!=me) return L"Service request cancelled.";
+                return std::wstring(s.name)+ZW(L" vehicle or crew model could not be loaded.");
+            if(!sameShift(generation) || PLAYER_PED_ID()!=me) return ZW(L"Service request cancelled.");
             if(!clearSpawn(start,action==Action::RequestAir?12.f:parkedMedical?5.f:6.f))
-                return L"Responder approach became occupied. Request the unit again.";
+                return ZW(L"Responder approach became occupied. Request the unit again.");
             if(!vh::runtime.spawn(s.model,start,heading,&u.car) || !exists(u.car)) {
-                finish(u); return std::wstring(s.name)+L" vehicle could not be created.";
+                finish(u); return std::wstring(s.name)+ZW(L" vehicle could not be created.");
             }
-            if(vh::invoke<uint64_t>(modelOf,u.car)!=s.model) { finish(u); return L"Service vehicle model did not match the request."; }
+            if(vh::invoke<uint64_t>(modelOf,u.car)!=s.model) { finish(u); return ZW(L"Service vehicle model did not match the request."); }
             if(action==Action::RequestGround){
                 // Supplied wheels are irrelevant to a backup request. Keep this officer responding if the full fleet
                 // configuration is still streaming. Retry the two emergency parts when the car gets closer.
@@ -318,11 +318,11 @@ struct Responders {
             if(parkedMedical){
                 u.arrivalToneUntil=GetTickCount64()+1800;
                 if(distance(position(u.car),start)>8.f || !IS_VEHICLE_SEAT_FREE(u.car,-1)){
-                    finish(u);return L"EMS could not park safely near the forecourt. Request EMS again.";
+                    finish(u);return ZW(L"EMS could not park safely near the forecourt. Request EMS again.");
                 }
                 // Start the paramedic on foot, on the patient-facing side. No drive or seat task is ever issued.
                 const auto center=position(u.car);const float span=std::hypot(u.scene.x-center.x,u.scene.y-center.y);
-                if(span<8.f){finish(u);return L"EMS parking too close to the patient. Request EMS again.";}
+                if(span<8.f){finish(u);return ZW(L"EMS parking too close to the patient. Request EMS again.");}
                 const Vector3 toward{(u.scene.x-center.x)/span,(u.scene.y-center.y)/span,0};
                 bool staged=false;
                 for(float lateral:{0.f,2.f,-2.f}){
@@ -336,16 +336,16 @@ struct Responders {
                     if(exists(u.crew))vh::invoke<void>(removePed,&u.crew);
                     u.crew={};
                 }
-                if(!sameShift(generation) || !exists(u.focus)){finish(u);return L"EMS request cancelled. Patient unavailable.";}
+                if(!sameShift(generation) || !exists(u.focus)){finish(u);return ZW(L"EMS request cancelled. Patient unavailable.");}
                 if(staged){
                     if(!showCrew(u.crew) || !companion(u,s,-1,heading)){
-                        finish(u);return L"EMS could not confirm both paramedics at the ambulance. Request EMS again.";
+                        finish(u);return ZW(L"EMS could not confirm both paramedics at the ambulance. Request EMS again.");
                     }
                     if(vh::runtime.exists(blockAmbientEvents))vh::invoke<void>(blockAmbientEvents,u.crew,TRUE);
                     u.shiftId=generation;u.phase=Phase::Working;u.driverIsPartner=true;u.expires=GetTickCount64()+120000;
                     u.marker.update(s.marker,center,"blip_style_mission",false,nullptr,true);
                     work(u,action,me);
-                    return L"EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Paramedic approaching on foot.";
+                    return ZW(L"EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Paramedic approaching on foot.");
                 }
                 // Some streamed forecourts reject free-standing ped placement. Use the verified
                 // seat path below and unload both medics here instead of driving past the patient.
@@ -353,17 +353,17 @@ struct Responders {
             auto seatPoint=action==Action::RequestAir?position(u.car):
                 GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(u.car,{-2.4f,0,0,0});
             if(!IS_VEHICLE_SEAT_FREE(u.car,-1) || !vh::runtime.spawnPed(s.crew,seatPoint,heading,&u.crew) || !exists(u.crew)) {
-                finish(u); return std::wstring(s.name)+L" could not assign a driver.";
+                finish(u); return std::wstring(s.name)+ZW(L" could not assign a driver.");
             }
             SET_PED_INTO_VEHICLE(u.crew,u.car,-1);
             for(int tick=0;tick<24 && sameShift(generation) && exists(u.car) && GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew;++tick)
                 vh::runtime.wait(0);
             if(!exists(u.car) || !exists(u.crew) || !sameShift(generation) || GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew ||
                vh::invoke<uint64_t>(modelOf,u.crew)!=s.crew) {
-                finish(u); return L"Responder seat assignment failed.";
+                finish(u); return ZW(L"Responder seat assignment failed.");
             }
             if(!showCrew(u.crew) || (twoPerson(action) && !companion(u,s,0,heading))){
-                finish(u);return std::wstring(s.name)+L" crew visibility or passenger seat could not be confirmed. Request again.";
+                finish(u);return std::wstring(s.name)+ZW(L" crew visibility or passenger seat could not be confirmed. Request again.");
             }
             u.shiftId=generation; u.expires=GetTickCount64()+120000;
             u.startDistance=u.nearestScene=distance(start,u.scene);
@@ -374,15 +374,15 @@ struct Responders {
                 vh::invoke<void>(chase,u.crew,u.focus,Vector3{0,-22.f,48.f,0});
             } else if(parkedMedical){
                 u.phase=Phase::Parking;
-                return L"EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Crew unloading.";
+                return ZW(L"EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Crew unloading.");
             } else {
                 signal(u.car,true);
                 TASK_VEHICLE_DRIVE_TO_COORD(u.crew,u.car,u.curb,16.f,0,GET_ENTITY_MODEL(u.car),786468,5.f,0.f);
                 u.nextDrive=GetTickCount64()+8000;
             }
-            if(u.forecourtRoute)return L"EMS dispatched. Ambulance approaching Arrow Gas on Route 1.";
-            return std::wstring(s.name)+L" dispatched. Follow the unit marker.";
-        } catch(const vh::Missing&) { finish(u); return std::wstring(s.name)+L" response interface unavailable."; }
+            if(u.forecourtRoute)return ZW(L"EMS dispatched. Ambulance approaching Arrow Gas on Route 1.");
+            return std::wstring(s.name)+ZW(L" dispatched. Follow the unit marker.");
+        } catch(const vh::Missing&) { finish(u); return std::wstring(s.name)+ZW(L" response interface unavailable."); }
     }
     static bool downOnGround(Ped p){
         return IS_PED_DEAD_OR_DYING(p,FALSE) ||
@@ -462,13 +462,13 @@ struct Responders {
             }
             if(closeTo(u.crew,me,6.f)){
                 u.expires=GetTickCount64()+120000;
-                if(!u.reportedContact){reportUnit(L"Patrol backup with you.");u.reportedContact=true;}
+                if(!u.reportedContact){reportUnit(ZW(L"Patrol backup with you."));u.reportedContact=true;}
                 if(watch.valid())TASK_TURN_PED_TO_FACE_ENTITY(u.crew,watch,3000,0.f,0.f,0.f);
                 else TASK_PAUSE(u.crew,3000);
             }else{
                 const auto now=GetTickCount64();const auto d=distance(position(u.crew),position(me));
                 if(footRouteBlocked(u,d,now)){
-                    reportUnit(L"Backup officer's foot route is blocked. Move into sight near the patrol vehicle.");
+                    reportUnit(ZW(L"Backup officer's foot route is blocked. Move into sight near the patrol vehicle."));
                     u.lastFootProgress=now;
                 }
                 if(vh::runtime.exists(0xCA847381CFB51BD1ull))
@@ -490,7 +490,7 @@ struct Responders {
             if(remaining>16.f || vh::invoke<int>(fires,crew,18.f)<=0){
                 const auto now=GetTickCount64();
                 if(footRouteBlocked(u,remaining,now)){
-                    finish(u);reportUnit(L"Fire crew could not reach the active fire on foot. Clear the approach and request Fire again.");return;
+                    finish(u);reportUnit(ZW(L"Fire crew could not reach the active fire on foot. Clear the approach and request Fire again."));return;
                 }
                 // A fixed point short of the fire lets the officer move during the response.
                 auto stop=target;
@@ -509,7 +509,7 @@ struct Responders {
                 u.nextTask=now+10000;return;
             }
             vh::invoke<void>(extinguish,crew,18.f);
-            if(vh::invoke<int>(fires,u.scene,28.f)==0){u.aided=true;reportUnit(L"Fire crew confirms the scene fire is out.");}
+            if(vh::invoke<int>(fires,u.scene,28.f)==0){u.aided=true;reportUnit(ZW(L"Fire crew confirms the scene fire is out."));}
             return;
         }
         const auto patient=u.focus;
@@ -519,7 +519,7 @@ struct Responders {
             const auto now=GetTickCount64();
             const float range=distance(position(u.crew),position(patient));
             if(footRouteBlocked(u,range,now)){
-                finish(u);reportUnit(L"EMS could not reach the patient on foot. Clear the path and request EMS again.");return;
+                finish(u);reportUnit(ZW(L"EMS could not reach the patient on foot. Clear the path and request EMS again."));return;
             }
             vh::invoke<void>(approach,u.crew,patient,16000,1.5f,2.1f);
             u.nextTask=now+10000;return;
@@ -530,7 +530,7 @@ struct Responders {
             u.beforeAid=previous;u.treatedDown=down;
             TASK_TURN_PED_TO_FACE_ENTITY(u.crew,patient,2400,0.f,0.f,0.f);
             u.nextTask=GetTickCount64()+2500;
-            reportUnit(L"Paramedic at the patient. Assessing injuries.");
+            reportUnit(ZW(L"Paramedic at the patient. Assessing injuries."));
             return;
         }
         u.treatedDown|=down;
@@ -544,7 +544,7 @@ struct Responders {
         if((vh::invoke<int>(health,patient)>u.beforeAid || (u.treatedDown && previous>0)) && !IS_ENTITY_DEAD(patient) && !downOnGround(patient) && (!u.treatedDown || (IS_PED_ON_FOOT(patient) && !lyingDown(patient)))) {
             u.aided=true;
             if(u.medicalAssignment) medicalScene.confirmTreatment(patient,u.medicalAssignment,u.shiftId,u.beforeAid);
-            reportUnit(u.treatedDown?L"EMS revived the patient. Vital signs confirmed.":L"EMS treated the patient. Health improvement confirmed.");
+            reportUnit(u.treatedDown?ZW(L"EMS revived the patient. Vital signs confirmed."):ZW(L"EMS treated the patient. Health improvement confirmed."));
         }
     }
     static void departure(Unit& u,Ped me,ULONGLONG now){
@@ -563,7 +563,7 @@ struct Responders {
                 vh::invoke<void>(0xC9AB631CDA6A22BDull,&member);
             }
             SET_VEHICLE_AS_NO_LONGER_NEEDED(reinterpret_cast<Any>(&u.car));
-            u={};reportUnit(L"EMS departed with both paramedics aboard.");return;
+            u={};reportUnit(ZW(L"EMS departed with both paramedics aboard."));return;
         }
         if(GET_PED_IN_VEHICLE_SEAT(u.car,-1)==driver && GET_PED_IN_VEHICLE_SEAT(u.car,0)==other){
             if(!vh::runtime.exists(0x62CC82FFB7FEBD6Aull))return;
@@ -583,15 +583,15 @@ struct Responders {
     void tick(Unit& u,const Spec& s,Ped me,ULONGLONG now) {
         if(s.action==Action::RequestEMS && !u.aided && (u.medicalAssignment!=medicalScene.assignmentFor(u.shiftId) ||
            !exists(u.focus) || IS_ENTITY_DEAD(u.focus))) {
-            finish(u); reportUnit(L"EMS request cleared. The original patient is no longer available."); return;
+            finish(u); reportUnit(ZW(L"EMS request cleared. The original patient is no longer available.")); return;
         }
         if(!u.markings && u.trimRetries<5 && now>=u.nextTrim && closeTo(me,u.car,180.f)){
             u.nextTrim=now+2500;++u.trimRetries;
             if(::fleet::hasAppearance(u.car))u.markings=serviceTrim(u.car,s.action);
-            if(!u.markings && u.trimRetries==5)reportUnit(std::wstring(s.name)+L" is responding. Vehicle livery could not be confirmed.");
+            if(!u.markings && u.trimRetries==5)reportUnit(std::wstring(s.name)+ZW(L" is responding. Vehicle livery could not be confirmed."));
         }
         if(twoPerson(s.action) && (!exists(u.partner) || IS_ENTITY_DEAD(u.partner))){
-            finish(u);reportUnit(std::wstring(s.name)+L" lost part of its crew. Request a replacement.");return;
+            finish(u);reportUnit(std::wstring(s.name)+ZW(L" lost part of its crew. Request a replacement."));return;
         }
         if(s.action==Action::RequestEMS && !u.reportedContact && vh::runtime.exists(0xAADF1C2C629B28BFull)){
             vh::invoke<void>(0xAADF1C2C629B28BFull,u.crew,TRUE);
@@ -608,7 +608,7 @@ struct Responders {
         auto point=position(u.car);
         u.marker.update(s.marker,point,"blip_style_mission",false,nullptr,true);
         if(s.action==Action::RequestAir) {
-            if(GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew) {finish(u);reportUnit(L"Air support lost the pilot.");return;}
+            if(GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew) {finish(u);reportUnit(ZW(L"Air support lost the pilot."));return;}
             const auto subject=airTarget(me);
             bool sight=false;
             if(subject!=me && closeTo(u.car,subject,200.f) && point.z-position(subject).z>8.f){
@@ -625,8 +625,8 @@ struct Responders {
                 vh::invoke<void>(chase,u.crew,target,Vector3{0,-22.f,48.f,0});
             }
             const bool overhead=std::hypot(point.x-position(target).x,point.y-position(target).y)<85.f && point.z-position(target).z>10.f;
-            if(overhead && u.phase==Phase::EnRoute) {u.phase=Phase::Working;u.expires=now+240000; reportUnit(L"Air support overhead.");}
-            if(sight!=u.visual)reportUnit(sight?L"Air unit has the suspect in sight.":L"Air unit lost visual. Returning to the requesting officer.");
+            if(overhead && u.phase==Phase::EnRoute) {u.phase=Phase::Working;u.expires=now+240000; reportUnit(ZW(L"Air support overhead."));}
+            if(sight!=u.visual)reportUnit(sight?ZW(L"Air unit has the suspect in sight."):ZW(L"Air unit lost visual. Returning to the requesting officer."));
             u.visual=sight;
             if(sight){u.lastSighting=now;u.expires=now+240000;}
             const bool blip=sight && !chaseMarkerExpired(target);
@@ -636,11 +636,11 @@ struct Responders {
         if(s.action==Action::RequestEMS && u.aided && u.phase==Phase::Working){
             u.phase=Phase::Boarding;u.boardSince=now;u.expires=now+75000;u.nextTask=0;
             u.contactMarker.update("",{},"blip_style_objective");
-            reportUnit(L"EMS clearing. Crew returning to the ambulance.");
+            reportUnit(ZW(L"EMS clearing. Crew returning to the ambulance."));
         }
         if(u.phase==Phase::Boarding || u.phase==Phase::Departing){departure(u,me,now);return;}
         if(u.phase==Phase::EnRoute) {
-            if(GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew) {finish(u);reportUnit(L"Ground response lost its driver.");return;}
+            if(GET_PED_IN_VEHICLE_SEAT(u.car,-1)!=u.crew) {finish(u);reportUnit(ZW(L"Ground response lost its driver."));return;}
             if(s.action==Action::RequestGround && !IS_PED_ON_FOOT(me) && vh::runtime.exists(0xA0CFDBFFF0591B48ull)){
                 const auto squad=GET_VEHICLE_PED_IS_USING(me,FALSE);
                 if(exists(squad) && squad!=u.car && GET_ENTITY_SPEED(squad)>2.f){
@@ -687,7 +687,7 @@ struct Responders {
                 return;
             }
             u.phase=Phase::Working;u.nextTask=0;u.expires=now+120000;
-            reportUnit(s.action==Action::RequestGround?L"Patrol backup parked. Officer approaching on foot.":std::wstring(s.name)+L" on scene.");
+            reportUnit(s.action==Action::RequestGround?ZW(L"Patrol backup parked. Officer approaching on foot."):std::wstring(s.name)+ZW(L" on scene."));
         }
         if(now>=u.nextTask) {u.nextTask=now+3500;work(u,s.action,me);}
     }
@@ -708,17 +708,17 @@ struct Responders {
                 if(!duty || generation!=u.shiftId || !exists(me) || !exists(u.car) || IS_ENTITY_DEAD(u.car) ||
                    !exists(u.crew) || IS_PED_DEAD_OR_DYING(u.crew,FALSE) || now>=u.expires) {
                     if(duty && generation==u.shiftId){
-                        if(u.phase==Phase::Boarding || u.phase==Phase::Departing)reportUnit(L"EMS departure blocked. Unit stood down.");
+                        if(u.phase==Phase::Boarding || u.phase==Phase::Departing)reportUnit(ZW(L"EMS departure blocked. Unit stood down."));
                         else if(types[i].action==Action::RequestGround && u.phase==Phase::Working && !u.reportedContact)
-                            reportUnit(L"Backup officer could not reach you on foot. Unit stood down.");
+                            reportUnit(ZW(L"Backup officer could not reach you on foot. Unit stood down."));
                         else if(types[i].action==Action::RequestEMS && !u.aided)
-                            reportUnit(L"EMS could not confirm patient recovery.");
-                        else reportUnit(std::wstring(types[i].name)+(u.phase==Phase::Working?L" cleared the scene.":L" could not reach the scene. Unit stood down."));
+                            reportUnit(ZW(L"EMS could not confirm patient recovery."));
+                        else reportUnit(std::wstring(types[i].name)+(u.phase==Phase::Working?ZW(L" cleared the scene."):ZW(L" could not reach the scene. Unit stood down.")));
                     }
                     finish(u); continue;
                 }
                 tick(u,types[i],me,now);
-            } catch(const vh::Missing&) {finish(u);reportUnit(std::wstring(types[i].name)+L" tracking interface unavailable.");}
+            } catch(const vh::Missing&) {finish(u);reportUnit(std::wstring(types[i].name)+ZW(L" tracking interface unavailable."));}
         }
     }
 };

@@ -79,13 +79,13 @@ struct TrafficStop {
         return false;
     }
     std::wstring start(Ped me,unsigned shiftId,bool (*roll)()=fleeRoll,Vehicle expected={},Ped occupant={}) {
-        if(driver.valid()) return pursuit?L"Traffic pursuit already active.":L"A traffic stop is already active.";
+        if(driver.valid()) return pursuit?ZW(L"Traffic pursuit already active."):ZW(L"A traffic stop is already active.");
         if(!vh::runtime.exists(roadSide) || !vh::runtime.exists(driveTo) || !vh::runtime.exists(cruiseSpeed) ||
-           !vh::runtime.exists(blockAmbientEvents)) return L"Roadside driving unavailable on this build.";
+           !vh::runtime.exists(blockAmbientEvents)) return ZW(L"Roadside driving unavailable on this build.");
         const auto front=aheadOf(me,true);
-        if(expected.valid() && (front.car!=expected || front.driver!=occupant))return L"The vehicle ahead changed. Select the new target to stop it.";
+        if(expected.valid() && (front.car!=expected || front.driver!=occupant))return ZW(L"The vehicle ahead changed. Select the new target to stop it.");
         auto target=front.car; auto closest=front.driver;
-        if(!target.valid()) return L"Follow a civilian vehicle in the same lane within 35 m.";
+        if(!target.valid()) return ZW(L"Follow a civilian vehicle in the same lane within 35 m.");
         const float speed=GET_ENTITY_SPEED(target);
         const bool flee=roll();
         vh::invoke<void>(blockAmbientEvents,closest,TRUE);
@@ -107,9 +107,9 @@ struct TrafficStop {
             lastPoint=position(vehicle); lastSeen=GetTickCount64();
             trafficLocator.start(driver,lastSeen);
             {std::lock_guard<std::mutex> lock(gate); activeTrafficPursuit=true;}
-            return L"Driver failed to yield. Traffic pursuit active.";
+            return ZW(L"Driver failed to yield. Traffic pursuit active.");
         }
-        return hasShoulder?L"Pull-over signal sent. Follow the vehicle to the roadside.":L"Driver signaled. Follow to the next clear shoulder.";
+        return hasShoulder?ZW(L"Pull-over signal sent. Follow the vehicle to the roadside."):ZW(L"Driver signaled. Follow to the next clear shoulder.");
     }
     void unlockAfterExit() {
         if(originalLock>=0 && exists(vehicle) && vh::invoke<int>(readLock,vehicle)==2)
@@ -124,8 +124,8 @@ struct TrafficStop {
             originalLock=value;
         }
     }
-    std::wstring end(const wchar_t* outcome=L"Traffic pursuit stood down.") {
-        if(!driver.valid()) return L"No active traffic stop.";
+    std::wstring end(const wchar_t* outcome=ZW(L"Traffic pursuit stood down.")) {
+        if(!driver.valid()) return ZW(L"No active traffic stop.");
         unlockAfterExit();
         if(brakeHeld && exists(vehicle))vh::invoke<void>(handbrake,vehicle,FALSE);
         auto unblock=[](Ped ped){
@@ -148,7 +148,7 @@ struct TrafficStop {
         }
         for(auto ped:orderedOut) if(exists(ped) && ped!=suspect && !IS_PED_CUFFED(ped) && IS_PED_ON_FOOT(ped) &&
             !IS_ENTITY_A_MISSION_ENTITY(ped) && !IS_ENTITY_DEAD(ped)) TASK_WANDER_STANDARD(ped,1.f,0);
-        const std::wstring messageText=pursuit?outcome:L"Traffic stop ended.";
+        const std::wstring messageText=pursuit?outcome:ZW(L"Traffic stop ended.");
         {std::lock_guard<std::mutex> lock(gate); activeTrafficStop=false;}
         *this={};
         return messageText;
@@ -159,9 +159,9 @@ struct TrafficStop {
         if(now<nextCheck) return;
         nextCheck=now+250;
         if(pursuit) {
-            if(!exists(driver)) {report(end(L"Traffic pursuit ended. Driver escaped."));return;}
-            if(hasCustodyRestraint(driver)) {report(end(L"Traffic pursuit ended. Driver in custody."));return;}
-            if(IS_PED_DEAD_OR_DYING(driver,FALSE)) {report(end(L"Traffic pursuit ended. Driver down."));return;}
+            if(!exists(driver)) {report(end(ZW(L"Traffic pursuit ended. Driver escaped.")));return;}
+            if(hasCustodyRestraint(driver)) {report(end(ZW(L"Traffic pursuit ended. Driver in custody.")));return;}
+            if(IS_PED_DEAD_OR_DYING(driver,FALSE)) {report(end(ZW(L"Traffic pursuit ended. Driver down.")));return;}
             if(IS_PED_DEAD_OR_DYING(me,FALSE)) {report(end());return;}
             if(sameDriver() && driver!=suspect) flight.update(driver,vehicle,now);
             if(!sameDriver() && !leftVehicle && driver!=suspect && IS_PED_ON_FOOT(driver)) {
@@ -169,7 +169,7 @@ struct TrafficStop {
             }
             const bool seen=HAS_ENTITY_CLEAR_LOS_TO_ENTITY(me,driver,TRUE,FALSE);
             if(seen){lastPoint=position(driver); lastSeen=now;}
-            else if(now-lastSeen>=30000){report(end(L"Traffic pursuit ended. Driver escaped."));return;}
+            else if(now-lastSeen>=30000){report(end(ZW(L"Traffic pursuit ended. Driver escaped.")));return;}
             if(trafficLocator.expired(driver,now)) pursuitMarker.update("",{},"blip_style_objective");
             else pursuitMarker.update(seen?"Traffic stop runner":"Driver last seen",lastPoint,"blip_style_objective",false,nullptr,true);
             return;
@@ -215,8 +215,8 @@ struct TrafficStop {
             lastSpeedSample=now;
             if(stationarySince && now-stationarySince>=settleTime){
                 TASK_PAUSE(driver,INT_MAX);
-                parked=true; report(L"Vehicle stopped. Approach the driver to run their ID in the MDT.");
-            } else if(now>=deadline) {end();report(L"The driver did not pull over. Traffic stop ended.");return;}
+                parked=true; report(ZW(L"Vehicle stopped. Approach the driver to run their ID in the MDT."));
+            } else if(now>=deadline) {end();report(ZW(L"The driver did not pull over. Traffic stop ended."));return;}
         }
         if(parked && now>=nextBrake) {
             nextBrake=now+1500;
@@ -267,21 +267,21 @@ struct TrafficStop {
             GET_ENTITY_SPEED(vehicle)<=stoppedSpeed;
     }
     std::wstring inspect(Action action,Ped me) {
-        if(!parked || pursuit || !exists(vehicle)) return L"Wait for an active traffic stop to park.";
+        if(!parked || pursuit || !exists(vehicle)) return ZW(L"Wait for an active traffic stop to park.");
         if(!canInspectVehicle(me))
-            return L"Stand beside the stopped vehicle.";
+            return ZW(L"Stand beside the stopped vehicle.");
         if(action==Action::SearchVehicle) {
             // Stable roleplay contents for this vehicle, independent of an occupant's actual equipment.
-            static constexpr const wchar_t* contents[]{L"Registration and insurance papers.",L"Groceries and a receipt.",
-                L"Empty cabin and trunk.",L"A sealed parcel with a torn shipping label.",L"Loose cash and a counterfeit parking permit."};
+            static const wchar_t* contents[]{ZW(L"Registration and insurance papers."),ZW(L"Groceries and a receipt."),
+                ZW(L"Empty cabin and trunk."),ZW(L"A sealed parcel with a torn shipping label."),ZW(L"Loose cash and a counterfeit parking permit.")};
             const size_t entry=static_cast<size_t>((vehicle.a^(vehicle.b>>17))%std::size(contents));
-            std::wstring finding=std::wstring(L"Vehicle search: ")+contents[entry];
+            std::wstring finding=std::wstring(ZW(L"Vehicle search: "))+contents[entry];
             constexpr uint64_t isStolen=0x14E9193CDDCCA2CFull;
-            if(vh::runtime.exists(isStolen) && vh::invoke<bool>(isStolen,vehicle)) finding+=L" Vehicle is flagged stolen.";
+            if(vh::runtime.exists(isStolen) && vh::invoke<bool>(isStolen,vehicle)) finding+=ZW(L" Vehicle is flagged stolen.");
             return finding;
         }
         const int count=GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(vehicle);
-        if(count<0 || count>64) return L"Seat layout unavailable.";
+        if(count<0 || count>64) return ZW(L"Seat layout unavailable.");
         std::vector<Ped> people;
         for(int seat=-1;seat<count;++seat) {
             const auto ped=GET_PED_IN_VEHICLE_SEAT(vehicle,seat);
@@ -293,13 +293,13 @@ struct TrafficStop {
         if(action==Action::SearchOccupants) {
             for(auto ped:orderedOut) if(exists(ped) && !IS_ENTITY_DEAD(ped) && closeTo(me,ped,6.f) &&
                 std::find(people.begin(),people.end(),ped)==people.end()) people.push_back(ped);
-            if(people.empty()) return L"No occupants in reach.";
+            if(people.empty()) return ZW(L"No occupants in reach.");
             std::wstring found;
             for(const auto& item:kit) for(auto ped:people) if(HAS_PED_GOT_WEAPON(ped,static_cast<unsigned>(item.key),0,FALSE)) {
-                if(!found.empty()) found+=L", ";
+                if(!found.empty()) found+=ZW(L", ");
                 found+=item.label; break;
             }
-            return L"Searched "+std::to_wstring(people.size())+L" occupant(s). "+(found.empty()?L"No listed weapons.":found);
+            return ZW(L"Searched ")+std::to_wstring(people.size())+ZW(L" occupant(s). ")+(found.empty()?ZW(L"No listed weapons."):found);
         }
         unsigned issued=0;
         for(auto ped:people) {
@@ -320,6 +320,6 @@ struct TrafficStop {
             ++issued;
             if(ped==driver) driverOrderedOut=true;
         }
-        return issued?L"Exit order issued.":L"No eligible occupant awaiting this order.";
+        return issued?ZW(L"Exit order issued."):ZW(L"No eligible occupant awaiting this order.");
     }
 };

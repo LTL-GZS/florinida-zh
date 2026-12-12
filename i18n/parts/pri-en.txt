@@ -1,0 +1,57 @@
+1| m from shop.
+2|Armed suspect engaging. Resolve the encounter.
+3|Assignment %u, tracking shop at X %.1f, Y %.1f.
+4|Both robbers down. Dispatch notified.
+5|Both robbers escaped. Lookout issued.
+6|Both robbers in custody.
+7|Buffalo fleeing! Keep the driver in sight.
+8|Could not confirm a living injured patient. Request relief or retry.
+9|Covered outdoor space found. Waiting for shop walls or an interior.
+10|Dispatch: visual regained.
+11|Driver is running. Follow on foot.
+12|Driver is surrendering. Approach to cuff.
+13|Entered 100 m suspect placement radius at 
+14|Entered 175 m streaming radius at 
+15|First officer position: 
+16|Forecourt blocked. Waiting for clear space for the patient.
+17|Ground found. Waiting for a confirmed shop interior or ceiling.
+18|Gunman located on the forecourt.
+19|No dispatch suspect model available on this build. Request relief.
+20|Occupied stolen Buffalo located. Approach the vehicle marker.
+21|Officer has visual contact at the 24/7.
+22|One detained. Account for the remaining suspect.
+23|One robber down. One escaped.
+24|One robber in custody. One down.
+25|One robber in custody. One escaped.
+26|One robber is running. Track the fleeing suspect.
+27|One robber running. Armed accomplice at the counter.
+28|One robber running. The accomplice has surrendered.
+29|Patient health interface unavailable on this build. Request relief.
+30|Patient located on the forecourt. Approach and request EMS.
+31|Patient placement unconfirmed. Dispatch will retry.
+32|Ped spawning unavailable on this build. Request relief.
+33|Pursuit update: suspect turned onto another street.
+34|Shop floor located. Waiting for room to place both suspects.
+35|Store interior still loading. Dispatch will retry.
+36|Suspect down. Dispatch notified.
+37|Suspect escaped. Dispatch issued a lookout.
+38|Suspect in custody.
+39|Suspect model still loading. Dispatch will retry.
+40|Suspect placement failed. Dispatch will retry.
+41|Suspect vehicle missed the road. Dispatch will retry.
+42|Suspect vehicle occupied. Request relief.
+43|Suspect vehicle still loading. Dispatch will retry.
+44|The clerk is at the counter. Locate both robbers.
+45|The clerk is inside the store. Approach to ask about the alarm.
+46|Two robbers inside. Approach the shop entrance on foot.
+47|Vehicle spawner unavailable. Request relief.
+48|Visual lost. Search the last known street.
+49|Waiting for a confirmed shop floor or street-level floor collision.
+50|Waiting for a store suspect to become visible.
+51|Waiting for space on Route 1 or the Arrow Gas forecourt.
+52|Waiting for street-level collision at the 24/7.
+53|Waiting for the 24/7 interior to finish loading.
+54|Waiting for the suspect to take the driver's seat.
+55|Walk a few metres across the forecourt, clear of parked cars.
+56|Walk onto the forecourt near the call marker.
+57|Weapon issue unconfirmed. Suspect is surrendering.

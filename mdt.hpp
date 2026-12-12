@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include "i18n/zh.hpp"
 #pragma comment(lib,"winsqlite3.lib")
 
 namespace mdt {
@@ -17,15 +18,15 @@ struct License {
     Text number,first,last,address,dob,expires,issued,sex,height,licenseClass,restrictions,endorsements;
 };
 struct Offense { const wchar_t* label; int fine; };
-inline constexpr Offense offenses[]{
-    {L"Speeding",150},{L"Failure to yield",125},{L"Unsafe operation",200},
-    {L"Vehicle theft",0},{L"Evading arrest",0},{L"Armed robbery",0},{L"Assault",0}
+inline const Offense offenses[]{
+    {ZW(L"Speeding"),150},{ZW(L"Failure to yield"),125},{ZW(L"Unsafe operation"),200},
+    {ZW(L"Vehicle theft"),0},{ZW(L"Evading arrest"),0},{ZW(L"Armed robbery"),0},{ZW(L"Assault"),0}
 };
-inline constexpr const wchar_t* evidence[]{L"Witness statement",L"Officer observation",L"Corroborated evidence"};
+inline const wchar_t* evidence[]{ZW(L"Witness statement"),ZW(L"Officer observation"),ZW(L"Corroborated evidence")};
 // Specific observations are offered only when recorded for this person during play.
-inline constexpr const wchar_t* observed[]{L"",L"Driver fled the signaled traffic stop",L"",
-    L"Identified at the wheel of the dispatched stolen Buffalo",L"Driver fled from the officer",
-    L"Armed suspect engaged the officer inside the alarmed store",L"Armed suspect engaged the officer"};
+inline const wchar_t* observed[]{ZW(L""),ZW(L"Driver fled the signaled traffic stop"),ZW(L""),
+    ZW(L"Identified at the wheel of the dispatched stolen Buffalo"),ZW(L"Driver fled from the officer"),
+    ZW(L"Armed suspect engaged the officer inside the alarmed store"),ZW(L"Armed suspect engaged the officer")};
 inline Text basis(size_t offense,size_t proof){
     if(offense>=std::size(offenses))throw std::invalid_argument("Unknown offense");
     if(proof<std::size(evidence))return evidence[proof];
@@ -62,7 +63,7 @@ public:
             Row row;
             for(int col=0;col<sqlite3_column_count(raw);++col) {
                 auto s=static_cast<const wchar_t*>(sqlite3_column_text16(raw,col));
-                row.emplace_back(s?s:L"");
+                row.emplace_back(s?s:ZW(L""));
             }
             rows.push_back(std::move(row));
         }
@@ -110,13 +111,13 @@ public:
                            :query("SELECT id FROM people WHERE contact=?",{key});
             Text id;
             if(rows.empty()) {
-                static constexpr const wchar_t* first[]{L"Alex",L"Robin",L"Marisol",L"Casey",L"Drew",L"Jordan",
-                    L"Riley",L"Quinn",L"Reese",L"Taylor",L"Avery",L"Jamie",L"Morgan",L"Sam",L"Noel",L"Blair"};
-                static constexpr const wchar_t* last[]{L"Mercer",L"Alvarez",L"Brooks",L"Vega",L"Navarro",L"Banks",
-                    L"Cruz",L"Delaney",L"Reed",L"Ward",L"Tran",L"Velez",L"Park",L"Price",L"Rivera",L"Cole"};
+                static const wchar_t* first[]{ZW(L"Alex"),ZW(L"Robin"),ZW(L"Marisol"),ZW(L"Casey"),ZW(L"Drew"),ZW(L"Jordan"),
+                    ZW(L"Riley"),ZW(L"Quinn"),ZW(L"Reese"),ZW(L"Taylor"),ZW(L"Avery"),ZW(L"Jamie"),ZW(L"Morgan"),ZW(L"Sam"),ZW(L"Noel"),ZW(L"Blair")};
+                static const wchar_t* last[]{ZW(L"Mercer"),ZW(L"Alvarez"),ZW(L"Brooks"),ZW(L"Vega"),ZW(L"Navarro"),ZW(L"Banks"),
+                    ZW(L"Cruz"),ZW(L"Delaney"),ZW(L"Reed"),ZW(L"Ward"),ZW(L"Tran"),ZW(L"Velez"),ZW(L"Park"),ZW(L"Price"),ZW(L"Rivera"),ZW(L"Cole")};
                 static thread_local std::mt19937 random(std::random_device{}());
-                auto name=Text(first[random()%std::size(first)])+L" "+last[random()%std::size(last)];
-                query("INSERT INTO people(name,contact) VALUES(?,nullif(?,''))",{name,plate?L"":key});
+                auto name=Text(first[random()%std::size(first)])+ZW(L" ")+last[random()%std::size(last)];
+                query("INSERT INTO people(name,contact) VALUES(?,nullif(?,''))",{name,plate?ZW(L""):key});
                 id=std::to_wstring(sqlite3_last_insert_rowid(db));
                 if(plate) query("INSERT INTO plates VALUES(?,?)",{key,id});
             } else id=rows.front().front();
@@ -151,7 +152,7 @@ public:
                       "'D',CASE WHEN abs(random()%5)=0 THEN 'Corrective lenses' ELSE 'None' END,"
                       "CASE WHEN abs(random()%6)=0 THEN 'Motorcycle' ELSE 'None' END FROM dates "
                       "WHERE NOT EXISTS (SELECT 1 FROM license_registry WHERE person=?)",
-                      {person,first,last,male?L"M":L"F",person});
+                      {person,first,last,male?ZW(L"M"):ZW(L"F"),person});
                 query("INSERT INTO license_cards SELECT person,number,first,last,address,"
                       "CASE WHEN abs(random()%100)<CAST(? AS INTEGER) THEN date(dob,'-1 year') ELSE dob END,"
                       "expires,issued,sex,height,class,restrictions,endorsements FROM license_registry WHERE person=?",
@@ -215,7 +216,7 @@ public:
                   "(SELECT id FROM cases WHERE person=? AND verdict='Pending' AND due>?)",
                   {std::to_wstring(now),person,std::to_wstring(now)});
             for(size_t i=0;i<std::size(offenses);++i)
-                if(charges&(1u<<i)) file(person,L"",i,individual?(proof>>(2*i))&3u:proof,now,minutes);
+                if(charges&(1u<<i)) file(person,ZW(L""),i,individual?(proof>>(2*i))&3u:proof,now,minutes);
             query("COMMIT");
         } catch(...) { sqlite3_exec(db,"ROLLBACK",nullptr,nullptr,nullptr); throw; }
     }

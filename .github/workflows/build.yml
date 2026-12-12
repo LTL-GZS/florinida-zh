@@ -1,0 +1,67 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add MSVC to PATH
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check the translation table matches the dictionary
+        run: python scripts/zh-gen.py --check
+
+      - name: Report untranslated strings
+        continue-on-error: true
+        run: python scripts/zh-scan.py
+
+      - name: Build plugin and HUD
+        shell: cmd
+        run: |
+          if not exist out mkdir out
+          call renderer\build.cmd || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /O2 /MT /DUNICODE /D_UNICODE /utf-8 /LD radio.cpp gps.cpp patrol.cpp i18n\zh.cpp /Foout\ /link /Brepro /OUT:"out\Florinida FR.dll" user32.lib gdi32.lib xinput9_1_0.lib || exit /b 1
+
+      - name: Package
+        shell: pwsh
+        run: |
+          ./New-FlorinidaFRPackage.ps1 -DestinationPath "out/Florinida FR-zh.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Florinida-FR-zh
+          path: |
+            out/Florinida FR.dll
+            out/FlorinidaHud.renderer
+            out/Florinida FR-zh.zip
+          if-no-files-found: error
+
+      - name: Attach the package to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/Florinida FR-zh.zip
+          body: |
+            Florinida FR 简体中文汉化，基于上游 ${{ github.ref_name }}。
+
+            安装：把压缩包里的 `Florinida FR.dll` 与 `FlorinidaHud.renderer` 复制到 LARP 的 mods 目录。
+            需要中文时保持默认；想恢复英文界面，设置环境变量 `FLORINIDA_ZH=0`。

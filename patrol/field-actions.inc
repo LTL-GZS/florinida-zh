@@ -14,39 +14,39 @@ FieldHint resolveField(Ped me,unsigned generation,Vehicle towCar){
     if(!IS_PED_ON_FOOT(me)){
         if(trafficStop.driver.valid())return {};
         const auto target=TrafficStop::aheadOf(me,true,false);
-        if(target.driver.valid())return {Action::TrafficStop,target.driver,target.car,L"Pull over vehicle ahead",generation};
+        if(target.driver.valid())return {Action::TrafficStop,target.driver,target.car,ZW(L"Pull over vehicle ahead"),generation};
         return {};
     }
     auto person=[&](Ped p,bool direct)->FieldHint{
         if(!exists(p) || p==me || !IS_ENTITY_A_PED(p) || serviceCrew(p) || !closeTo(me,p,direct?12.f:4.5f))return {};
         if(IS_ENTITY_DEAD(p)){
             if(recoveryUnit.phase==RecoveryUnit::Phase::Idle && recoveryUnit.bodyAllowed(p,me))
-                return {Action::Coroner,p,{},L"Request coroner for this person",generation};
+                return {Action::Coroner,p,{},ZW(L"Request coroner for this person"),generation};
             return {};
         }
         const auto assignment=medicalScene.assignmentFor(generation);
         if(!responders.units[2].car.valid() && (!assignment || medicalScene.targetFor(assignment,generation)==p) &&
            vh::runtime.exists(Responders::health) && vh::runtime.exists(Responders::maxHealth) &&
            Responders::patientAllowed(p,me) && Responders::injured(p))
-            return {Action::RequestEMS,p,{},L"Call EMS for this person",generation};
+            return {Action::RequestEMS,p,{},ZW(L"Call EMS for this person"),generation};
         if(!idEligible(me,p))return {};
         if(atStopWindow(p,me)) {
-            if(p!=trafficStop.driver) return {Action::AskID,p,trafficStop.vehicle,L"Request passenger ID",generation};
+            if(p!=trafficStop.driver) return {Action::AskID,p,trafficStop.vehicle,ZW(L"Request passenger ID"),generation};
             if(besideDriverWindow(me,p,trafficStop.vehicle))
-                return {Action::AskID,p,trafficStop.vehicle,L"Request driver's license",generation,true};
+                return {Action::AskID,p,trafficStop.vehicle,ZW(L"Request driver's license"),generation,true};
             return {};
         }
         if(p!=suspect && !eligible(me,p,3.5f,TargetUse::Freeze))return {};
         if(!direct && !HAS_ENTITY_CLEAR_LOS_TO_ENTITY(me,p,TRUE,FALSE))return {};
-        return {Action::AskID,p,{},L"Ask this person for ID",generation};
+        return {Action::AskID,p,{},ZW(L"Ask this person for ID"),generation};
     };
     auto tow=[&]()->FieldHint{
         if(!towCar.valid() || !recoveryUnit.emptyVehicle(towCar))return {};
         if(recoveryUnit.markedShift!=generation || recoveryUnit.marked!=towCar)
-            return {Action::MarkTowVehicle,{},towCar,L"Mark vehicle for tow",generation,true};
+            return {Action::MarkTowVehicle,{},towCar,ZW(L"Mark vehicle for tow"),generation,true};
         if(recoveryUnit.phase==RecoveryUnit::Phase::Idle &&
            vh::runtime.exists(RecoveryUnit::attached) && !vh::invoke<bool>(RecoveryUnit::attached,towCar))
-            return {Action::Tow,{},towCar,L"Dispatch tow for marked vehicle",generation};
+            return {Action::Tow,{},towCar,ZW(L"Dispatch tow for marked vehicle"),generation};
         return {};
     };
     if(vh::runtime.exists(0x26A8372BB81C7A4Full)){
@@ -61,7 +61,7 @@ FieldHint resolveField(Ped me,unsigned generation,Vehicle towCar){
                 if(aimed==trafficStop.vehicle && trafficStop.canInspectVehicle(me)) {
                     auto driver=person(trafficStop.driver,false);
                     if(driver.native)return driver;
-                    return {Action::SearchVehicle,{},aimed,L"Search stopped vehicle",generation};
+                    return {Action::SearchVehicle,{},aimed,ZW(L"Search stopped vehicle"),generation};
                 }
                 return recovery;
             }

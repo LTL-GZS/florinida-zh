@@ -7,3 +7,5 @@ out/
 .vs/
 TKFR.ini
 TKFR-station.ini
+
+.zh-backup/

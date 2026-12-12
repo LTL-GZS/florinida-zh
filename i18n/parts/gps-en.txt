@@ -1,0 +1,12 @@
+1| | LarpCity 
+2|Americas
+3|GPS change could not be confirmed. Retry.
+4|GPS is not ready. Return to gameplay and retry.
+5|GPS unavailable for this game build.
+6|Ground height unavailable. Retry in free roam.
+7|larp.wndproc
+8|Set a GPS waypoint first.
+9|Teleport confirmed.
+10|The game did not process the GPS request. Retry.
+11|TKFR.Dispatch.PlaceDestination.1
+12|Updating GPS...

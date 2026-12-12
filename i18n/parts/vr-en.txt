@@ -1,0 +1,15 @@
+1|Black
+2|Blue
+3|Brown
+4|Gray
+5|Green
+6|Navy
+7|Orange
+8|Pink
+9|Purple
+10|Red
+11|Silver
+12|Tan
+13|Teal
+14|White
+15|Yellow

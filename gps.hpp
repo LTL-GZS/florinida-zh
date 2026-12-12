@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <optional>
 #include "patrol/types.h"
+#include "i18n/zh.hpp"
 
 namespace gps {
 struct Point { float x, y; };

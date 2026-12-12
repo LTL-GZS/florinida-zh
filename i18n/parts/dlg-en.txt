@@ -1,0 +1,105 @@
+1|,L
+2|24/7 clerk
+3|A blue delivery van went past with its mirror cracked.
+4|A few minutes ago. I was standing by the pumps in the heat.
+5|Anything else you want to add?
+6|Approach a person on foot and face them. Aim to choose someone in a crowd.
+7|Approach the stopped driver or a passenger at their window.
+8|Are you from around here?
+9|Can you identify the vehicle?
+10|Check under the handle. There's a dent beside the ferry sticker.
+11|Choose a question.
+12|Conversation ended. The person is no longer available.
+13|Could you ask an ambulance to come and check on me?
+14|Could you tell me what happens next?
+15|Describe who you saw
+16|Detained subject
+17|Did you see what happened?
+18|Do you know the other person?
+19|Do you know why I stopped you?
+20|Do you need anything?
+21|Do you want to give an account?
+22|Driver
+23|How do you feel now?
+24|How many people did you see?
+25|I called about two people in the store. I was behind the counter.
+26|I can hear you. I still feel a little light-headed.
+27|I can only tell you what I did. Ask them yourself.
+28|I can show you the timestamp on the doorbell recording.
+29|I can talk. I haven't checked on everyone else.
+30|I clocked out a few minutes ago. I usually take this road.
+31|I don't have anything to add to that.
+32|I don't know who else got a good look. You'd have to ask them.
+33|I feel steadier. Please let dispatch know how I'm doing.
+34|I felt faint waiting here. For a moment my vision went blurry.
+35|I found a sealed cooler after the ferry crew left.
+36|I found the boat rail broken this morning.
+37|I have the paperwork here if you need to check it.
+38|I hear you. I'll stay here, but I don't want to answer questions.
+39|I heard traffic, but I didn't see anything I could identify.
+40|I kept the pump receipt. It has the sale time and the amount.
+41|I left my cooler at the supermarket after my shift.
+42|I live a couple of streets from here.
+43|I saw them leave the store with groceries they hadn't paid for.
+44|I saw two of them from the counter. I can't tell you their names.
+45|I saw your lights and pulled over. What happened?
+46|I told them I'd be there around now. They're waiting by the dock.
+47|I used the ATM. I don't know where the wallet went.
+48|I was checking my phone. I didn't see much of the road.
+49|I was here when the alarm went off. I'll keep my hands up.
+50|I was looking out my window when we pulled over.
+51|I'd like to speak with someone before answering more questions.
+52|I'd like to talk to a lawyer first.
+53|I'd rather not answer questions right now.
+54|I'll give you my side, but I can't speak for anyone else.
+55|I'll tell the medic about the dizziness.
+56|I'm feeling better since the medic saw me. Thank you for staying.
+57|I'm headed to the marina to pick someone up.
+58|I'm just passing through town.
+59|I'm listening.
+60|I'm not sure why you stopped me, officer.
+61|I'm on my way home from work.
+62|I've been driving this car today. You can run the plate.
+63|I've only just got here. I didn't see what happened.
+64|I've written down each item that was missing.
+65|Is anyone hurt?
+66|It won't move under its own power. I could use a tow.
+67|Medical patient
+68|My head feels clearer now. The dizziness has eased.
+69|My keys were on the porch. They were gone when I came back.
+70|My parcel was on the porch when the delivery notice came through.
+71|Other questions
+72|Passenger
+73|Pedestrian
+74|Repeat your answer
+75|Reporting party
+76|Someone scraped my car while we were unloading.
+77|Someone turned a set of keys in at the desk.
+78|Store suspect
+79|Talk about the ambulance
+80|Tell me about the vehicle
+81|Tell me how you felt
+82|Tell me more about that trip
+83|Tell me what happened
+84|Thanks for calling them. Could you wait here with me?
+85|That's what I remember. I don't want to guess about the rest.
+86|The machine has a camera. You can check when I was here.
+87|The marina manager knows when it was last checked.
+88|The medic's checked on me. I told them what happened.
+89|The pump receipt gives you the time. I couldn't read the plate.
+90|The vehicle stopped pulling as I reached the forecourt exit.
+91|There's a faded pelican on the fob.
+92|There's a ferry sticker on it. I haven't opened it.
+93|There's blue paint on the door. The gas clerk may have seen the van.
+94|This person is occupied. Try a different contact.
+95|Three keys, a brass tag and a faded pelican fob.
+96|Was anyone hurt?
+97|What detail can you confirm?
+98|What did you see from your seat?
+99|What happened in the store?
+100|What specific detail do you remember?
+101|When did it start?
+102|Where are you headed?
+103|Where were you going?
+104|Who called in the alarm?
+105|Who else might have seen it?

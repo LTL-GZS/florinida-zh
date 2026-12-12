@@ -1,0 +1,5 @@
+1|Ask this person for ID
+2|Call EMS for this person
+3|Dispatch tow for marked vehicle
+4|Request coroner for this person
+5|Request passenger ID

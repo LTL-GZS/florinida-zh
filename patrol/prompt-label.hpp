@@ -38,7 +38,7 @@ inline bool apply(BYTE* base,int id,const char* label) {
     return true;
 }
 inline bool set(int id,const char* label) {
-    static auto base=reinterpret_cast<BYTE*>(GetModuleHandleW(L"larp-image-b99f876b74d4a77f.dll"));
+    static auto base=reinterpret_cast<BYTE*>(GetModuleHandleW(ZW(L"larp-image-b99f876b74d4a77f.dll")));
     static bool enabled=compatible(base);
     if(enabled)enabled=apply(base,id,label);
     return enabled;

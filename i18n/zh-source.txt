@@ -1,0 +1,1494 @@
+callouts.hpp:51	, 
+callouts.hpp:48	24/7 Supermarket
+callouts.hpp:88	A motorist feels faint after waiting in the heat. The clerk has called for help.
+callouts.hpp:46	A stolen Buffalo was last seen heading along Route 1 by Arrow Gas.
+callouts.hpp:50	Account for both marked robbers.
+callouts.hpp:49	Approach the entrance on foot and look inside for the robbers.
+callouts.hpp:77	Arrange pickup at the store
+callouts.hpp:39	Arrange verified collection
+callouts.hpp:87	Arrow Gas / forecourt
+callouts.hpp:71	Arrow Gas / forecourt exit
+callouts.hpp:32	Arrow Gas / Route 1
+callouts.hpp:59	ATM at the 24/7
+callouts.hpp:28	Brian's marina
+callouts.hpp:35	Broadcast the van description
+callouts.hpp:73	Check the marked vehicle on foot, or pass the driver's account to the tow desk if no vehicle is visible.
+callouts.hpp:85	Check the property desk
+callouts.hpp:39	Check with the property clerk
+callouts.hpp:31	Confirm the cooler handoff
+callouts.hpp:71	Disabled vehicle. A motorist reports a breakdown at the station exit.
+callouts.hpp:58	Dispatch attached the store's list to the theft report.
+callouts.hpp:35	Dispatch circulated the van description and linked both statements to the collision.
+callouts.hpp:82	Dispatch filed the parked-car damage report. The gas-station witness remains a follow-up lead.
+callouts.hpp:74	Dispatch has relayed the tow request.
+callouts.hpp:86	Dispatch linked both reports. The resident will contact the property desk directly.
+callouts.hpp:54	Dispatch logged the fuel theft for follow-up.
+callouts.hpp:62	Dispatch logged the witness account and the footage request.
+callouts.hpp:70	Dispatch recorded the damage and the marina contact.
+callouts.hpp:66	Dispatch recorded the parcel description and the resident's statement.
+callouts.hpp:70	File property damage report
+callouts.hpp:58	File store loss report
+callouts.hpp:81	File the owner's statement
+callouts.hpp:77	Follow the marina lead
+callouts.hpp:51	Fuel theft. The clerk reports a driver left without paying.
+callouts.hpp:85	Give the resident the case number
+callouts.hpp:72	Go to Arrow Gas on Route 1 in Key Lento. Approach the forecourt exit.
+callouts.hpp:60	Go to the 24/7 entrance. Approach the marked ATM subject on foot.
+callouts.hpp:64	Go to the residential street by Jason's Key Lento house. Use the street-side approach.
+callouts.hpp:68	Head to the land entrance to Brian's marina in Key Lento.
+callouts.hpp:79	Hit-and-run at the marina. A parked car was sideswiped during unloading.
+callouts.hpp:63	Homes near Jason's starter house
+callouts.hpp:35	Interview the gas clerk
+callouts.hpp:86	Interview the resident
+callouts.hpp:36	Key Lento Police / front entrance
+callouts.hpp:46	Locate the Buffalo on Route 1. Keep visual contact when it flees.
+callouts.hpp:66	Log resident's statement
+callouts.hpp:54	Log unpaid fuel sale
+callouts.hpp:75	Lost medical cooler. A clerk found an insulated bag after the ferry crew left.
+callouts.hpp:91	Medical assist concluded.
+callouts.hpp:29	Meet the deckhand at the marina entrance.
+callouts.hpp:80	Meet the owner at the marina entrance.
+callouts.hpp:89	Meet the patient on the Arrow Gas forecourt and request EMS from beside them.
+callouts.hpp:37	Meet the property clerk outside Key Lento Police.
+callouts.hpp:76	Meet the reporting clerk at the 24/7 entrance.
+callouts.hpp:52	Meet the reporting clerk at the station entrance on Route 1.
+callouts.hpp:84	Meet the resident on the street outside the starter house.
+callouts.hpp:33	Meet the second witness at Arrow Gas.
+callouts.hpp:83	Missing keys. A resident thinks someone took them from the porch.
+callouts.hpp:63	Package theft. A resident saw a parcel taken from their porch.
+callouts.hpp:62	Request footage retention
+callouts.hpp:74	Request tow
+callouts.hpp:44	Resolve the armed encounter.
+callouts.hpp:43	Respond to Arrow Gas. Locate the marked gunman.
+callouts.hpp:45	Route 1 by Arrow Gas
+callouts.hpp:55	Shoplifting report. A customer left with unpaid groceries.
+callouts.hpp:44	Shots fired response concluded.
+callouts.hpp:43	Shots fired. A caller reports a gunman on the forecourt.
+callouts.hpp:31	Speak to the deckhand
+callouts.hpp:78	Speak to the store clerk
+callouts.hpp:83	Starter house / residential street
+callouts.hpp:90	Stay with the marked patient while the ambulance responds.
+callouts.hpp:47	Stop the fleeing driver.
+callouts.hpp:50	Store alarm response concluded.
+callouts.hpp:49	Store alarm. The clerk reports two robbers inside the 24/7.
+callouts.hpp:82	Take the owner's statement
+callouts.hpp:61	The caller identified a possible suspect. Request the store's ATM footage.
+callouts.hpp:38	The clerk checks the brass tag against the resident's description. Three keys and a faded pelican fob are on the ring.
+callouts.hpp:53	The clerk has a receipt with the pump number, sale time and unpaid amount.
+callouts.hpp:34	The clerk remembers a blue delivery van with a cracked mirror. The pump receipt fixes the time, but the plate is unreadable.
+callouts.hpp:78	The clerk secured the cooler and dispatch gave the deckhand the store pickup details.
+callouts.hpp:31	The deckhand confirmed collection. Dispatch closed the lost-property report.
+callouts.hpp:29	The deckhand is waiting by the marina entrance.
+callouts.hpp:30	The deckhand reads the ferry sticker and describes the dent under the handle. Both match the clerk's receipt.
+callouts.hpp:39	The desk held the matching keys for collection by the resident.
+callouts.hpp:33	The gas clerk saw the van after the collision.
+callouts.hpp:57	The manager has an itemized list and confirms the customer has left.
+callouts.hpp:69	The owner found a broken rail this morning. The marina manager can confirm the last inspection.
+callouts.hpp:80	The owner found blue paint on the door. A fuel receipt puts a possible witness at Arrow Gas.
+callouts.hpp:37	The property desk has a matching set of keys.
+callouts.hpp:84	The resident describes a pelican fob. Dispatch has a found-property entry with the same description.
+callouts.hpp:65	The resident has the delivery time and a doorbell recording of the missing parcel.
+callouts.hpp:76	The sealed cooler has a ferry sticker. A deckhand called from the marina and offered to identify it.
+callouts.hpp:44	Transmit disposition
+callouts.hpp:90	Transmit patient disposition
+callouts.hpp:56	Use the Key Lento 24/7 entrance. The manager is the reporting party.
+callouts.hpp:67	Vandalism. A boat owner found fresh damage at the dock.
+callouts.hpp:47	Vehicle pursuit concluded.
+callouts.hpp:59	Wallet theft. The caller saw a possible suspect near the store entrance.
+dialogue-menu.inc:18	Conversation
+dialogue-menu.inc:15	End conversation
+dialogue-menu.inc:19	Making contact...
+dialogue-menu.inc:14	Try speaking again
+gps.cpp:223	 | LarpCity 
+gps.cpp:223	Americas
+gps.cpp:503	GPS change could not be confirmed. Retry.
+gps.cpp:502	GPS is not ready. Return to gameplay and retry.
+gps.cpp:501	GPS unavailable for this game build.
+gps.cpp:506	Ground height unavailable. Retry in free roam.
+gps.cpp:19	larp-image-b99f876b74d4a77f.dll
+gps.cpp:218	larp.wndproc
+gps.cpp:507	Set a GPS waypoint first.
+gps.cpp:508	Teleport confirmed.
+gps.cpp:504	The game did not process the GPS request. Retry.
+gps.cpp:209	TKFR.Dispatch.PlaceDestination.1
+gps.cpp:505	Updating GPS...
+hud-menu.inc:245	   Mark for tow
+hud-menu.inc:237	 / 
+hud-menu.inc:258	 / D-pad Left
+hud-menu.inc:258	 / D-pad Right
+hud-menu.inc:163	 mph
+hud-menu.inc:183	%02u:%02u
+hud-menu.inc:163	-- mph
+hud-menu.inc:57	/
+hud-menu.inc:301	>
+hud-menu.inc:94	ADDRESS
+hud-menu.inc:113	Available
+hud-menu.inc:13	Backspace
+hud-menu.inc:112	Busy
+hud-menu.inc:91	CLASS
+hud-menu.inc:244	Controller shortcut
+hud-menu.inc:189	Court docket
+hud-menu.inc:95	DATE OF BIRTH
+hud-menu.inc:90	DLN
+hud-menu.inc:81	DRIVER LICENSE
+hud-menu.inc:102	ENDORSEMENTS
+hud-menu.inc:13	Enter   
+hud-menu.inc:105	Enter / Right   Verify in MDT
+hud-menu.inc:100	EXPIRES
+hud-menu.inc:278	Florinida Coords
+hud-menu.inc:305	Florinida FR.log write failed
+hud-menu.inc:159	FRONT ALPR
+hud-menu.inc:97	HEIGHT
+hud-menu.inc:11	Hide XYZ
+hud-menu.inc:12	Hide XYZH
+hud-menu.inc:19	ilI.,:!|'()
+hud-menu.inc:114	In call  /  
+hud-menu.inc:111	In call  /  Pursuit
+hud-menu.inc:99	ISSUED
+hud-menu.inc:103	KEY LENTO   /   MOTOR VEHICLE DIVISION
+hud-menu.inc:180	KEY LENTO POLICE
+hud-menu.inc:106	Left   Back
+hud-menu.inc:80	Leonida
+hud-menu.inc:160	LIDAR
+hud-menu.inc:181	Mobile data terminal
+hud-menu.inc:271	Motor pool | Go on duty in the radio
+hud-menu.inc:20	MWmw@%&#
+hud-menu.inc:161	No target
+hud-menu.inc:110	Off duty
+hud-menu.inc:189	Overview
+hud-menu.inc:189	Persons
+hud-menu.inc:86	PHOTO
+hud-menu.inc:161	Plate unreadable
+hud-menu.inc:188	RECORDS DESK
+hud-menu.inc:101	RESTRICTIONS
+hud-menu.inc:96	SEX
+hud-menu.inc:153	STATUS
+hud-menu.inc:235	Tab  Desks     ↑↓  Browse     Enter  Select     ←  Back
+hud-menu.inc:87	Unavailable
+hud-menu.inc:197	UNIT STATUS
+hud-menu.inc:305	Up/Down  Browse     Right/Enter/LMB  Select     Left  Back
+hud-menu.inc:189	Vehicle plates
+hud-menu.inc:289	X, Y, Z
+hud-menu.inc:32	…
+hud-menu.inc:235	↑↓  Browse     Enter  Select     ←  Back
+i18n\zh.cpp:20	FLORINIDA_ZH
+i18n\zh.hpp:5	Request driver's license
+mdt-menu.inc:137	  #
+mdt-menu.inc:196	  $
+mdt-menu.inc:182	  /  
+mdt-menu.inc:143	 #
+mdt-menu.inc:30	 -
+mdt-menu.inc:331	 active warrants on file.
+mdt-menu.inc:230	 assessed
+mdt-menu.inc:158	 filings
+mdt-menu.inc:136	 matching records.
+mdt-menu.inc:230	 proposed
+mdt-menu.inc:158	 | 
+mdt-menu.inc:229	 | Hearing 
+mdt-menu.inc:159	 | Plate 
+mdt-menu.inc:143	 | Registered to 
+mdt-menu.inc:80	 | Select all applicable charges.
+mdt-menu.inc:201	 | Select evidence.
+mdt-menu.inc:89	 | Select the evidence for this charge.
+mdt-menu.inc:233	 | Warrant 
+mdt-menu.inc:220	#
+mdt-menu.inc:230	$
+mdt-menu.inc:327	. 
+mdt-menu.inc:230	0
+mdt-menu.inc:331	1
+mdt-menu.inc:90	3
+mdt-menu.inc:30	456789
+mdt-menu.inc:187	?
+mdt-menu.inc:82	[ ] 
+mdt-menu.inc:82	[x] 
+mdt-menu.inc:125	_
+mdt-menu.inc:30	ABCDEF
+mdt-menu.inc:160	Active warrants
+mdt-menu.inc:189	Back
+mdt-menu.inc:146	BOLO
+mdt-menu.inc:320	Booking records unavailable. Check the MDT database and retry.
+mdt-menu.inc:115	Browse all people
+mdt-menu.inc:130	CHOOSE CHARACTER
+mdt-menu.inc:192	CITATION
+mdt-menu.inc:147	Color
+mdt-menu.inc:210	Confirm and schedule hearing
+mdt-menu.inc:99	Confirm jail booking
+mdt-menu.inc:99	Confirm prisoner pickup
+mdt-menu.inc:188	Confirm warrant request
+mdt-menu.inc:84	Continue to evidence
+mdt-menu.inc:423	Could not open the vehicle registration.
+mdt-menu.inc:305	Could not retrieve the presented license. Try again.
+mdt-menu.inc:228	COURT CASE #
+mdt-menu.inc:214	COURT DOCKET
+mdt-menu.inc:192	CRIMINAL CHARGE
+mdt-menu.inc:74	Date of birth
+mdt-menu.inc:327	Dispatch to patrol. 
+mdt-menu.inc:126	Done
+mdt-menu.inc:389	Enter 1 to 12 plate characters.
+mdt-menu.inc:200	EVIDENCE
+mdt-menu.inc:74	Expiration
+mdt-menu.inc:72	FALSE  /  Presented ID does not match the licensing record.
+mdt-menu.inc:163	File a criminal charge
+mdt-menu.inc:230	Fine waived
+mdt-menu.inc:247	Florinida FR-records.sqlite3
+mdt-menu.inc:30	GHIJKL
+mdt-menu.inc:230	Guilty
+mdt-menu.inc:149	Identify stopped driver
+mdt-menu.inc:146	Insurance
+mdt-menu.inc:162	Issue a ticket
+mdt-menu.inc:79	JAIL INTAKE / CHARGES
+mdt-menu.inc:88	JAIL INTAKE / EVIDENCE
+mdt-menu.inc:103	Key Lento records desk
+mdt-menu.inc:329	License confirmed. 
+mdt-menu.inc:73	License number
+mdt-menu.inc:68	LICENSE VERIFICATION
+mdt-menu.inc:147	Make
+mdt-menu.inc:30	MNOPQR
+mdt-menu.inc:102	MOBILE DATA TERMINAL
+mdt-menu.inc:147	Model
+mdt-menu.inc:428	Name or record number: 
+mdt-menu.inc:134	NAME RESULTS
+mdt-menu.inc:331	No active warrants.
+mdt-menu.inc:219	No cases on file.
+mdt-menu.inc:173	No criminal convictions on file.
+mdt-menu.inc:69	No ID has been presented this shift.
+mdt-menu.inc:417	No readable plate. Enter the visible plate manually.
+mdt-menu.inc:181	No warrants on file.
+mdt-menu.inc:230	Not guilty
+mdt-menu.inc:114	On-screen keyboard
+mdt-menu.inc:125	ON-SCREEN KEYBOARD
+mdt-menu.inc:331	One active warrant on file.
+mdt-menu.inc:75	Open matched person record
+mdt-menu.inc:235	Pending
+mdt-menu.inc:161	Pending criminal charges
+mdt-menu.inc:214	PERSON CASE HISTORY
+mdt-menu.inc:157	PERSON RECORD
+mdt-menu.inc:111	PERSON SEARCH
+mdt-menu.inc:143	Plate 
+mdt-menu.inc:111	PLATE LOOKUP
+mdt-menu.inc:73	Presented name
+mdt-menu.inc:160	Prior convictions
+mdt-menu.inc:170	PRIOR CONVICTIONS
+mdt-menu.inc:384	Reading the vehicle ahead.
+mdt-menu.inc:187	Record a court warrant for criminal case #
+mdt-menu.inc:410	Records request failed. Check storage and retry.
+mdt-menu.inc:252	Records unavailable. Check that the mods folder is writable, then reopen the MDT.
+mdt-menu.inc:234	Refresh case status
+mdt-menu.inc:146	Registration
+mdt-menu.inc:186	REQUEST ARREST WARRANT
+mdt-menu.inc:235	Request arrest warrant
+mdt-menu.inc:359	Request sent. Awaiting intake confirmation.
+mdt-menu.inc:28	Requesting identification.
+mdt-menu.inc:95	REVIEW BOOKING
+mdt-menu.inc:206	REVIEW FILING
+mdt-menu.inc:107	Run a plate
+mdt-menu.inc:117	Run entered plate
+mdt-menu.inc:118	Run plate of vehicle ahead
+mdt-menu.inc:104	Run stopped subject ID
+mdt-menu.inc:113	Search by name or ID
+mdt-menu.inc:106	Search names
+mdt-menu.inc:219	Select a case for its hearing and result.
+mdt-menu.inc:173	Select a conviction for the court record.
+mdt-menu.inc:310	Select a cuffed prisoner before booking.
+mdt-menu.inc:181	Select a warrant to view its criminal case.
+mdt-menu.inc:345	Select at least one charge.
+mdt-menu.inc:131	Space
+mdt-menu.inc:127	Space or hyphen
+mdt-menu.inc:369	Stop or cuff a subject first, or use Ask for ID beside a civilian.
+mdt-menu.inc:30	STUVWX
+mdt-menu.inc:146	Tags
+mdt-menu.inc:332	The presented ID does not match the licensing record.
+mdt-menu.inc:161	Traffic citations
+mdt-menu.inc:72	TRUE  /  Presented ID matches the licensing record.
+mdt-menu.inc:428	Type the plate you can see: 
+mdt-menu.inc:145	Unconfirmed
+mdt-menu.inc:141	VEHICLE REGISTRATION
+mdt-menu.inc:65	Verify in MDT
+mdt-menu.inc:105	Verify last presented ID
+mdt-menu.inc:164	View case history
+mdt-menu.inc:148	View registered owner
+mdt-menu.inc:166	Warrant history
+mdt-menu.inc:178	WARRANT HISTORY
+mdt-menu.inc:30	YZ0123
+mdt.hpp:113	Alex
+mdt.hpp:115	Alvarez
+mdt.hpp:22	Armed robbery
+mdt.hpp:28	Armed suspect engaged the officer
+mdt.hpp:28	Armed suspect engaged the officer inside the alarmed store
+mdt.hpp:22	Assault
+mdt.hpp:114	Avery
+mdt.hpp:115	Banks
+mdt.hpp:114	Blair
+mdt.hpp:115	Brooks
+mdt.hpp:113	Casey
+mdt.hpp:116	Cole
+mdt.hpp:24	Corroborated evidence
+mdt.hpp:116	Cruz
+mdt.hpp:116	Delaney
+mdt.hpp:113	Drew
+mdt.hpp:27	Driver fled from the officer
+mdt.hpp:26	Driver fled the signaled traffic stop
+mdt.hpp:22	Evading arrest
+mdt.hpp:154	F
+mdt.hpp:21	Failure to yield
+mdt.hpp:27	Identified at the wheel of the dispatched stolen Buffalo
+mdt.hpp:114	Jamie
+mdt.hpp:113	Jordan
+mdt.hpp:154	M
+mdt.hpp:113	Marisol
+mdt.hpp:115	Mercer
+mdt.hpp:114	Morgan
+mdt.hpp:115	Navarro
+mdt.hpp:114	Noel
+mdt.hpp:24	Officer observation
+mdt.hpp:116	Park
+mdt.hpp:116	Price
+mdt.hpp:114	Quinn
+mdt.hpp:116	Reed
+mdt.hpp:114	Reese
+mdt.hpp:114	Riley
+mdt.hpp:116	Rivera
+mdt.hpp:113	Robin
+mdt.hpp:114	Sam
+mdt.hpp:21	Speeding
+mdt.hpp:114	Taylor
+mdt.hpp:116	Tran
+mdt.hpp:21	Unsafe operation
+mdt.hpp:115	Vega
+mdt.hpp:22	Vehicle theft
+mdt.hpp:116	Velez
+mdt.hpp:116	Ward
+mdt.hpp:24	Witness statement
+patrol.cpp:1510	 %f , %f , %f %lc
+patrol.cpp:1264	 location is unset in Florinida FR-station.ini.
+patrol.cpp:1265	 point.
+patrol.cpp:1507	(missing)
+patrol.cpp:135	24/7 dispatch / 
+patrol.cpp:1445	A service interface is unavailable on this build.
+patrol.cpp:445	A subject is already selected. Release them to start a new stop.
+patrol.cpp:1039	ALPR and lidar off.
+patrol.cpp:1022	ALPR and lidar on. Face a vehicle within 35 m.
+patrol.cpp:668	Already in your story character.
+patrol.cpp:698	Already wearing this police model.
+patrol.cpp:888	Approach the call marker on foot to meet the contact.
+patrol.cpp:95	Armory
+patrol.cpp:482	Arrest task started. Waiting for cuffs.
+patrol.cpp:1501	Audio
+patrol.cpp:98	Baton
+patrol.cpp:1270	Booking subject changed. Select the prisoner again.
+patrol.cpp:555	Bring the subject to the jail intake.
+patrol.cpp:505	Bring the subject within reach of the passenger door.
+patrol.cpp:98	Carbine rifle
+patrol.cpp:1281	Charges already filed. Retry the original booking.
+patrol.cpp:433	Charges filed. Intake transfer unconfirmed; retry with the same charges.
+patrol.cpp:421	Choose charges in the booking screen first.
+patrol.cpp:476	Cuffing downed subject. Waiting for confirmation.
+patrol.cpp:1457	Dispatch interface %016llX unavailable.
+patrol.cpp:89	Dispatch queue full. Wait for a unit acknowledgment.
+patrol.cpp:498	Drag ended.
+patrol.cpp:500	Dragging cuffed subject.
+patrol.cpp:1008	Drive a patrol car onto the workshop point.
+patrol.cpp:1337	Driver seat unconfirmed. Check the vehicle pad.
+patrol.cpp:1041	Equipment fitted.
+patrol.cpp:1041	Equipment removed.
+patrol.cpp:617	Equipment unavailable for this game build.
+patrol.cpp:1221	Field target changed. Face the person or vehicle and try again.
+patrol.cpp:82	Finish the current patrol action first.
+patrol.cpp:693	Finish the stop and stand at the locker on foot.
+patrol.cpp:98	Flashlight
+patrol.cpp:1512	Fleet
+patrol.cpp:1290	Fleet ignition or ownership interface unavailable on this build.
+patrol.cpp:1301	Fleet model did not load. Select another vehicle or retry.
+patrol.cpp:1498	Florinida FR-station.ini
+patrol.cpp:1500	Florinida FR.ini
+patrol.cpp:453	Freeze order issued.
+patrol.cpp:711	Game declined the police model switch.
+patrol.cpp:600	Game did not confirm cuffs. Target the subject again to retry.
+patrol.cpp:1317	Game did not confirm the factory police kit, wheels, livery and light bar.
+patrol.cpp:1210	Go on duty first.
+patrol.cpp:1265	Go to the 
+patrol.cpp:598	Handcuffs confirmed.
+patrol.cpp:1179	ID request cancelled. Shift ended.
+patrol.cpp:416	Intake cancelled. Subject unavailable.
+patrol.cpp:1591	Invalid intake action.
+patrol.cpp:627	Inventory did not confirm issue.
+patrol.cpp:624	Inventory refused this item. Check carry capacity.
+patrol.cpp:639	Item issued.
+patrol.cpp:634	Item issued. Ammo capacity unavailable.
+patrol.cpp:637	Item issued. Ammo refill unconfirmed.
+patrol.cpp:639	Item issued. Reserve ammo full.
+patrol.cpp:95	Jail
+patrol.cpp:1507	Locations
+patrol.cpp:95	Locker
+patrol.cpp:1307	Marked vehicle equipment unavailable in this build.
+patrol.cpp:428	MDT could not file charges. Intake paused; subject retained.
+patrol.cpp:95	MotorPool
+patrol.cpp:95	MotorPoolSpawn
+patrol.cpp:447	No civilian within 7 m. Face or aim at a person on foot.
+patrol.cpp:1010	No compatible patrol equipment for this vehicle.
+patrol.cpp:525	No eligible passenger seat is free.
+patrol.cpp:525	No stopped vehicle within 7 m of the escort.
+patrol.cpp:460	No subject. Issue a freeze order first.
+patrol.cpp:1244	No vehicle directly ahead or stopped alongside.
+patrol.cpp:529	No vehicle within 7 m of the escort.
+patrol.cpp:1016	No verified police scanner for this preset.
+patrol.cpp:441	Passenger door changed. Try again.
+patrol.cpp:534	Passenger placement unconfirmed. Check the subject.
+patrol.cpp:591	Passenger seat lost. Check the subject before continuing transport.
+patrol.cpp:533	Passenger seat unavailable. Escort resumed.
+patrol.cpp:1427	Patrol interface %016llX unavailable.
+patrol.cpp:1029	Patrol livery already fitted.
+patrol.cpp:1562	Patrol waiting for ViceHook and story gameplay.
+patrol.cpp:1249	Plate read: 
+patrol.cpp:1202	Plate scanner / 
+patrol.cpp:1246	Plate unreadable. Enter the visible plate in the MDT.
+patrol.cpp:1211	Player unavailable. Retry in free roam.
+patrol.cpp:706	Police model could not load.
+patrol.cpp:718	Police model equipped.
+patrol.cpp:696	Police model switching unavailable in this build.
+patrol.cpp:697	Police model unavailable in this build.
+patrol.cpp:1515	PoliceModels
+patrol.cpp:917	Possible ATM suspect on scene. Approach the subject marker.
+patrol.cpp:1013	Primary paint fitted and confirmed.
+patrol.cpp:435	Prisoner booked. Charges and hearing dates are in the MDT.
+patrol.cpp:419	Prisoner transfer unavailable on this build.
+patrol.cpp:98	Pump action shotgun
+patrol.cpp:917	Reporting party on scene. Approach the contact marker.
+patrol.cpp:91	Request queued for dispatch.
+patrol.cpp:1516	Restore story character
+patrol.cpp:921	Scene contact could not spawn. Dispatch will retry.
+patrol.cpp:877	Scene contact unavailable: ViceHook has no ped spawner.
+patrol.cpp:1454	Scene interface unavailable on this build. Request relief.
+patrol.cpp:493	Search complete. No armory-listed equipment found.
+patrol.cpp:493	Search found: 
+patrol.cpp:503	Securing the passenger seat.
+patrol.cpp:1273	Select at least one criminal charge and evidence.
+patrol.cpp:97	Service pistol - Klose K17
+patrol.cpp:1291	Set MotorPoolSpawn in Florinida FR-station.ini.
+patrol.cpp:97	Shocker stun gun
+patrol.cpp:457	Stand beside a living subject outside a vehicle to cuff.
+patrol.cpp:499	Stand beside the cuffed subject outside the vehicle.
+patrol.cpp:1172	Stand beside the person or their window and face them. Aim to choose between people.
+patrol.cpp:487	Stand beside the subject on foot to search.
+patrol.cpp:1294	Step clear of the vehicle pad.
+patrol.cpp:1170	Step outside and approach the person or their window.
+patrol.cpp:486	Stop the subject or confirm handcuffs before searching.
+patrol.cpp:1501	StoreAlarmVolume
+patrol.cpp:689	Story character restored.
+patrol.cpp:681	Story character switch unconfirmed. Retry.
+patrol.cpp:673	Story character unavailable. Retry restoration.
+patrol.cpp:466	Subject already in custody or arrest in progress.
+patrol.cpp:497	Subject assigned to a passenger seat.
+patrol.cpp:612	Subject escaped.
+patrol.cpp:453	Subject fleeing. Catch up to cuff.
+patrol.cpp:503	Subject is already seated.
+patrol.cpp:1181	Subject presented identification.
+patrol.cpp:463	Subject released.
+patrol.cpp:551	Subject seated in front passenger seat.
+patrol.cpp:551	Subject seated in rear passenger seat.
+patrol.cpp:440	Target changed or out of reach.
+patrol.cpp:500	The game declined the drag.
+patrol.cpp:1310	The game declined this vehicle model.
+patrol.cpp:1045	The game did not confirm the equipment change.
+patrol.cpp:1278	The selected observation is unavailable for this prisoner.
+patrol.cpp:87	This request is already pending.
+patrol.cpp:418	This subject is required by another script.
+patrol.cpp:1031	This vehicle equipment slot is unavailable.
+patrol.cpp:1502	TKFR-station.ini
+patrol.cpp:1269	Transport already assigned. Meet the car at the curb.
+patrol.cpp:1269	Transport is taking a prisoner to intake.
+patrol.cpp:1334	Vehicle and keys issued. Stock white paint unconfirmed.
+patrol.cpp:1324	Vehicle on pad. Driver seat occupied.
+patrol.cpp:1322	Vehicle on pad. Officer unavailable for pickup.
+patrol.cpp:1295	Vehicle pad occupied.
+patrol.cpp:1334	Vehicle ready. You are in the driver seat.
+patrol.cpp:1300	Vehicle request cancelled. Officer unavailable.
+patrol.cpp:1302	Vehicle request cancelled. Return to the pickup.
+patrol.cpp:1289	Vehicle spawning unavailable in this runtime.
+patrol.cpp:1467	ViceHook.dll
+patrol.cpp:702	Wait for Jason or Lucia in free roam before changing uniform.
+patrol.cpp:495	Wait for the game to confirm handcuffs.
+patrol.cpp:1556	Waiting for the compatible patrol runtime and story gameplay.
+patrol.cpp:670	Waiting for the player to restore the uniform.
+patrol.cpp:891	Walk a few steps near the marker to give the contact room.
+patrol.cpp:188	Wanted-level control unavailable on this build.
+patrol.cpp:95	Workshop
+patrol.hpp:56	Approach the assigned location.
+patrol\dialogue.inc:61	,L
+patrol\dialogue.inc:52	24/7 clerk
+patrol\dialogue.inc:70	A blue delivery van went past with its mirror cracked.
+patrol\dialogue.inc:82	A few minutes ago. I was standing by the pumps in the heat.
+patrol\dialogue.inc:143	Anything else you want to add?
+patrol\dialogue.inc:240	Approach a person on foot and face them. Aim to choose someone in a crowd.
+patrol\dialogue.inc:240	Approach the stopped driver or a passenger at their window.
+patrol\dialogue.inc:130	Are you from around here?
+patrol\dialogue.inc:134	Can you identify the vehicle?
+patrol\dialogue.inc:68	Check under the handle. There's a dent beside the ferry sticker.
+patrol\dialogue.inc:270	Choose a question.
+patrol\dialogue.inc:222	Conversation ended. The person is no longer available.
+patrol\dialogue.inc:97	Could you ask an ambulance to come and check on me?
+patrol\dialogue.inc:112	Could you tell me what happens next?
+patrol\dialogue.inc:137	Describe who you saw
+patrol\dialogue.inc:55	Detained subject
+patrol\dialogue.inc:130	Did you see what happened?
+patrol\dialogue.inc:139	Do you know the other person?
+patrol\dialogue.inc:123	Do you know why I stopped you?
+patrol\dialogue.inc:127	Do you need anything?
+patrol\dialogue.inc:129	Do you want to give an account?
+patrol\dialogue.inc:49	Driver
+patrol\dialogue.inc:128	How do you feel now?
+patrol\dialogue.inc:126	How many people did you see?
+patrol\dialogue.inc:107	I called about two people in the store. I was behind the counter.
+patrol\dialogue.inc:86	I can hear you. I still feel a little light-headed.
+patrol\dialogue.inc:111	I can only tell you what I did. Ask them yourself.
+patrol\dialogue.inc:64	I can show you the timestamp on the doorbell recording.
+patrol\dialogue.inc:109	I can talk. I haven't checked on everyone else.
+patrol\dialogue.inc:100	I clocked out a few minutes ago. I usually take this road.
+patrol\dialogue.inc:114	I don't have anything to add to that.
+patrol\dialogue.inc:106	I don't know who else got a good look. You'd have to ask them.
+patrol\dialogue.inc:96	I feel steadier. Please let dispatch know how I'm doing.
+patrol\dialogue.inc:81	I felt faint waiting here. For a moment my vision went blurry.
+patrol\dialogue.inc:67	I found a sealed cooler after the ferry crew left.
+patrol\dialogue.inc:65	I found the boat rail broken this morning.
+patrol\dialogue.inc:102	I have the paperwork here if you need to check it.
+patrol\dialogue.inc:110	I hear you. I'll stay here, but I don't want to answer questions.
+patrol\dialogue.inc:105	I heard traffic, but I didn't see anything I could identify.
+patrol\dialogue.inc:61	I kept the pump receipt. It has the sale time and the amount.
+patrol\dialogue.inc:68	I left my cooler at the supermarket after my shift.
+patrol\dialogue.inc:104	I live a couple of streets from here.
+patrol\dialogue.inc:62	I saw them leave the store with groceries they hadn't paid for.
+patrol\dialogue.inc:108	I saw two of them from the counter. I can't tell you their names.
+patrol\dialogue.inc:101	I saw your lights and pulled over. What happened?
+patrol\dialogue.inc:100	I told them I'd be there around now. They're waiting by the dock.
+patrol\dialogue.inc:63	I used the ATM. I don't know where the wallet went.
+patrol\dialogue.inc:103	I was checking my phone. I didn't see much of the road.
+patrol\dialogue.inc:110	I was here when the alarm went off. I'll keep my hands up.
+patrol\dialogue.inc:103	I was looking out my window when we pulled over.
+patrol\dialogue.inc:112	I'd like to speak with someone before answering more questions.
+patrol\dialogue.inc:111	I'd like to talk to a lawyer first.
+patrol\dialogue.inc:113	I'd rather not answer questions right now.
+patrol\dialogue.inc:113	I'll give you my side, but I can't speak for anyone else.
+patrol\dialogue.inc:93	I'll tell the medic about the dizziness.
+patrol\dialogue.inc:84	I'm feeling better since the medic saw me. Thank you for staying.
+patrol\dialogue.inc:99	I'm headed to the marina to pick someone up.
+patrol\dialogue.inc:104	I'm just passing through town.
+patrol\dialogue.inc:115	I'm listening.
+patrol\dialogue.inc:101	I'm not sure why you stopped me, officer.
+patrol\dialogue.inc:99	I'm on my way home from work.
+patrol\dialogue.inc:102	I've been driving this car today. You can run the plate.
+patrol\dialogue.inc:105	I've only just got here. I didn't see what happened.
+patrol\dialogue.inc:62	I've written down each item that was missing.
+patrol\dialogue.inc:126	Is anyone hurt?
+patrol\dialogue.inc:66	It won't move under its own power. I could use a tow.
+patrol\dialogue.inc:54	Medical patient
+patrol\dialogue.inc:85	My head feels clearer now. The dizziness has eased.
+patrol\dialogue.inc:71	My keys were on the porch. They were gone when I came back.
+patrol\dialogue.inc:64	My parcel was on the porch when the delivery notice came through.
+patrol\dialogue.inc:145	Other questions
+patrol\dialogue.inc:50	Passenger
+patrol\dialogue.inc:56	Pedestrian
+patrol\dialogue.inc:144	Repeat your answer
+patrol\dialogue.inc:51	Reporting party
+patrol\dialogue.inc:69	Someone scraped my car while we were unloading.
+patrol\dialogue.inc:72	Someone turned a set of keys in at the desk.
+patrol\dialogue.inc:53	Store suspect
+patrol\dialogue.inc:128	Talk about the ambulance
+patrol\dialogue.inc:123	Tell me about the vehicle
+patrol\dialogue.inc:128	Tell me how you felt
+patrol\dialogue.inc:133	Tell me more about that trip
+patrol\dialogue.inc:125	Tell me what happened
+patrol\dialogue.inc:94	Thanks for calling them. Could you wait here with me?
+patrol\dialogue.inc:114	That's what I remember. I don't want to guess about the rest.
+patrol\dialogue.inc:63	The machine has a camera. You can check when I was here.
+patrol\dialogue.inc:65	The marina manager knows when it was last checked.
+patrol\dialogue.inc:88	The medic's checked on me. I told them what happened.
+patrol\dialogue.inc:70	The pump receipt gives you the time. I couldn't read the plate.
+patrol\dialogue.inc:66	The vehicle stopped pulling as I reached the forecourt exit.
+patrol\dialogue.inc:71	There's a faded pelican on the fob.
+patrol\dialogue.inc:67	There's a ferry sticker on it. I haven't opened it.
+patrol\dialogue.inc:69	There's blue paint on the door. The gas clerk may have seen the van.
+patrol\dialogue.inc:262	This person is occupied. Try a different contact.
+patrol\dialogue.inc:72	Three keys, a brass tag and a faded pelican fob.
+patrol\dialogue.inc:138	Was anyone hurt?
+patrol\dialogue.inc:125	What detail can you confirm?
+patrol\dialogue.inc:124	What did you see from your seat?
+patrol\dialogue.inc:127	What happened in the store?
+patrol\dialogue.inc:135	What specific detail do you remember?
+patrol\dialogue.inc:140	When did it start?
+patrol\dialogue.inc:123	Where are you headed?
+patrol\dialogue.inc:124	Where were you going?
+patrol\dialogue.inc:126	Who called in the alarm?
+patrol\dialogue.inc:136	Who else might have seen it?
+patrol\field-actions.inc:41	Ask this person for ID
+patrol\field-actions.inc:31	Call EMS for this person
+patrol\field-actions.inc:49	Dispatch tow for marked vehicle
+patrol\field-actions.inc:24	Request coroner for this person
+patrol\field-actions.inc:34	Request passenger ID
+patrol\fleet-service.inc:56	 units.
+patrol\fleet-service.inc:37	%016llX
+patrol\fleet-service.inc:53	%08X
+patrol\fleet-service.inc:51	Could not read the wheels on this vehicle.
+patrol\fleet-service.inc:55	Could not save this wheel selection.
+patrol\fleet-service.inc:61	Current wheel item unreadable.
+patrol\fleet-service.inc:43	FleetWheels
+patrol\fleet-service.inc:124	No usable primary paint item for this vehicle.
+patrol\fleet-service.inc:97	Paint fitting unavailable on this build.
+patrol\fleet-service.inc:119	The primary paint catalog is unavailable. Retry in free roam.
+patrol\fleet-service.inc:100	The primary paint slot could not be read.
+patrol\fleet-service.inc:109	The vehicle kit did not accept this paint item.
+patrol\fleet-service.inc:73	Wheel change unconfirmed. Original wheels requested.
+patrol\fleet-service.inc:59	Wheel changes unavailable on this build.
+patrol\fleet-service.inc:56	Wheels saved for future 
+patrol\fleet.hpp:18	Buffalo patrol
+patrol\fleet.hpp:12	Key Lento Police Lowline
+patrol\fleet.hpp:24	Police Montagne
+patrol\fleet.hpp:15	Stanier G2 patrol
+patrol\medical-scene.inc:50	Approach the marked patient. Use Requests > EMS and stay until the crew treats them.
+patrol\medical-scene.inc:46	EMS treated the patient. Dispatch can close the medical assist.
+patrol\medical-scene.inc:49	Patient contact lost. Condition unconfirmed. Notify dispatch.
+patrol\medical-scene.inc:47	Patient recovered before EMS treatment. Report the recovery to dispatch.
+patrol\medical-scene.inc:48	The patient died before treatment. Notify dispatch.
+patrol\pickup.inc:56	Bring a cuffed subject to the curb on foot.
+patrol\pickup.inc:63	No clear approach for a transport unit. Try the next curb.
+patrol\pickup.inc:101	Pickup cancelled. No prisoner transferred.
+patrol\pickup.inc:171	Pickup seat unavailable. You retain custody.
+patrol\pickup.inc:186	Prisoner aboard. Transport has custody. You can detain another subject.
+patrol\pickup.inc:106	Prisoner left transport. Intake unconfirmed.
+patrol\pickup.inc:59	Request transport outside beside a road.
+patrol\pickup.inc:87	Transport dispatch cancelled.
+patrol\pickup.inc:92	Transport dispatched. Stay with the prisoner for handoff.
+patrol\pickup.inc:80	Transport driver seat occupied. You retain custody.
+patrol\pickup.inc:162	Transport escort interrupted. You retain custody.
+patrol\pickup.inc:58	Transport needs a configured jail and the vehicle and officer spawners.
+patrol\pickup.inc:82	Transport officer could not be placed. You retain custody.
+patrol\pickup.inc:140	Transport parked. Officer collecting the prisoner.
+patrol\pickup.inc:101	Transport tracking ended. Intake unconfirmed.
+patrol\pickup.inc:79	Transport vehicle markings unavailable. You retain custody.
+patrol\pickup.inc:75	Transport vehicle model could not be confirmed. You retain custody.
+patrol\pickup.inc:72	Transport vehicle or officer model could not be loaded. You retain custody.
+patrol\pickup.inc:74	Transport vehicle unavailable. Retry pickup.
+patrol\priority-scenes.inc:599	 m from shop.
+patrol\priority-scenes.inc:745	Armed suspect engaging. Resolve the encounter.
+patrol\priority-scenes.inc:585	Assignment %u, tracking shop at X %.1f, Y %.1f.
+patrol\priority-scenes.inc:761	Both robbers down. Dispatch notified.
+patrol\priority-scenes.inc:761	Both robbers escaped. Lookout issued.
+patrol\priority-scenes.inc:761	Both robbers in custody.
+patrol\priority-scenes.inc:709	Buffalo fleeing! Keep the driver in sight.
+patrol\priority-scenes.inc:413	Could not confirm a living injured patient. Request relief or retry.
+patrol\priority-scenes.inc:351	Covered outdoor space found. Waiting for shop walls or an interior.
+patrol\priority-scenes.inc:111	Dispatch: visual regained.
+patrol\priority-scenes.inc:719	Driver is running. Follow on foot.
+patrol\priority-scenes.inc:718	Driver is surrendering. Approach to cuff.
+patrol\priority-scenes.inc:605	Entered 100 m suspect placement radius at 
+patrol\priority-scenes.inc:602	Entered 175 m streaming radius at 
+patrol\priority-scenes.inc:600	First officer position: 
+patrol\priority-scenes.inc:406	Forecourt blocked. Waiting for clear space for the patient.
+patrol\priority-scenes.inc:350	Ground found. Waiting for a confirmed shop interior or ceiling.
+patrol\priority-scenes.inc:572	Gunman located on the forecourt.
+patrol\priority-scenes.inc:190	No dispatch suspect model available on this build. Request relief.
+patrol\priority-scenes.inc:521	Occupied stolen Buffalo located. Approach the vehicle marker.
+patrol\priority-scenes.inc:65	Officer has visual contact at the 24/7.
+patrol\priority-scenes.inc:755	One detained. Account for the remaining suspect.
+patrol\priority-scenes.inc:762	One robber down. One escaped.
+patrol\priority-scenes.inc:762	One robber in custody. One down.
+patrol\priority-scenes.inc:762	One robber in custody. One escaped.
+patrol\priority-scenes.inc:78	One robber is running. Track the fleeing suspect.
+patrol\priority-scenes.inc:87	One robber running. Armed accomplice at the counter.
+patrol\priority-scenes.inc:90	One robber running. The accomplice has surrendered.
+patrol\priority-scenes.inc:395	Patient health interface unavailable on this build. Request relief.
+patrol\priority-scenes.inc:415	Patient located on the forecourt. Approach and request EMS.
+patrol\priority-scenes.inc:408	Patient placement unconfirmed. Dispatch will retry.
+patrol\priority-scenes.inc:392	Ped spawning unavailable on this build. Request relief.
+patrol\priority-scenes.inc:115	Pursuit update: suspect turned onto another street.
+patrol\priority-scenes.inc:352	Shop floor located. Waiting for room to place both suspects.
+patrol\priority-scenes.inc:445	Store interior still loading. Dispatch will retry.
+patrol\priority-scenes.inc:760	Suspect down. Dispatch notified.
+patrol\priority-scenes.inc:760	Suspect escaped. Dispatch issued a lookout.
+patrol\priority-scenes.inc:760	Suspect in custody.
+patrol\priority-scenes.inc:188	Suspect model still loading. Dispatch will retry.
+patrol\priority-scenes.inc:199	Suspect placement failed. Dispatch will retry.
+patrol\priority-scenes.inc:499	Suspect vehicle missed the road. Dispatch will retry.
+patrol\priority-scenes.inc:509	Suspect vehicle occupied. Request relief.
+patrol\priority-scenes.inc:486	Suspect vehicle still loading. Dispatch will retry.
+patrol\priority-scenes.inc:468	The clerk is at the counter. Locate both robbers.
+patrol\priority-scenes.inc:644	The clerk is inside the store. Approach to ask about the alarm.
+patrol\priority-scenes.inc:468	Two robbers inside. Approach the shop entrance on foot.
+patrol\priority-scenes.inc:473	Vehicle spawner unavailable. Request relief.
+patrol\priority-scenes.inc:118	Visual lost. Search the last known street.
+patrol\priority-scenes.inc:349	Waiting for a confirmed shop floor or street-level floor collision.
+patrol\priority-scenes.inc:450	Waiting for a store suspect to become visible.
+patrol\priority-scenes.inc:481	Waiting for space on Route 1 or the Arrow Gas forecourt.
+patrol\priority-scenes.inc:619	Waiting for street-level collision at the 24/7.
+patrol\priority-scenes.inc:440	Waiting for the 24/7 interior to finish loading.
+patrol\priority-scenes.inc:512	Waiting for the suspect to take the driver's seat.
+patrol\priority-scenes.inc:567	Walk a few metres across the forecourt, clear of parked cars.
+patrol\priority-scenes.inc:561	Walk onto the forecourt near the call marker.
+patrol\priority-scenes.inc:749	Weapon issue unconfirmed. Suspect is surrendering.
+patrol\recovery.inc:241	 already assigned. Cancel recovery to recall the unit.
+patrol\recovery.inc:436	 cleared the scene with the load.
+patrol\recovery.inc:309	 dispatched. Follow the service-unit blip.
+patrol\recovery.inc:309	 dispatched. Watch the approach road.
+patrol\recovery.inc:409	 loaded. Unit departing.
+patrol\recovery.inc:307	 positioned beside the scene for collection.
+patrol\recovery.inc:348	Carrier deck could not be confirmed. Vehicle left at the scene.
+patrol\recovery.inc:256	Carrier deck measurement unavailable on this build.
+patrol\recovery.inc:553	Coroner could not collect the body.
+patrol\recovery.inc:566	Coroner could not secure the body in the van.
+patrol\recovery.inc:253	Coroner crew movement unavailable on this build.
+patrol\recovery.inc:447	Coroner load changed before departure.
+patrol\recovery.inc:557	Coroner lost the body during transfer.
+patrol\recovery.inc:571	Coroner returning for another casualty.
+patrol\recovery.inc:428	Coroner transfer interrupted. Check the remaining patients.
+patrol\recovery.inc:564	Coroner van is occupied. Transfer cancelled.
+patrol\recovery.inc:84	Finish the current recovery first.
+patrol\recovery.inc:262	Marked vehicle still occupied. Have everyone exit before recovery.
+patrol\recovery.inc:261	Marked vehicle unavailable. Mark a stationary vehicle again.
+patrol\recovery.inc:263	Move within 60 m of the marked vehicle before requesting recovery.
+patrol\recovery.inc:282	No clear approach road out of view for the coroner.
+patrol\recovery.inc:280	No clear place to park near the casualty.
+patrol\recovery.inc:287	No clear road or level loading space beside the target.
+patrol\recovery.inc:236	No recovery unit assigned.
+patrol\recovery.inc:517	Recovery attachment failed. Vehicle remains at the scene.
+patrol\recovery.inc:455	Recovery cancelled. The selected target changed.
+patrol\recovery.inc:238	Recovery cancelled. Unit released.
+patrol\recovery.inc:502	Recovery cannot verify this vehicle's size.
+patrol\recovery.inc:491	Recovery could not park beside the target.
+patrol\recovery.inc:250	Recovery crew or attachment interface unavailable on this build.
+patrol\recovery.inc:275	Recovery dispatch cancelled. Check the scene and try again.
+patrol\recovery.inc:302	Recovery dispatch unconfirmed.
+patrol\recovery.inc:469	Recovery driver is aligning beside the lot.
+patrol\recovery.inc:460	Recovery driver lost the vehicle.
+patrol\recovery.inc:422	Recovery ended without a confirmed removal.
+patrol\recovery.inc:434	Recovery load lost. Check the scene.
+patrol\recovery.inc:297	Recovery operator model did not match the request.
+patrol\recovery.inc:295	Recovery operator unavailable.
+patrol\recovery.inc:515	Recovery operator winching the vehicle aboard.
+patrol\recovery.inc:244	Recovery requires vehicle and crew spawning on this build.
+patrol\recovery.inc:432	Recovery stopped. Target released at the vehicle.
+patrol\recovery.inc:293	Recovery vehicle model did not match the request.
+patrol\recovery.inc:242	Request a recovery unit outside on duty.
+patrol\recovery.inc:258	Selected body changed or is out of reach.
+patrol\recovery.inc:292	Service vehicle could not reach the approach road.
+patrol\recovery.inc:265	Stand beside or aim at a deceased civilian outdoors.
+patrol\recovery.inc:86	Stand beside or aim at a stationary civilian car or light truck.
+patrol\recovery.inc:265	Stand beside or aim at an empty, stationary civilian car or light truck.
+patrol\recovery.inc:266	The recovery target is already attached to another entity.
+patrol\recovery.inc:271	The service vehicle or crew model is unavailable in this build.
+patrol\recovery.inc:237	The unit has the load and is already departing.
+patrol\recovery.inc:34	Tow carrier
+patrol\recovery.inc:419	Vehicle did not settle level on the carrier. Recovery cancelled.
+patrol\recovery.inc:88	Vehicle marked. Have all occupants exit before requesting recovery.
+patrol\recovery.inc:88	Vehicle marked. Request Tow or Flatbed for this vehicle.
+patrol\recovery.inc:512	Winch could not secure the target.
+patrol\recovery.inc:399	Winch lost the vehicle.
+patrol\recovery.inc:509	Winch path blocked. Park the target with a clear path to the rear of the recovery truck.
+patrol\recovery.inc:393	Winch stopped. Check the load and the space behind the truck.
+patrol\responders.inc:268	 already assigned.
+patrol\responders.inc:716	 cleared the scene.
+patrol\responders.inc:356	 could not assign a driver.
+patrol\responders.inc:716	 could not reach the scene. Unit stood down.
+patrol\responders.inc:366	 crew visibility or passenger seat could not be confirmed. Request again.
+patrol\responders.inc:384	 dispatched. Follow the unit marker.
+patrol\responders.inc:591	 is responding. Vehicle livery could not be confirmed.
+patrol\responders.inc:594	 lost part of its crew. Request a replacement.
+patrol\responders.inc:690	 on scene.
+patrol\responders.inc:385	 response interface unavailable.
+patrol\responders.inc:273	 response interfaces unavailable on this build.
+patrol\responders.inc:721	 tracking interface unavailable.
+patrol\responders.inc:309	 vehicle could not be created.
+patrol\responders.inc:304	 vehicle or crew model could not be loaded.
+patrol\responders.inc:282	Aim at an injured person or stand beside them before requesting EMS.
+patrol\responders.inc:8	Air support
+patrol\responders.inc:611	Air support lost the pilot.
+patrol\responders.inc:628	Air support overhead.
+patrol\responders.inc:629	Air unit has the suspect in sight.
+patrol\responders.inc:629	Air unit lost visual. Returning to the requesting officer.
+patrol\responders.inc:713	Backup officer could not reach you on foot. Unit stood down.
+patrol\responders.inc:471	Backup officer's foot route is blocked. Move into sight near the patrol vehicle.
+patrol\responders.inc:639	EMS clearing. Crew returning to the ambulance.
+patrol\responders.inc:342	EMS could not confirm both paramedics at the ambulance. Request EMS again.
+patrol\responders.inc:715	EMS could not confirm patient recovery.
+patrol\responders.inc:321	EMS could not park safely near the forecourt. Request EMS again.
+patrol\responders.inc:522	EMS could not reach the patient on foot. Clear the path and request EMS again.
+patrol\responders.inc:566	EMS departed with both paramedics aboard.
+patrol\responders.inc:711	EMS departure blocked. Unit stood down.
+patrol\responders.inc:383	EMS dispatched. Ambulance approaching Arrow Gas on Route 1.
+patrol\responders.inc:377	EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Crew unloading.
+patrol\responders.inc:348	EMS dispatched. Route 1 approach unavailable. Ambulance parked near Arrow Gas. Paramedic approaching on foot.
+patrol\responders.inc:325	EMS parking too close to the patient. Request EMS again.
+patrol\responders.inc:339	EMS request cancelled. Patient unavailable.
+patrol\responders.inc:586	EMS request cleared. The original patient is no longer available.
+patrol\responders.inc:547	EMS revived the patient. Vital signs confirmed.
+patrol\responders.inc:297	EMS staging blocked. Clear a parking space near the Arrow Gas forecourt and retry.
+patrol\responders.inc:547	EMS treated the patient. Health improvement confirmed.
+patrol\responders.inc:10	Fire crew
+patrol\responders.inc:512	Fire crew confirms the scene fire is out.
+patrol\responders.inc:493	Fire crew could not reach the active fire on foot. Clear the approach and request Fire again.
+patrol\responders.inc:271	Go on duty to request a unit.
+patrol\responders.inc:643	Ground response lost its driver.
+patrol\responders.inc:293	No clear air approach at this location.
+patrol\responders.inc:300	No clear service road nearby. Request the unit from a curb.
+patrol\responders.inc:263	No responding units assigned.
+patrol\responders.inc:533	Paramedic at the patient. Assessing injuries.
+patrol\responders.inc:690	Patrol backup parked. Officer approaching on foot.
+patrol\responders.inc:465	Patrol backup with you.
+patrol\responders.inc:279	Reach the marked patient before requesting EMS.
+patrol\responders.inc:307	Responder approach became occupied. Request the unit again.
+patrol\responders.inc:363	Responder seat assignment failed.
+patrol\responders.inc:263	Responding units stood down.
+patrol\responders.inc:285	Selected patient changed or is outside treatment range.
+patrol\responders.inc:305	Service request cancelled.
+patrol\responders.inc:311	Service vehicle model did not match the request.
+patrol\responders.inc:266	Unknown service.
+patrol\traffic-stop.inc:302	 occupant(s). 
+patrol\traffic-stop.inc:280	 Vehicle is flagged stolen.
+patrol\traffic-stop.inc:276	A sealed parcel with a torn shipping label.
+patrol\traffic-stop.inc:82	A traffic stop is already active.
+patrol\traffic-stop.inc:110	Driver failed to yield. Traffic pursuit active.
+patrol\traffic-stop.inc:112	Driver signaled. Follow to the next clear shoulder.
+patrol\traffic-stop.inc:276	Empty cabin and trunk.
+patrol\traffic-stop.inc:323	Exit order issued.
+patrol\traffic-stop.inc:88	Follow a civilian vehicle in the same lane within 35 m.
+patrol\traffic-stop.inc:275	Groceries and a receipt.
+patrol\traffic-stop.inc:276	Loose cash and a counterfeit parking permit.
+patrol\traffic-stop.inc:128	No active traffic stop.
+patrol\traffic-stop.inc:323	No eligible occupant awaiting this order.
+patrol\traffic-stop.inc:302	No listed weapons.
+patrol\traffic-stop.inc:296	No occupants in reach.
+patrol\traffic-stop.inc:112	Pull-over signal sent. Follow the vehicle to the roadside.
+patrol\traffic-stop.inc:275	Registration and insurance papers.
+patrol\traffic-stop.inc:84	Roadside driving unavailable on this build.
+patrol\traffic-stop.inc:302	Searched 
+patrol\traffic-stop.inc:284	Seat layout unavailable.
+patrol\traffic-stop.inc:272	Stand beside the stopped vehicle.
+patrol\traffic-stop.inc:219	The driver did not pull over. Traffic stop ended.
+patrol\traffic-stop.inc:86	The vehicle ahead changed. Select the new target to stop it.
+patrol\traffic-stop.inc:82	Traffic pursuit already active.
+patrol\traffic-stop.inc:164	Traffic pursuit ended. Driver down.
+patrol\traffic-stop.inc:162	Traffic pursuit ended. Driver escaped.
+patrol\traffic-stop.inc:163	Traffic pursuit ended. Driver in custody.
+patrol\traffic-stop.inc:127	Traffic pursuit stood down.
+patrol\traffic-stop.inc:151	Traffic stop ended.
+patrol\traffic-stop.inc:278	Vehicle search: 
+patrol\traffic-stop.inc:218	Vehicle stopped. Approach the driver to run their ID in the MDT.
+patrol\traffic-stop.inc:270	Wait for an active traffic stop to park.
+patrol\vehicle-names.inc:80	'07 Buffalo
+patrol\vehicle-names.inc:3	'19 Buffalo
+patrol\vehicle-names.inc:221	'20 Impaler
+patrol\vehicle-names.inc:189	'32 Golfer
+patrol\vehicle-names.inc:50	'32 Hustler
+patrol\vehicle-names.inc:216	'50 Hermes
+patrol\vehicle-names.inc:194	'55 Bobcat 500
+patrol\vehicle-names.inc:237	'55 Stanier
+patrol\vehicle-names.inc:203	'56 Slamvan
+patrol\vehicle-names.inc:231	'59 Devanity
+patrol\vehicle-names.inc:70	'61 Sungrazer
+patrol\vehicle-names.inc:219	'64 Coquette
+patrol\vehicle-names.inc:129	'64 Mamba GT
+patrol\vehicle-names.inc:103	'65 Buccaneer
+patrol\vehicle-names.inc:111	'65 Chino
+patrol\vehicle-names.inc:101	'65 Dominator
+patrol\vehicle-names.inc:21	'67 Dominator Buggy
+patrol\vehicle-names.inc:60	'67 Yosemite
+patrol\vehicle-names.inc:76	'68 Stallion
+patrol\vehicle-names.inc:143	'69 Gauntlet Custom
+patrol\vehicle-names.inc:108	'70 Ganado
+patrol\vehicle-names.inc:44	'70 Reclaimer
+patrol\vehicle-names.inc:266	'70 Riata
+patrol\vehicle-names.inc:186	'71 Parkland
+patrol\vehicle-names.inc:8	'72 Cliffhanger
+patrol\vehicle-names.inc:171	'72 Deviant
+patrol\vehicle-names.inc:206	'72 Enduro
+patrol\vehicle-names.inc:18	'72 Picador
+patrol\vehicle-names.inc:62	'72 Tulip
+patrol\vehicle-names.inc:84	'74 Vamos
+patrol\vehicle-names.inc:153	'74 Youga
+patrol\vehicle-names.inc:181	'77 Bandito
+patrol\vehicle-names.inc:67	'77 Manana
+patrol\vehicle-names.inc:130	'77 Phoenix
+patrol\vehicle-names.inc:105	'78 Tulip M-100
+patrol\vehicle-names.inc:155	'79 Youga XL
+patrol\vehicle-names.inc:42	'80 Impaler
+patrol\vehicle-names.inc:66	'80 Yankee
+patrol\vehicle-names.inc:247	'81 Phantom Custom
+patrol\vehicle-names.inc:191	'81 Walton
+patrol\vehicle-names.inc:193	'82 Caddy
+patrol\vehicle-names.inc:182	'82 Crawler
+patrol\vehicle-names.inc:265	'82 Ruiner
+patrol\vehicle-names.inc:9	'83 Moocher
+patrol\vehicle-names.inc:88	'84 Bobcat XL
+patrol\vehicle-names.inc:238	'84 Rebel
+patrol\vehicle-names.inc:46	'85 Blista
+patrol\vehicle-names.inc:146	'85 Emperor
+patrol\vehicle-names.inc:83	'85 Futo
+patrol\vehicle-names.inc:77	'85 Sentinel
+patrol\vehicle-names.inc:127	'85 Woodland
+patrol\vehicle-names.inc:268	'86 Rancher
+patrol\vehicle-names.inc:215	'88 Comet
+patrol\vehicle-names.inc:218	'90 Elegy
+patrol\vehicle-names.inc:244	'90 Lasso
+patrol\vehicle-names.inc:223	'92 Grouse
+patrol\vehicle-names.inc:87	'92 Patriot
+patrol\vehicle-names.inc:113	'93 Arcturus
+patrol\vehicle-names.inc:104	'95 Bison
+patrol\vehicle-names.inc:163	'95 Bison 900
+patrol\vehicle-names.inc:173	'95 Cheetah
+patrol\vehicle-names.inc:269	'95 Hellion
+patrol\vehicle-names.inc:175	'95 Impaler SZ
+patrol\vehicle-names.inc:41	'95 Trotter
+patrol\vehicle-names.inc:94	'96 Infernus
+patrol\vehicle-names.inc:187	'97 Benson
+patrol\vehicle-names.inc:177	'97 Penumbra FF
+patrol\vehicle-names.inc:114	'98 Burrito
+patrol\vehicle-names.inc:13	'98 Feroci
+patrol\vehicle-names.inc:117	'98 Stanier
+patrol\vehicle-names.inc:58	'99 Fieldmaster
+patrol\vehicle-names.inc:198	'99 Stockade
+patrol\vehicle-names.inc:202	015A
+patrol\vehicle-names.inc:116	020
+patrol\vehicle-names.inc:4	300-H
+patrol\vehicle-names.inc:15	500
+patrol\vehicle-names.inc:246	700 GT
+patrol\vehicle-names.inc:39	8F Drafter
+patrol\vehicle-names.inc:207	Aerobike
+patrol\vehicle-names.inc:19	Airgator
+patrol\vehicle-names.inc:245	Airport Bus
+patrol\vehicle-names.inc:254	Airtug
+patrol\vehicle-names.inc:136	Akane
+patrol\vehicle-names.inc:55	Albany
+patrol\vehicle-names.inc:154	Aleutian
+patrol\vehicle-names.inc:255	Allander
+patrol\vehicle-names.inc:52	Alvino V1
+patrol\vehicle-names.inc:61	Ambulance
+patrol\vehicle-names.inc:45	AML C2
+patrol\vehicle-names.inc:45	AmLoco
+patrol\vehicle-names.inc:225	Animus
+patrol\vehicle-names.inc:218	Annis
+patrol\vehicle-names.inc:64	APC
+patrol\vehicle-names.inc:107	Aphid
+patrol\vehicle-names.inc:73	APOC
+patrol\vehicle-names.inc:222	Ascot
+patrol\vehicle-names.inc:63	Asterope GZ
+patrol\vehicle-names.inc:37	Astron
+patrol\vehicle-names.inc:151	Avarus
+patrol\vehicle-names.inc:95	Azure
+patrol\vehicle-names.inc:180	Baller
+patrol\vehicle-names.inc:68	Baller ST-D
+patrol\vehicle-names.inc:75	Banshee
+patrol\vehicle-names.inc:38	Benefactor
+patrol\vehicle-names.inc:31	BF
+patrol\vehicle-names.inc:227	Biff
+patrol\vehicle-names.inc:135	Bison
+patrol\vehicle-names.inc:12	Bison 1800
+patrol\vehicle-names.inc:148	Bison 3800
+patrol\vehicle-names.inc:15	Blade
+patrol\vehicle-names.inc:267	Blast
+patrol\vehicle-names.inc:115	BMX
+patrol\vehicle-names.inc:253	Bogan
+patrol\vehicle-names.inc:209	Bombora
+patrol\vehicle-names.inc:116	Bottcher
+patrol\vehicle-names.inc:248	Boxville
+patrol\vehicle-names.inc:3	Bravado
+patrol\vehicle-names.inc:133	Brigade
+patrol\vehicle-names.inc:16	Brute
+patrol\vehicle-names.inc:97	Buckingham
+patrol\vehicle-names.inc:226	Bulldozer
+patrol\vehicle-names.inc:110	Bus
+patrol\vehicle-names.inc:152	Buzzard
+patrol\vehicle-names.inc:124	Caddy
+patrol\vehicle-names.inc:24	Calder
+patrol\vehicle-names.inc:69	Canis
+patrol\vehicle-names.inc:121	Caracara 4x4
+patrol\vehicle-names.inc:122	Carbon RS
+patrol\vehicle-names.inc:176	Carbonizzare
+patrol\vehicle-names.inc:43	Cargobob
+patrol\vehicle-names.inc:166	Cartright
+patrol\vehicle-names.inc:232	Cavalcade XL
+patrol\vehicle-names.inc:11	Chavos XS
+patrol\vehicle-names.inc:240	Clarion
+patrol\vehicle-names.inc:76	Classique
+patrol\vehicle-names.inc:251	Coil
+patrol\vehicle-names.inc:249	Comet S2
+patrol\vehicle-names.inc:212	Como
+patrol\vehicle-names.inc:228	Contender
+patrol\vehicle-names.inc:242	Coquette
+patrol\vehicle-names.inc:156	Coquette D10
+patrol\vehicle-names.inc:258	CR5013
+patrol\vehicle-names.inc:125	Crake
+patrol\vehicle-names.inc:98	Crest
+patrol\vehicle-names.inc:243	Cretacean
+patrol\vehicle-names.inc:210	Cruiser
+patrol\vehicle-names.inc:74	Crusher
+patrol\vehicle-names.inc:53	Cypher
+patrol\vehicle-names.inc:134	D7700
+patrol\vehicle-names.inc:79	Dashound
+patrol\vehicle-names.inc:125	Decker
+patrol\vehicle-names.inc:18	Declasse
+patrol\vehicle-names.inc:132	Del Perro
+patrol\vehicle-names.inc:40	Dibnah
+patrol\vehicle-names.inc:23	Dingus
+patrol\vehicle-names.inc:11	Dinka
+patrol\vehicle-names.inc:185	Dodo
+patrol\vehicle-names.inc:5	Dominator
+patrol\vehicle-names.inc:211	Dominator ASP
+patrol\vehicle-names.inc:120	Dominator GT
+patrol\vehicle-names.inc:20	Dorado
+patrol\vehicle-names.inc:196	Double-T
+patrol\vehicle-names.inc:48	Dubsta
+patrol\vehicle-names.inc:14	Dundreary
+patrol\vehicle-names.inc:168	Duster
+patrol\vehicle-names.inc:150	Emerus
+patrol\vehicle-names.inc:29	Emperor
+patrol\vehicle-names.inc:207	Endurex
+patrol\vehicle-names.inc:132	Erode
+patrol\vehicle-names.inc:141	Esskey
+patrol\vehicle-names.inc:147	FAN-E
+patrol\vehicle-names.inc:220	Fathom
+patrol\vehicle-names.inc:208	FCR 1000
+patrol\vehicle-names.inc:204	Flatdeck
+patrol\vehicle-names.inc:26	Fortune
+patrol\vehicle-names.inc:220	FR36
+patrol\vehicle-names.inc:92	Furia
+patrol\vehicle-names.inc:68	Gallivanter
+patrol\vehicle-names.inc:23	Garda
+patrol\vehicle-names.inc:34	Gauntlet Hellfire
+patrol\vehicle-names.inc:233	Granforma
+patrol\vehicle-names.inc:241	Granger 3600LX
+patrol\vehicle-names.inc:139	Gresley XT
+patrol\vehicle-names.inc:31	Greta
+patrol\vehicle-names.inc:173	Grotti
+patrol\vehicle-names.inc:72	Growler
+patrol\vehicle-names.inc:166	Hauler
+patrol\vehicle-names.inc:43	Hauners
+patrol\vehicle-names.inc:123	Hemming
+patrol\vehicle-names.inc:2	Hulls
+patrol\vehicle-names.inc:33	HVY
+patrol\vehicle-names.inc:130	Imponte
+patrol\vehicle-names.inc:66	Interstate
+patrol\vehicle-names.inc:256	Intruder
+patrol\vehicle-names.inc:156	Invetero
+patrol\vehicle-names.inc:96	Iota
+patrol\vehicle-names.inc:263	Itali RSX
+patrol\vehicle-names.inc:58	Jack Sheepe
+patrol\vehicle-names.inc:71	JoBuilt
+patrol\vehicle-names.inc:229	Jubilee
+patrol\vehicle-names.inc:149	Jugular
+patrol\vehicle-names.inc:69	Kamacho
+patrol\vehicle-names.inc:13	Karin
+patrol\vehicle-names.inc:98	Kayak
+patrol\vehicle-names.inc:85	Kit Car
+patrol\vehicle-names.inc:183	L20S
+patrol\vehicle-names.inc:14	Landstalker XL
+patrol\vehicle-names.inc:4	Lapwing
+patrol\vehicle-names.inc:151	LCC
+patrol\vehicle-names.inc:65	Lectro
+patrol\vehicle-names.inc:33	Lifta
+patrol\vehicle-names.inc:91	Lombike
+patrol\vehicle-names.inc:239	Lowline
+patrol\vehicle-names.inc:183	Lure Predator
+patrol\vehicle-names.inc:22	Maibatsu
+patrol\vehicle-names.inc:259	Mallard
+patrol\vehicle-names.inc:109	Mammatus
+patrol\vehicle-names.inc:87	Mammoth
+patrol\vehicle-names.inc:89	Manchez
+patrol\vehicle-names.inc:195	Marquis
+patrol\vehicle-names.inc:35	Marshall
+patrol\vehicle-names.inc:118	Maverick
+patrol\vehicle-names.inc:71	MB2-10
+patrol\vehicle-names.inc:7	Mer-Can
+patrol\vehicle-names.inc:200	Mesa
+patrol\vehicle-names.inc:178	Montagne
+patrol\vehicle-names.inc:257	Montagne Pickup
+patrol\vehicle-names.inc:170	Montagne XL
+patrol\vehicle-names.inc:162	MTL
+patrol\vehicle-names.inc:49	Mule
+patrol\vehicle-names.inc:10	Nagasaki
+patrol\vehicle-names.inc:236	Neon
+patrol\vehicle-names.inc:54	Nepa
+patrol\vehicle-names.inc:167	Nightblade
+patrol\vehicle-names.inc:169	Nimbe
+patrol\vehicle-names.inc:230	Nimbus
+patrol\vehicle-names.inc:39	Obey
+patrol\vehicle-names.inc:149	Ocelot
+patrol\vehicle-names.inc:7	Outlaw
+patrol\vehicle-names.inc:112	P-996 LAZER
+patrol\vehicle-names.inc:224	Packer
+patrol\vehicle-names.inc:222	Paragon
+patrol\vehicle-names.inc:94	Pegassi
+patrol\vehicle-names.inc:252	Penumbra
+patrol\vehicle-names.inc:37	Pfister
+patrol\vehicle-names.inc:92	Piccia
+patrol\vehicle-names.inc:59	PMP 700
+patrol\vehicle-names.inc:97	Police Maverick
+patrol\vehicle-names.inc:16	Police Riot
+patrol\vehicle-names.inc:126	Pontoon
+patrol\vehicle-names.inc:55	Primo
+patrol\vehicle-names.inc:52	Principe
+patrol\vehicle-names.inc:150	Progen
+patrol\vehicle-names.inc:6	Pulsebike
+patrol\vehicle-names.inc:162	Pumper
+patrol\vehicle-names.inc:102	Ragno
+patrol\vehicle-names.inc:251	Raiden
+patrol\vehicle-names.inc:159	Rebla GTS
+patrol\vehicle-names.inc:47	Reclaimer
+patrol\vehicle-names.inc:85	Reynolds
+patrol\vehicle-names.inc:138	Rhino Tank
+patrol\vehicle-names.inc:160	Rhode
+patrol\vehicle-names.inc:27	Riata
+patrol\vehicle-names.inc:86	Ridgway
+patrol\vehicle-names.inc:106	Ripley
+patrol\vehicle-names.inc:174	Rubble
+patrol\vehicle-names.inc:26	Rugger
+patrol\vehicle-names.inc:250	Rumpo
+patrol\vehicle-names.inc:22	Sanchez
+patrol\vehicle-names.inc:93	Sandking XL
+patrol\vehicle-names.inc:17	Sandking XT
+patrol\vehicle-names.inc:262	Schafter S
+patrol\vehicle-names.inc:90	Schafter V12
+patrol\vehicle-names.inc:38	Schutzen
+patrol\vehicle-names.inc:59	Schyster
+patrol\vehicle-names.inc:192	Scorcher
+patrol\vehicle-names.inc:32	Sea Enchantress
+patrol\vehicle-names.inc:172	Sea Sparrow
+patrol\vehicle-names.inc:2	Seacab
+patrol\vehicle-names.inc:36	Seashark
+patrol\vehicle-names.inc:100	Sedna
+patrol\vehicle-names.inc:10	SFB 1000
+patrol\vehicle-names.inc:165	Shamal
+patrol\vehicle-names.inc:99	Shasa
+patrol\vehicle-names.inc:147	Shift-E
+patrol\vehicle-names.inc:119	Shifter
+patrol\vehicle-names.inc:30	Shitzu
+patrol\vehicle-names.inc:201	Shuttle
+patrol\vehicle-names.inc:70	Sirius
+patrol\vehicle-names.inc:184	Sojourn
+patrol\vehicle-names.inc:161	Sovereign 107
+patrol\vehicle-names.inc:246	Speeder
+patrol\vehicle-names.inc:261	Speedo
+patrol\vehicle-names.inc:140	Sprayer
+patrol\vehicle-names.inc:214	Spritz
+patrol\vehicle-names.inc:30	Squalo
+patrol\vehicle-names.inc:199	Stanier G2
+patrol\vehicle-names.inc:56	Sugoi
+patrol\vehicle-names.inc:29	Sultan
+patrol\vehicle-names.inc:137	Swift
+patrol\vehicle-names.inc:102	Taci
+patrol\vehicle-names.inc:28	Taco Van
+patrol\vehicle-names.inc:157	Tailgater S
+patrol\vehicle-names.inc:260	Tao
+patrol\vehicle-names.inc:205	Tempesta
+patrol\vehicle-names.inc:234	TH42 Telehandler
+patrol\vehicle-names.inc:158	Thrax
+patrol\vehicle-names.inc:24	Torlan
+patrol\vehicle-names.inc:164	Toros
+patrol\vehicle-names.inc:158	Truffade
+patrol\vehicle-names.inc:115	Tuff
+patrol\vehicle-names.inc:264	V-STR
+patrol\vehicle-names.inc:145	Valkyrie
+patrol\vehicle-names.inc:5	Vapid
+patrol\vehicle-names.inc:213	Vectre
+patrol\vehicle-names.inc:81	Verus
+patrol\vehicle-names.inc:51	Vigero ZX Convertible
+patrol\vehicle-names.inc:190	Vitello
+patrol\vehicle-names.inc:197	Vivanite
+patrol\vehicle-names.inc:217	Volatus
+patrol\vehicle-names.inc:74	Walter
+patrol\vehicle-names.inc:57	Wastelander
+patrol\vehicle-names.inc:6	Western
+patrol\vehicle-names.inc:131	Wheelchair
+patrol\vehicle-names.inc:79	Whiffler
+patrol\vehicle-names.inc:9	Willard
+patrol\vehicle-names.inc:235	Windsor Drop
+patrol\vehicle-names.inc:82	XLS
+patrol\vehicle-names.inc:25	Yakuruna
+patrol\vehicle-names.inc:142	Yosemite 1500
+patrol\vehicle-names.inc:179	Zombie Bobber
+patrol\vehicle-names.inc:233	Zorrusso
+patrol\vehicle-names.inc:53	Übermacht
+patrol\vehicle-report.inc:17	Black
+patrol\vehicle-report.inc:18	Blue
+patrol\vehicle-report.inc:19	Brown
+patrol\vehicle-report.inc:17	Gray
+patrol\vehicle-report.inc:18	Green
+patrol\vehicle-report.inc:18	Navy
+patrol\vehicle-report.inc:19	Orange
+patrol\vehicle-report.inc:19	Pink
+patrol\vehicle-report.inc:19	Purple
+patrol\vehicle-report.inc:18	Red
+patrol\vehicle-report.inc:17	Silver
+patrol\vehicle-report.inc:19	Tan
+patrol\vehicle-report.inc:19	Teal
+patrol\vehicle-report.inc:17	White
+patrol\vehicle-report.inc:18	Yellow
+radio-face.inc:53	Alt + row
+radio-face.inc:54	Enter Select
+radio-face.inc:55	F2 Bind
+radio-face.inc:18	FLORINIDA FR
+radio-face.inc:19	KEY LENTO
+radio-hotkeys.inc:162	 / release Alt to select.
+radio-hotkeys.inc:66	 [
+radio-hotkeys.inc:31	 for vehicles
+radio-hotkeys.inc:66	]. Press a new key, Esc to cancel or Del to clear.
+radio-hotkeys.inc:162	Action 
+radio-hotkeys.inc:137	Binding cancelled.
+radio-hotkeys.inc:99	Binding kept.
+radio-hotkeys.inc:97	Choose a keyboard key other than a modifier or F2.
+radio-hotkeys.inc:91	Choose a replacement for this navigation key.
+radio-hotkeys.inc:83	Choose an action to bind.
+radio-hotkeys.inc:106	Could not save hotkeys to the mod settings.
+radio-hotkeys.inc:22	Key 
+radio-hotkeys.inc:110	Keyboard
+radio-hotkeys.inc:152	No action with that row number.
+radio-hotkeys.inc:17	Num 
+radio-hotkeys.inc:18	Num +
+radio-hotkeys.inc:31	Police motor pool | Press 
+radio-hotkeys.inc:31	Police motor pool | Station services
+radio-hotkeys.inc:42	RadioActions
+radio-hotkeys.inc:125	Shortcut cleared.
+radio-hotkeys.inc:125	Shortcut saved: 
+radio-hotkeys.inc:101	That key is already bound. Choose another.
+radio-hotkeys.inc:16	Unbound
+radio-hotkeys.inc:114	|
+radio.cpp:1068	   H unavailable
+radio.cpp:306	  Nearest marker: 
+radio.cpp:916	 calls cleared | 
+radio.cpp:304	 detained / 
+radio.cpp:917	 ID checks | 
+radio.cpp:306	 m.
+radio.cpp:915	 min on duty | 
+radio.cpp:305	 outstanding.
+radio.cpp:917	 prisoners booked
+radio.cpp:1068	 rad
+radio.cpp:916	 traffic pursuits ended | 
+radio.cpp:1053	%.0f m to %ls
+radio.cpp:750	%.0f m to the %ls. Approach within 40 m.
+radio.cpp:1052	%.1f km to %ls
+radio.cpp:400	%.3f, %.3f, %.3f
+radio.cpp:399	%.3f, %.3f, %.3f, %.6f
+radio.cpp:51	%02u:%02u  
+radio.cpp:27	0123456789-.,<
+radio.cpp:1201	\/
+radio.cpp:380	a
+radio.cpp:185	Accept call
+radio.cpp:125	Airship
+radio.cpp:310	Approach the reporting party and take a statement. Dispatch can relay it if the contact is unavailable.
+radio.cpp:279	Approach the stopped vehicle.
+radio.cpp:257	ARMORY
+radio.cpp:132	Ask for ID
+radio.cpp:249	ASSISTANCE
+radio.cpp:263	AVAILABLE
+radio.cpp:145	Book at jail intake
+radio.cpp:321	Browse down
+radio.cpp:321	Browse up
+radio.cpp:264	BUSY
+radio.cpp:265	CALL OFFER
+radio.cpp:129	Cancel recovery
+radio.cpp:154	Change patrol wheels
+radio.cpp:207	Check patient status
+radio.cpp:205	Check suspect status
+radio.cpp:284	Choose a call to hear the briefing. Accept or decline on the radio.
+radio.cpp:274	Choose a control to rebind. F2 binds the highlighted action on any menu.
+radio.cpp:278	Choose a station facility.
+radio.cpp:776	Clear a scene to add the first report.
+radio.cpp:195	Clear scene
+radio.cpp:438	Clipboard busy. Try again.
+radio.cpp:437	Clipboard needs three numbers: X, Y, Z.
+radio.cpp:232	Close report (GPS unconfirmed)
+radio.cpp:580	Close the other trainer menu first.
+radio.cpp:321	Context left
+radio.cpp:321	Context right
+radio.cpp:1214	Controller
+radio.cpp:321	Coordinate tools
+radio.cpp:872	Copied 
+radio.cpp:170	Copy current XYZ
+radio.cpp:170	Copy current XYZH
+radio.cpp:127	Coroner
+radio.cpp:319	Cuff
+radio.cpp:143	Cuff subject
+radio.cpp:133	Custody and transport
+radio.cpp:246	CUSTODY AND TRANSPORT
+radio.cpp:186	Decline call
+radio.cpp:1237	DialogueVoice
+radio.cpp:128	Dismiss responding units
+radio.cpp:1204	Dispatch
+radio.cpp:183	Dispatch board
+radio.cpp:255	DISPATCH BOARD
+radio.cpp:806	Dispatch callback: 
+radio.cpp:294	Dispatch is holding calls.
+radio.cpp:792	Dispatch sent the driver's reported location to the tow desk. Vehicle inspection pending.
+radio.cpp:641	Dispatch | 
+radio.cpp:1236	DispatchChime
+radio.cpp:1236	DispatchVoice
+radio.cpp:319	Down
+radio.cpp:322	Drag
+radio.cpp:126	EMS
+radio.cpp:266	EN ROUTE
+radio.cpp:137	End traffic stop
+radio.cpp:918	End-of-shift report
+radio.cpp:852	Enter three valid numbers, for example -2143, -5226, 3.5.
+radio.cpp:346	Escort subject
+radio.cpp:286	Face a civilian on foot for a stop. Cuff from arm's reach.
+radio.cpp:320	FieldAction
+radio.cpp:188	File call outcome
+radio.cpp:621	Finish the traffic pursuit before requesting dispatch.
+radio.cpp:126	Fire department
+radio.cpp:150	Fit patrol livery
+radio.cpp:127	Flatbed
+radio.cpp:319	FleetPickup
+radio.cpp:1230	Florinida FR-render.log
+radio.cpp:380	Florinida FR.log
+radio.cpp:1223	FlorinidaFR.Input
+radio.cpp:1227	FlorinidaHud.renderer
+radio.cpp:283	Follow the vehicle to a stop, then approach the window.
+radio.cpp:319	Freeze
+radio.cpp:180	Go off duty
+radio.cpp:181	Go on duty
+radio.cpp:870	Heading unavailable. Use Copy current XYZ.
+radio.cpp:1205	HearingDelayMinutes
+radio.cpp:287	Highlight a vehicle and confirm to collect it on the pad.
+radio.cpp:135	Hotkeys
+radio.cpp:245	HOTKEYS
+radio.cpp:211	Inspect marked vehicle
+radio.cpp:985	Jail intake confirmed. Charges and hearings are in the MDT.
+radio.cpp:293	Key Lento patrol. Dispatch is standing by.
+radio.cpp:749	last sighting
+radio.cpp:257	LOCKER
+radio.cpp:172	Log my XYZ
+radio.cpp:277	Manage the detained person.
+radio.cpp:322	Mark empty car for tow
+radio.cpp:127	Mark vehicle for tow
+radio.cpp:320	MarkTow
+radio.cpp:1205	MDT
+radio.cpp:70	Medical assist
+radio.cpp:578	Menu waiting for LARP trainer input (LARP_TRAINER=1).
+radio.cpp:257	MOTOR POOL
+radio.cpp:321	Motor pool pickup
+radio.cpp:150	Next livery
+radio.cpp:107	No cleared calls yet
+radio.cpp:838	No compatible item has been identified for this category.
+radio.cpp:781	No parked vehicle identified. Take the driver's report or check the forecourt again.
+radio.cpp:60	No transmissions this shift
+radio.cpp:163	No verified items
+radio.cpp:137	Occupants and searches
+radio.cpp:248	OCCUPANTS AND SEARCHES
+radio.cpp:269	OFF DUTY
+radio.cpp:1204	OfferIntervalSeconds
+radio.cpp:788	Officer checked the parked vehicle and confirmed the pickup location for the tow desk.
+radio.cpp:267	ON SCENE
+radio.cpp:1057	On scene. Approach the 24/7 on foot.
+radio.cpp:1057	On scene. Check the radio for your assignment.
+radio.cpp:1056	On scene. Keep the Buffalo in sight.
+radio.cpp:321	Open radio
+radio.cpp:138	Order driver out
+radio.cpp:138	Order passengers out
+radio.cpp:142	Order to freeze
+radio.cpp:151	Paint: Midnight black
+radio.cpp:152	Paint: Navy
+radio.cpp:151	Paint: Patrol white
+radio.cpp:152	Paint: Silver
+radio.cpp:174	Paste XYZ
+radio.cpp:125	Patrol backup
+radio.cpp:321	Phone back
+radio.cpp:321	Phone open
+radio.cpp:319	PhoneBack
+radio.cpp:319	PhoneOpen
+radio.cpp:1065	Player position unavailable
+radio.cpp:882	Player position unavailable. Retry in free roam.
+radio.cpp:120	Police services
+radio.cpp:257	POLICE SERVICES
+radio.cpp:291	Position and travel
+radio.cpp:322	Pull over
+radio.cpp:136	Pull over vehicle ahead
+radio.cpp:144	Put in car
+radio.cpp:577	Put the phone away before opening the menu.
+radio.cpp:320	QuickCuff
+radio.cpp:320	QuickDrag
+radio.cpp:320	QuickFreeze
+radio.cpp:320	QuickMDT
+radio.cpp:320	QuickSeat
+radio.cpp:320	QuickStop
+radio.cpp:194	Radio report
+radio.cpp:128	Radio traffic
+radio.cpp:251	RADIO TRAFFIC
+radio.cpp:145	Release subject
+radio.cpp:773	Relief requested. Unit stood down.
+radio.cpp:268	REPORT FILED
+radio.cpp:659	Report filed. Check the remaining waypoint on the map.
+radio.cpp:800	Reporting party %.0f m away. Move within 6 m to speak.
+radio.cpp:1001	Reporting party statement received.
+radio.cpp:122	Request assistance
+radio.cpp:182	Request dispatch
+radio.cpp:144	Request prisoner pickup
+radio.cpp:191	Request relief and stand down
+radio.cpp:212	Request tow from driver report
+radio.cpp:835	Requesting vehicle...
+radio.cpp:231	Retry clearing waypoint
+radio.cpp:749	scene
+radio.cpp:659	Scene cleared. Report added to the shift notebook.
+radio.cpp:139	Search stopped occupants
+radio.cpp:143	Search stopped subject
+radio.cpp:139	Search stopped vehicle
+radio.cpp:347	Search subject
+radio.cpp:322	Seat
+radio.cpp:352	Seat in front passenger seat
+radio.cpp:350	Seat in rear left
+radio.cpp:351	Seat in rear right
+radio.cpp:319	Select
+radio.cpp:285	Select a cleared call to read its disposition.
+radio.cpp:280	Select a service for your scene.
+radio.cpp:281	Select a transmission to read it in full.
+radio.cpp:1218	SelectAlt
+radio.cpp:1219	SelectMouse
+radio.cpp:184	Set available
+radio.cpp:183	Set busy
+radio.cpp:187	Set call waypoint again
+radio.cpp:858	Set MotorPool in Florinida FR-station.ini to use station travel.
+radio.cpp:685	Shift ended. Check the remaining waypoint on the map.
+radio.cpp:685	Shift ended. Dispatch route released.
+radio.cpp:117	Shift notebook
+radio.cpp:254	SHIFT NOTEBOOK
+radio.cpp:67	Shots fired
+radio.cpp:169	Show XYZ
+radio.cpp:169	Show XYZH
+radio.cpp:144	Start / stop drag
+radio.cpp:313	Start a patrol shift.
+radio.cpp:134	Station services
+radio.cpp:247	STATION SERVICES
+radio.cpp:68	Stolen car
+radio.cpp:345	Stop escort
+radio.cpp:69	Store alarm
+radio.cpp:322	Suggested action
+radio.cpp:123	Talk to person
+radio.cpp:174	Teleport
+radio.cpp:179	Teleport to Station
+radio.cpp:614	Teleporting...
+radio.cpp:950	That action is unavailable here.
+radio.cpp:939	That radio action is unavailable here.
+radio.cpp:1203	TKFR.ini
+radio.cpp:319	Toggle
+radio.cpp:153	Toggle ALPR and lidar
+radio.cpp:153	Toggle roof light bar
+radio.cpp:260	TOOLS
+radio.cpp:319	ToolsToggle
+radio.cpp:127	Tow truck
+radio.cpp:171	TP to coords
+radio.cpp:261	TP TO COORDS
+radio.cpp:171	TP to waypoint
+radio.cpp:131	Traffic stop
+radio.cpp:252	TRAFFIC STOP
+radio.cpp:992	Traffic stop pursuit
+radio.cpp:174	Type with D-pad
+radio.cpp:290	Type X, Y, Z or paste a copied position.
+radio.cpp:319	Up
+radio.cpp:289	Up/down picks a character. Right enters it. Left returns.
+radio.cpp:154	Use this car's wheels for new units
+radio.cpp:288	Use this service at its configured station location.
+radio.cpp:784	Vehicle %.0f m away. Stand within 5 m on foot to inspect.
+radio.cpp:146	Vehicle motor pool
+radio.cpp:146	Vehicle workshop
+radio.cpp:257	VEHICLE WORKSHOP
+radio.cpp:1235	Volume
+radio.cpp:745	Waiting for a player position. Retry in free roam.
+radio.cpp:876	X %.2f   Y %.2f   Z %.2f
+radio.cpp:1067	XYZ   
+radio.cpp:1067	XYZH   

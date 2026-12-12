@@ -9,7 +9,7 @@ try {
     New-Item -Type Directory -Force out | Out-Null
     cmd /d /c 'call "%TKFR_VCVARS%" >nul && renderer\build.cmd'
     if ($LASTEXITCODE) { throw 'HUD build failed.' }
-    cmd /d /c 'call "%TKFR_VCVARS%" >nul && cl /nologo /std:c++17 /EHsc /W4 /WX /O2 /MT /DUNICODE /D_UNICODE /LD radio.cpp gps.cpp patrol.cpp /Foout\ /link /Brepro /OUT:"out\Florinida FR.dll" user32.lib gdi32.lib xinput9_1_0.lib'
+    cmd /d /c 'call "%TKFR_VCVARS%" >nul && cl /nologo /std:c++17 /EHsc /W4 /WX /O2 /MT /DUNICODE /D_UNICODE /utf-8 /LD radio.cpp gps.cpp patrol.cpp i18n\zh.cpp /Foout\ /link /Brepro /OUT:"out\Florinida FR.dll" user32.lib gdi32.lib xinput9_1_0.lib'
     if ($LASTEXITCODE) { throw 'C++ build failed.' }
     # Catch paths introduced by compiler diagnostics before creating a release.
     $byteText=[Text.Encoding]::GetEncoding(28591)

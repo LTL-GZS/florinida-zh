@@ -5,6 +5,7 @@
 #include <cstring>
 #include <mutex>
 #include <string_view>
+#include "i18n/zh.hpp"
 
 namespace gps {
 bool validDestination(Position p) {
@@ -206,7 +207,7 @@ Result update(Action action, Position p, float& height) {
 }
 
 UINT requestMessage() {
-    static const UINT msg=RegisterWindowMessageW(L"TKFR.Dispatch.PlaceDestination.1");
+    static const UINT msg=RegisterWindowMessageW(ZW(L"TKFR.Dispatch.PlaceDestination.1"));
     return msg;
 }
 // LARP 1.2.4 keeps the title WndProc in process-local storage. Its GPU host
@@ -215,12 +216,12 @@ UINT requestMessage() {
 bool titleWindow(HWND game) {
     if(!game || !IsWindowVisible(game) || GetAncestor(game,GA_ROOT)!=game ||
        GetWindow(game,GW_OWNER) || (GetWindowLongPtrW(game,GWL_EXSTYLE)&WS_EX_TOOLWINDOW)) return false;
-    if(GetPropW(game,L"larp.wndproc")) return true; // older LARP host
+    if(GetPropW(game,ZW(L"larp.wndproc"))) return true; // older LARP host
     wchar_t text[512]{};
     const int length=InternalGetWindowText(game,text,static_cast<int>(std::size(text)));
     if(length<=0) return false;
     const std::wstring_view caption(text,static_cast<size_t>(length));
-    return caption==L"Americas" || caption.find(L" | LarpCity ")!=std::wstring_view::npos;
+    return caption==ZW(L"Americas") || caption.find(ZW(L" | LarpCity "))!=std::wstring_view::npos;
 }
 // The TKFR input thread owns the request lifecycle. The one-shot callback runs
 // on the same process's LARP title-window thread when it pumps its next message.
@@ -498,15 +499,15 @@ Result poll(float* confirmedZ) {
 }
 const wchar_t* description(Result r) {
     switch(r) {
-        case Result::Unsupported: return L"GPS unavailable for this game build.";
-        case Result::NotReady: return L"GPS is not ready. Return to gameplay and retry.";
-        case Result::Unconfirmed: return L"GPS change could not be confirmed. Retry.";
-        case Result::TimedOut: return L"The game did not process the GPS request. Retry.";
-        case Result::Waiting: return L"Updating GPS...";
-        case Result::NoHeight: return L"Ground height unavailable. Retry in free roam.";
-        case Result::NoWaypoint: return L"Set a GPS waypoint first.";
-        case Result::Moved: return L"Teleport confirmed.";
-        default: return L"";
+        case Result::Unsupported: return ZW(L"GPS unavailable for this game build.");
+        case Result::NotReady: return ZW(L"GPS is not ready. Return to gameplay and retry.");
+        case Result::Unconfirmed: return ZW(L"GPS change could not be confirmed. Retry.");
+        case Result::TimedOut: return ZW(L"The game did not process the GPS request. Retry.");
+        case Result::Waiting: return ZW(L"Updating GPS...");
+        case Result::NoHeight: return ZW(L"Ground height unavailable. Retry in free roam.");
+        case Result::NoWaypoint: return ZW(L"Set a GPS waypoint first.");
+        case Result::Moved: return ZW(L"Teleport confirmed.");
+        default: return ZW(L"");
     }
 }
 }

@@ -1,0 +1,59 @@
+1| already assigned. Cancel recovery to recall the unit.
+2| cleared the scene with the load.
+3| dispatched. Follow the service-unit blip.
+4| dispatched. Watch the approach road.
+5| loaded. Unit departing.
+6| positioned beside the scene for collection.
+7|Carrier deck could not be confirmed. Vehicle left at the scene.
+8|Carrier deck measurement unavailable on this build.
+9|Coroner could not collect the body.
+10|Coroner could not secure the body in the van.
+11|Coroner crew movement unavailable on this build.
+12|Coroner load changed before departure.
+13|Coroner lost the body during transfer.
+14|Coroner returning for another casualty.
+15|Coroner transfer interrupted. Check the remaining patients.
+16|Coroner van is occupied. Transfer cancelled.
+17|Finish the current recovery first.
+18|Marked vehicle still occupied. Have everyone exit before recovery.
+19|Marked vehicle unavailable. Mark a stationary vehicle again.
+20|Move within 60 m of the marked vehicle before requesting recovery.
+21|No clear approach road out of view for the coroner.
+22|No clear place to park near the casualty.
+23|No clear road or level loading space beside the target.
+24|No recovery unit assigned.
+25|Recovery attachment failed. Vehicle remains at the scene.
+26|Recovery cancelled. The selected target changed.
+27|Recovery cancelled. Unit released.
+28|Recovery cannot verify this vehicle's size.
+29|Recovery could not park beside the target.
+30|Recovery crew or attachment interface unavailable on this build.
+31|Recovery dispatch cancelled. Check the scene and try again.
+32|Recovery dispatch unconfirmed.
+33|Recovery driver is aligning beside the lot.
+34|Recovery driver lost the vehicle.
+35|Recovery ended without a confirmed removal.
+36|Recovery load lost. Check the scene.
+37|Recovery operator model did not match the request.
+38|Recovery operator unavailable.
+39|Recovery operator winching the vehicle aboard.
+40|Recovery requires vehicle and crew spawning on this build.
+41|Recovery stopped. Target released at the vehicle.
+42|Recovery vehicle model did not match the request.
+43|Request a recovery unit outside on duty.
+44|Selected body changed or is out of reach.
+45|Service vehicle could not reach the approach road.
+46|Stand beside or aim at a deceased civilian outdoors.
+47|Stand beside or aim at a stationary civilian car or light truck.
+48|Stand beside or aim at an empty, stationary civilian car or light truck.
+49|The recovery target is already attached to another entity.
+50|The service vehicle or crew model is unavailable in this build.
+51|The unit has the load and is already departing.
+52|Tow carrier
+53|Vehicle did not settle level on the carrier. Recovery cancelled.
+54|Vehicle marked. Have all occupants exit before requesting recovery.
+55|Vehicle marked. Request Tow or Flatbed for this vehicle.
+56|Winch could not secure the target.
+57|Winch lost the vehicle.
+58|Winch path blocked. Park the target with a clear path to the rear of the recovery truck.
+59|Winch stopped. Check the load and the space behind the truck.

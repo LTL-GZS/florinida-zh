@@ -1,7 +1,7 @@
 static PlateScan describePlate(Vehicle car,const std::wstring& plateText) {
     PlateScan result{plateText,{},{},{}};
     struct Chassis {uint64_t key; const wchar_t* make; const wchar_t* model;};
-    static constexpr Chassis models[]{
+    static const Chassis models[]{
 #include "vehicle-names.inc"
     };
     if(vh::runtime.exists(modelOf)) {
@@ -14,9 +14,9 @@ static PlateScan describePlate(Vehicle car,const std::wstring& plateText) {
     uint64_t rgb[3]{};
     if(!item || !vh::invoke<bool>(paintRgb,item,&rgb[0],&rgb[1],&rgb[2]) || rgb[0]>255 || rgb[1]>255 || rgb[2]>255) return result;
     struct Paint {int r,g,b;const wchar_t* name;};
-    static constexpr Paint palette[]{{16,16,16,L"Black"},{128,128,128,L"Gray"},{190,190,190,L"Silver"},{238,238,238,L"White"},
-        {160,25,27,L"Red"},{34,69,146,L"Blue"},{21,41,73,L"Navy"},{44,100,47,L"Green"},{213,175,35,L"Yellow"},
-        {221,115,42,L"Orange"},{113,76,53,L"Brown"},{183,156,118,L"Tan"},{113,64,136,L"Purple"},{213,121,157,L"Pink"},{40,142,143,L"Teal"}};
+    static const Paint palette[]{{16,16,16,ZW(L"Black")},{128,128,128,ZW(L"Gray")},{190,190,190,ZW(L"Silver")},{238,238,238,ZW(L"White")},
+        {160,25,27,ZW(L"Red")},{34,69,146,ZW(L"Blue")},{21,41,73,ZW(L"Navy")},{44,100,47,ZW(L"Green")},{213,175,35,ZW(L"Yellow")},
+        {221,115,42,ZW(L"Orange")},{113,76,53,ZW(L"Brown")},{183,156,118,ZW(L"Tan")},{113,64,136,ZW(L"Purple")},{213,121,157,ZW(L"Pink")},{40,142,143,ZW(L"Teal")}};
     unsigned best=UINT_MAX;
     for(const auto& paint:palette) {
         const int r=int(rgb[0])-paint.r,g=int(rgb[1])-paint.g,b=int(rgb[2])-paint.b;

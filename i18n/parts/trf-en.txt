@@ -1,0 +1,32 @@
+1| occupant(s). 
+2| Vehicle is flagged stolen.
+3|A sealed parcel with a torn shipping label.
+4|A traffic stop is already active.
+5|Driver failed to yield. Traffic pursuit active.
+6|Driver signaled. Follow to the next clear shoulder.
+7|Empty cabin and trunk.
+8|Exit order issued.
+9|Follow a civilian vehicle in the same lane within 35 m.
+10|Groceries and a receipt.
+11|Loose cash and a counterfeit parking permit.
+12|No active traffic stop.
+13|No eligible occupant awaiting this order.
+14|No listed weapons.
+15|No occupants in reach.
+16|Pull-over signal sent. Follow the vehicle to the roadside.
+17|Registration and insurance papers.
+18|Roadside driving unavailable on this build.
+19|Searched 
+20|Seat layout unavailable.
+21|Stand beside the stopped vehicle.
+22|The driver did not pull over. Traffic stop ended.
+23|The vehicle ahead changed. Select the new target to stop it.
+24|Traffic pursuit already active.
+25|Traffic pursuit ended. Driver down.
+26|Traffic pursuit ended. Driver escaped.
+27|Traffic pursuit ended. Driver in custody.
+28|Traffic pursuit stood down.
+29|Traffic stop ended.
+30|Vehicle search: 
+31|Vehicle stopped. Approach the driver to run their ID in the MDT.
+32|Wait for an active traffic stop to park.

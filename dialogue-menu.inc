@@ -11,12 +11,12 @@ static void refresh() {
     for(const auto& option:view.options)
         rows.push_back({option.label.c_str(),{},"",Tool::DialogueChoice,0,(uint64_t(view.epoch)<<32)|option.key});
     if(!view.subject.valid())
-        rows.push_back({L"Try speaking again",{},"",Tool::DialogueChoice,0,(uint64_t(view.epoch)<<32)|UINT_MAX});
-    rows.push_back({L"End conversation",{},"",Tool::DialogueChoice});
+        rows.push_back({ZW(L"Try speaking again"),{},"",Tool::DialogueChoice,0,(uint64_t(view.epoch)<<32)|UINT_MAX});
+    rows.push_back({ZW(L"End conversation"),{},"",Tool::DialogueChoice});
 }
 static const std::vector<Choice>& choices(){refresh();return rows;}
-static const wchar_t* heading(){refresh();return view.subject.valid()?view.heading.c_str():L"Conversation";}
-static const wchar_t* detail(){refresh();return view.line.empty()?L"Making contact...":view.line.c_str();}
+static const wchar_t* heading(){refresh();return view.subject.valid()?view.heading.c_str():ZW(L"Conversation");}
+static const wchar_t* detail(){refresh();return view.line.empty()?ZW(L"Making contact..."):view.line.c_str();}
 static void open(bool traffic,Ped target={}) {
     trafficOnly=traffic; originalTarget=target;
     patrol::endConversation();

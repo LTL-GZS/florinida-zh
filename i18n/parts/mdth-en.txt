@@ -1,0 +1,16 @@
+1|Armed robbery
+2|Armed suspect engaged the officer
+3|Armed suspect engaged the officer inside the alarmed store
+4|Assault
+5|Banks
+6|Corroborated evidence
+7|Driver fled from the officer
+8|Driver fled the signaled traffic stop
+9|Evading arrest
+10|Failure to yield
+11|Identified at the wheel of the dispatched stolen Buffalo
+12|Officer observation
+13|Speeding
+14|Unsafe operation
+15|Vehicle theft
+16|Witness statement

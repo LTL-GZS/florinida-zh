@@ -1,0 +1,13 @@
+1| / D-pad Left
+2| / D-pad Right
+3| mph
+4|%02u:%02u
+5|-- mph
+6|Busy
+7|Enter   
+8|ilI.,:!|'()
+9|In call  /  
+10|In call  /  Pursuit
+11|MWmw@%&#
+12|X, Y, Z
+13|↑↓  Browse     Enter  Select     ←  Back

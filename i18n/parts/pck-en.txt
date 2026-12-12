@@ -1,0 +1,19 @@
+1|Bring a cuffed subject to the curb on foot.
+2|No clear approach for a transport unit. Try the next curb.
+3|Pickup cancelled. No prisoner transferred.
+4|Pickup seat unavailable. You retain custody.
+5|Prisoner aboard. Transport has custody. You can detain another subject.
+6|Prisoner left transport. Intake unconfirmed.
+7|Request transport outside beside a road.
+8|Transport dispatch cancelled.
+9|Transport dispatched. Stay with the prisoner for handoff.
+10|Transport driver seat occupied. You retain custody.
+11|Transport escort interrupted. You retain custody.
+12|Transport needs a configured jail and the vehicle and officer spawners.
+13|Transport officer could not be placed. You retain custody.
+14|Transport parked. Officer collecting the prisoner.
+15|Transport tracking ended. Intake unconfirmed.
+16|Transport vehicle markings unavailable. You retain custody.
+17|Transport vehicle model could not be confirmed. You retain custody.
+18|Transport vehicle or officer model could not be loaded. You retain custody.
+19|Transport vehicle unavailable. Retry pickup.
